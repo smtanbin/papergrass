@@ -1,12 +1,17 @@
 /* Folded paper. Loaded last, on top of the component styles. */
 
-/* A folded corner on sheets: a solid green triangle that stays inside the sheet. */
+/* A dog-ear: the upper triangle is the flap, casting a shadow onto the sheet;
+   the lower one is the green sheet underneath. Nothing shows through. */
 :where(.pg-card, .pg-panel, .pg-modal, .pg-popover, .pg-notification, .pg-stat, .pg-tile) { position: relative; }
 .pg-card::after, .pg-panel.pg-bordered::after, .pg-panel.pg-shaded::after, .pg-modal:not(.pg-drawer)::after,
 .pg-popover::after, .pg-notification::after, .pg-stat.pg-bordered::after, .pg-tile::after {
   content: ''; position: absolute; right: 0; bottom: 0; width: var(--pg-fold); height: var(--pg-fold); pointer-events: none;
-  background: var(--pg-primary); clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(to bottom right, var(--pg-line) 50%, var(--pg-primary) 50%);
+  box-shadow: -2px -2px 6px -1px rgba(16, 32, 22, .24);
+  transition: width var(--pg-fast), height var(--pg-fast);
 }
+/* The corner curls a little further under the pointer on sheets you can click. */
+.pg-card.pg-shaded-hover:hover::after, .pg-tile:hover::after { width: calc(var(--pg-fold) * 1.35); height: calc(var(--pg-fold) * 1.35); }
 .pg-panel-group > .pg-panel::after, .pg-modal-full::after { content: none; }
 [data-pg-theme='high-contrast'] { --pg-fold: 0px; }
 
@@ -31,3 +36,16 @@
 
 /* Coloured actions are one flat shade. */
 .pg-btn.pg-btn-primary { background-image: none; }
+
+/* Click: the paper is pressed to the desk, then springs back. */
+.pg-btn { transition: transform .22s cubic-bezier(.3, 1.8, .5, 1), box-shadow var(--pg-fast), background-color var(--pg-fast); }
+.pg-btn:not(:disabled):not(.pg-disabled):active { transform: translateY(2px) scale(.96); box-shadow: none; transition-duration: .05s; }
+.pg-card.pg-shaded-hover:active, .pg-tile:active { transform: translateY(1px) scale(.99); box-shadow: var(--pg-shadow-1); }
+.pg-menu-item:active, .pg-option:active, .pg-tag:active, .pg-page:active, .pg-nav-item:active { transform: scale(.97); }
+.pg-check-control input:not(:disabled):active + i { transform: scale(.6); }
+.pg-check-control input:checked { animation: pg-press .24s ease-out; }
+.pg-radio .pg-check-control input:checked { animation-name: pg-press-diamond; }
+.pg-toggle input:not(:disabled):active ~ .pg-toggle-track { transform: scale(.94); }
+.pg-toggle-track { transition: transform .15s, background var(--pg-fast); }
+@keyframes pg-press { 40% { transform: scale(.78); } }
+@keyframes pg-press-diamond { from { transform: rotate(45deg) scale(.8); } 40% { transform: rotate(45deg) scale(.6); } to { transform: rotate(45deg) scale(.8); } }
