@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/logo-full.svg" alt="Paper Grass: React UI components" width="420"></p>
+<p align="center"><img src="docs/logo-full.jpg" alt="Paper Grass: React UI components" width="420"></p>
 
 # papergrass
 

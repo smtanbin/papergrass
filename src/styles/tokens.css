@@ -5,16 +5,20 @@
   --pg-success: #06592d; --pg-warning: #ff8000; --pg-error: #d73e48; --pg-info: #1d63c9;
 
   --pg-ink: #141a17; --pg-ink-muted: #5b655e; --pg-on-primary: #fff;
-  --pg-paper: #f3f5ee; --pg-sheet: #ffffff; --pg-sheet-alt: #eceeea; --pg-line: #e2e5df; --pg-line-strong: #b9c0b4;
+  --pg-paper: #f1efe8; --pg-sheet: #fdfcf9; --pg-sheet-alt: #ebe9e1; --pg-line: #dfddd3; --pg-line-strong: #b9c0b4;
   --pg-glass-bg: rgba(255, 255, 255, .74); --pg-glass-filter: saturate(180%) blur(14px);
   --pg-scrim: rgba(48, 55, 66, .38);
-  /* Paper fibre. Set to none for flat surfaces. */
-  --pg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .42 0 0 0 0 .28 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Embossed paper fibre, lit from the top left. Set to none for flat surfaces. */
+  --pg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.38 .5' numOctaves='4' seed='3' stitchTiles='stitch' result='t'/%3E%3CfeColorMatrix in='t' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .8 .5 0 0 0' result='h'/%3E%3CfeDiffuseLighting in='h' surfaceScale='.9' lighting-color='%23fff' result='l'%3E%3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3CfeColorMatrix in='l' values='0 0 0 0 .1 0 0 0 0 .13 0 0 0 0 .08 -1.1 0 0 0 .87' result='d'/%3E%3CfeColorMatrix in='l' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.6 0 0 0 -1.26' result='w'/%3E%3CfeMerge%3E%3CfeMergeNode in='d'/%3E%3CfeMergeNode in='w'/%3E%3C/feMerge%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
 
-  /* A tight contact shadow plus a wide soft one: a sheet just off the desk. */
-  --pg-shadow-1: 0 1px 2px rgba(16, 32, 22, .07);
-  --pg-shadow-2: 0 1px 2px rgba(16, 32, 22, .05), 0 10px 30px -8px rgba(16, 32, 22, .14);
-  --pg-shadow-3: 0 2px 6px rgba(16, 32, 22, .07), 0 24px 60px -12px rgba(16, 32, 22, .28);
+  /* Cut paper under one light at the top left: every sheet throws its shadow down and to the right. */
+  --pg-shadow-1: 1px 1px 1px rgba(38, 44, 30, .16), 2px 3px 5px rgba(38, 44, 30, .13);
+  --pg-shadow-2: 1px 2px 2px rgba(38, 44, 30, .13), 6px 9px 18px -3px rgba(38, 44, 30, .2);
+  --pg-shadow-3: 2px 3px 4px rgba(38, 44, 30, .14), 16px 22px 44px -8px rgba(38, 44, 30, .34);
+  /* A window cut into the sheet: the edge above throws its shadow inside. */
+  --pg-cut: inset 2px 2px 4px rgba(38, 44, 30, .2), inset 1px 1px 1px rgba(38, 44, 30, .14);
+  /* The lit edge of a cut sheet. */
+  --pg-edge: inset 1px 1px 0 rgba(255, 255, 255, .7);
   /* Paper has square corners. Raise these to soften the whole set. */
   --pg-radius: 0px; --pg-radius-lg: 0px; --pg-fold: 22px;
   --pg-font: "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, sans-serif;
@@ -30,12 +34,13 @@
   --pg-ink: #e6eae4; --pg-ink-muted: #9fa89f;
   --pg-paper: #171a18; --pg-sheet: #222623; --pg-sheet-alt: #2b302c; --pg-line: #3d443f; --pg-line-strong: #5d665f;
   --pg-glass-bg: rgba(34, 38, 35, .72); --pg-scrim: rgba(0, 0, 0, .6);
-  --pg-shadow-1: 0 1px 2px rgba(0, 0, 0, .4); --pg-shadow-2: 0 10px 30px -8px rgba(0, 0, 0, .6); --pg-shadow-3: 0 24px 60px -12px rgba(0, 0, 0, .75);
+  --pg-shadow-1: 1px 2px 4px rgba(0, 0, 0, .5); --pg-shadow-2: 6px 9px 18px -3px rgba(0, 0, 0, .55); --pg-shadow-3: 16px 22px 44px -8px rgba(0, 0, 0, .7);
+  --pg-cut: inset 2px 2px 4px rgba(0, 0, 0, .5); --pg-edge: inset 1px 1px 0 rgba(255, 255, 255, .07);
   color-scheme: dark;
 }
 [data-pg-theme='high-contrast'] {
   --pg-primary: #ffd400; --pg-primary-strong: #ffe566; --pg-primary-soft: #333000; --pg-on-primary: #000;
   --pg-ink: #fff; --pg-ink-muted: #e6e6e6; --pg-paper: #000; --pg-sheet: #000; --pg-sheet-alt: #1a1a1a;
-  --pg-line: #fff; --pg-line-strong: #fff; --pg-glass-bg: #000; --pg-glass-filter: none; --pg-grain: none;
+  --pg-line: #fff; --pg-line-strong: #fff; --pg-glass-bg: #000; --pg-glass-filter: none; --pg-grain: none; --pg-cut: none; --pg-edge: inset 0 0 #0000;
   color-scheme: dark;
 }

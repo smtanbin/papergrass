@@ -55,7 +55,7 @@ function Page({ name }: { name: string }) {
 function Home() {
   return (
     <article>
-      <img src="./logo.svg" alt="" width={220} />
+      <img className="site-mark" src="./logo-paper.webp" alt="" width={260} height={237} />
       <Heading level={1}>papergrass</Heading>
       <Text size="lg">React components that feel like paper and frosted glass, with names and props that follow React Suite.</Text>
       <pre className="site-code">{`npm install github:smtanbin/papergrass

@@ -1,5 +1,6 @@
 @import '../../src/styles/tokens.css';
 .site-top { position: sticky; top: 0; z-index: 10; }
+.site-mark { filter: drop-shadow(6px 8px 7px rgba(38, 44, 30, .3)); }
 .site-brand { display: flex; align-items: center; gap: 10px; }
 .site-switches { margin-inline-start: auto; padding-inline-end: 16px; }
 .site-menu, .site-only-phone { display: none; }
