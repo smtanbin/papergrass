@@ -1,0 +1,57 @@
+{
+  "name": "papergrass",
+  "version": "0.1.0",
+  "description": "Paper and glass React UI framework with an RSuite-compatible API",
+  "type": "module",
+  "license": "MIT",
+  "author": "smtanbin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smtanbin/papergrass.git"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/papergrass.js",
+  "module": "./dist/papergrass.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/papergrass.js"
+    },
+    "./styles.css": "./dist/papergrass.css"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "scripts": {
+    "dev": "vite --config site/vite.config.ts",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "build:site": "node scripts/api.mjs && vite build --config site/vite.config.ts",
+    "api": "node scripts/api.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rsuite": "^6.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  }
+}
