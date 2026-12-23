@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="papergrass">
-  <!-- Three blades folded from paper: a lit and a shaded face either side of each crease. -->
+  <!-- Blades folded from paper: a light and a dark face either side of each crease. Flat, with fibre grain. -->
   <defs>
     <filter id="grain" x="-30%" y="-30%" width="170%" height="170%" color-interpolation-filters="sRGB">
-      <!-- Fibre grain and nothing else: the mark stays flat. -->
       <feTurbulence type="fractalNoise" baseFrequency="2.8 1.6" numOctaves="2" seed="7" result="noise"/>
       <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .42 0 0 0 -.15" result="fibre"/>
       <feComposite in="fibre" in2="SourceAlpha" operator="in" result="grain"/>
@@ -10,17 +9,14 @@
     </filter>
   </defs>
   <g filter="url(#grain)">
-    <path d="M4 17L22 34L26 60Z M22 34L32 60H26Z" fill="#4cc997"/>
-    <path d="M4 17L26 60L13 49Z" fill="#019a62"/>
-  </g>
-  <g filter="url(#grain)">
-    <path d="M46 24L61 9L38 60Z" fill="#4cc997"/>
-    <path d="M61 9L51 48L38 60Z" fill="#019a62"/>
-  </g>
-  <g filter="url(#grain)"><path d="M61 9L49 9L53 17Z" fill="#bfe8d6"/></g>
-  <g filter="url(#grain)">
-    <path d="M31 3L43 45L32 61L22 46Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
-    <path d="M31 3L22 46L32 61Z" fill="#4cc997"/>
-    <path d="M31 3L43 45L32 61Z" fill="#019a62"/>
+    <path d="M12 26L7 45L22 62L23 41Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M12 26L7 45L22 62Z" fill="#4cc997"/>
+    <path d="M12 26L22 62L23 41Z" fill="#019a62"/>
+    <path d="M36 11L21 37L32 62L38 39Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M36 11L21 37L32 62Z" fill="#4cc997"/>
+    <path d="M36 11L32 62L38 39Z" fill="#019a62"/>
+    <path d="M62 4L38 32L42 62L53 35Z" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M62 4L38 32L42 62Z" fill="#4cc997"/>
+    <path d="M62 4L42 62L53 35Z" fill="#019a62"/>
   </g>
 </svg>
