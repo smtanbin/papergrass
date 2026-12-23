@@ -67,7 +67,7 @@ a Husky hook checks them, and another runs the type check and tests before a pus
 2. On GitHub, publish a release for that tag. The "Publish to npm" workflow
    tests the code and publishes it.
 
-The workflow needs a repository Actions secret named `NPM_KEY` or `NPM_TOKEN`.
+The workflow publishes with the repository Actions secret `NPM` (an npm access token).
 
 ## Licence
 
