@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import { Table, Calendar, Accordion, Badge, Message, toaster, Progress, formatDate, parseDate } from 'papergrass';
+import { Button, Card, Toggle, Table, Calendar, Accordion, Badge, Message, toaster, Progress, formatDate, parseDate } from 'papergrass';
 import { addMonths } from '../src/internal/date';
 
 const { Column, HeaderCell, Cell } = Table;
@@ -54,4 +54,12 @@ test('toaster pushes and removes a message', async () => {
   expect(screen.getByText('saved')).toBeInTheDocument();
   await act(async () => toaster.remove(key));
   expect(screen.queryByText('saved')).toBeNull();
+});
+
+test('paper is on for toggles and white buttons only, and can be switched', () => {
+  const { container } = render(<><Toggle /><Toggle paper={false} /><Button>White</Button><Button appearance="primary">Green</Button><Button appearance="primary" paper>Paper</Button><Card>Plain</Card><Card paper>Paper</Card></>);
+  const on = (s: string) => Array.from(container.querySelectorAll(s), e => e.classList.contains('pg-paper'));
+  expect(on('.pg-toggle')).toEqual([true, false]);
+  expect(on('.pg-btn')).toEqual([true, false, true]);
+  expect(on('.pg-card')).toEqual([false, true]);
 });

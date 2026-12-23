@@ -343,6 +343,8 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
 
 /* Tabs */
 export interface TabsProps extends BaseProps<HTMLDivElement, 'onSelect'> {
+  /** Cut-paper look with texture and shadows. On by default; set false for the plain look. */
+  paper?: boolean;
   /** Look. */
   appearance?: 'tabs' | 'subtle' | 'pills';
   /** Key of the current item. */
@@ -361,7 +363,7 @@ export interface TabProps extends Omit<BaseProps, 'title'> {
   /** Blocks input. */ disabled?: boolean }
 function Tab(_: TabProps): null { return null; }
 const BaseTabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
-  { as: As = 'div', classPrefix, className, appearance = 'tabs', activeKey, defaultActiveKey, reversed, vertical, id, onSelect, children, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, paper = true, appearance = 'tabs', activeKey, defaultActiveKey, reversed, vertical, id, onSelect, children, ...rest }, ref,
 ) {
   const auto = React.useId();
   const base = id ?? auto;
@@ -376,7 +378,7 @@ const BaseTabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     next?.focus(); next?.click();
   };
   return (
-    <As {...rest} ref={ref} id={id} className={cx(classPrefix ?? 'pg-tabs', `pg-nav-${appearance}`, { 'pg-tabs-reversed': reversed, 'pg-tabs-vertical': vertical }, className)}>
+    <As {...rest} ref={ref} id={id} className={cx(classPrefix ?? 'pg-tabs', `pg-nav-${appearance}`, { 'pg-paper': paper, 'pg-tabs-reversed': reversed, 'pg-tabs-vertical': vertical }, className)}>
       <div role="tablist" className={cx('pg-nav', { 'pg-nav-vertical': vertical })} aria-orientation={vertical ? 'vertical' : 'horizontal'} onKeyDown={key}>
         {tabs.map(t => {
           const { eventKey, title, icon, disabled } = t.props;

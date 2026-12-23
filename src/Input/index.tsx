@@ -11,6 +11,8 @@ export const InputGroupContext = React.createContext<InputGroupCtx>({});
 type NativeInput = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange' | 'value' | 'defaultValue' | 'prefix'>;
 
 export interface InputProps extends NativeInput {
+  /** Cut-paper look with texture and shadows. Off by default. */
+  paper?: boolean;
   /** Element or component to render. */
   as?: React.ElementType;
   /** Replaces the base CSS class. */ classPrefix?: string;
@@ -31,12 +33,12 @@ export interface InputProps extends NativeInput {
   onPressEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
-  { as: As = 'input', classPrefix, className, size = 'md', htmlSize, type = 'text', disabled, plaintext, inputRef, onChange, onPressEnter, onKeyDown, ...rest }, ref,
+  { as: As = 'input', classPrefix, className, paper, size = 'md', htmlSize, type = 'text', disabled, plaintext, inputRef, onChange, onPressEnter, onKeyDown, ...rest }, ref,
 ) {
   const group = React.useContext(InputGroupContext);
   if (plaintext) return <span className="pg-plaintext">{rest.value ?? rest.defaultValue ?? '-'}</span>;
   return <As {...rest} ref={inputRef ? mergeRefs(ref, inputRef) : ref} type={As === 'textarea' ? undefined : type} size={htmlSize} disabled={disabled || group.disabled}
-    className={cx(classPrefix ?? 'pg-input', `pg-size-${size}`, className)}
+    className={cx(classPrefix ?? 'pg-input', `pg-size-${size}`, { 'pg-paper': paper }, className)}
     onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChange?.(e.target.value, e)}
     onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => { onKeyDown?.(e); if (e.key === 'Enter') onPressEnter?.(e); }} />;
 });

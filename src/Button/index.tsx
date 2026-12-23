@@ -4,6 +4,8 @@ import { BaseProps } from '../internal/component';
 import { useCustom, useDefaults } from '../CustomProvider';
 
 export interface ButtonProps extends BaseProps<HTMLButtonElement, 'color' | 'onToggle'> {
+  /** Cut-paper look with texture and shadows. On by default for the white (default) button only. */
+  paper?: boolean;
   /** Visual style. */
   appearance?: 'default' | 'primary' | 'link' | 'subtle' | 'ghost';
   /** Height and text size. */
@@ -56,7 +58,7 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(function Button
   const {
     as, classPrefix, className, appearance = 'default', size = group.size, color, active, block,
     disabled = group.disabled, loading, autoLoading, onClickError, ripple = true, startIcon, endIcon,
-    href, type = 'button', toggleable, onToggle, onClick, onPointerDown, children, ...rest
+    href, type = 'button', toggleable, onToggle, paper = appearance === 'default', onClick, onPointerDown, children, ...rest
   } = useDefaults('Button', props);
   const [pressed, setPressed] = useControlled<boolean>(toggleable ? active : undefined, false);
   const [pending, setPending] = React.useState(false);
@@ -102,7 +104,7 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(function Button
       onClick={click}
       onPointerDown={down}
       className={cx(classPrefix ?? 'pg-btn', `pg-btn-${appearance}`, size && `pg-size-${size}`, {
-        'pg-active': isActive, 'pg-block': block, 'pg-disabled': disabled, 'pg-loading': busy,
+        'pg-paper': paper, 'pg-active': isActive, 'pg-block': block, 'pg-disabled': disabled, 'pg-loading': busy,
       }, className)}
     >
       {busy && <span className="pg-spinner" aria-hidden="true" />}

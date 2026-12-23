@@ -17,6 +17,8 @@ interface CheckGroupCtx extends Flags {
   /** Adds or removes a value from the group. */ toggle: (v: any, checked: boolean, e: React.ChangeEvent) => void }
 const CheckGroupContext = React.createContext<CheckGroupCtx | null>(null);
 export interface CheckboxProps extends Omit<BaseProps<HTMLDivElement, 'onChange'>, 'onClick'>, Flags {
+  /** Cut-paper look with texture and shadows. On by default; set false for the plain look. */
+  paper?: boolean;
   /** Accent colour. */
   color?: Color;
   /** Whether it is on. */
@@ -43,7 +45,7 @@ export interface CheckboxProps extends Omit<BaseProps<HTMLDivElement, 'onChange'
   onCheckboxClick?: React.MouseEventHandler;
 }
 export const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>(function Checkbox(
-  { as: As = 'div', classPrefix, className, color, checked, defaultChecked = false, indeterminate, checkable = true, labelClickable = true, inline, name, value, disabled, readOnly, plaintext, inputProps, inputRef, onChange, onCheckboxClick, children, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, paper = true, color, checked, defaultChecked = false, indeterminate, checkable = true, labelClickable = true, inline, name, value, disabled, readOnly, plaintext, inputProps, inputRef, onChange, onCheckboxClick, children, ...rest }, ref,
 ) {
   const group = React.useContext(CheckGroupContext);
   const [inner, setInner] = useControlled(checked, defaultChecked);
@@ -55,7 +57,7 @@ export const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>(function
   if (plaintext ?? group?.plaintext) return on ? <div className="pg-plaintext">{children}</div> : null;
   const Label = labelClickable ? 'label' : 'span';
   return (
-    <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-check', 'pg-checkbox', { 'pg-inline': inline ?? group?.inline, 'pg-disabled': off, 'pg-checked': on }, className)}>
+    <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-check', 'pg-checkbox', { 'pg-paper': paper, 'pg-inline': inline ?? group?.inline, 'pg-disabled': off, 'pg-checked': on }, className)}>
       <Label>
         {checkable && <span className="pg-check-control" onClick={onCheckboxClick}>
           <input {...inputProps} ref={mergeRefs(input, inputRef)} type="checkbox" name={name ?? group?.name} value={value === undefined ? undefined : String(value)}
@@ -107,6 +109,8 @@ interface RadioCtx extends Flags {
   /** Chooses a value in the group. */ select: (v: any, e: React.ChangeEvent<HTMLInputElement>) => void }
 const RadioContext = React.createContext<RadioCtx | null>(null);
 export interface RadioProps extends Omit<BaseProps<HTMLDivElement, 'onChange'>, 'role'>, Flags {
+  /** Cut-paper look with texture and shadows. On by default; set false for the plain look. */
+  paper?: boolean;
   /** Accent colour. */
   color?: Color;
   /** Whether it is on. */
@@ -124,7 +128,7 @@ export interface RadioProps extends Omit<BaseProps<HTMLDivElement, 'onChange'>, 
   onChange?: Change<any>;
 }
 export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(function Radio(
-  { as: As = 'div', classPrefix, className, color, checked, defaultChecked = false, inline, name, value, disabled, readOnly, plaintext, inputProps, inputRef, onChange, children, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, paper = true, color, checked, defaultChecked = false, inline, name, value, disabled, readOnly, plaintext, inputProps, inputRef, onChange, children, ...rest }, ref,
 ) {
   const group = React.useContext(RadioContext);
   const [inner, setInner] = useControlled(checked, defaultChecked);
@@ -132,7 +136,7 @@ export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(function Radio
   const off = disabled ?? group?.disabled;
   if (plaintext ?? group?.plaintext) return on ? <div className="pg-plaintext">{children}</div> : null;
   return (
-    <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-check', 'pg-radio', { 'pg-inline': inline ?? group?.inline, 'pg-disabled': off, 'pg-checked': on }, className)}>
+    <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-check', 'pg-radio', { 'pg-paper': paper, 'pg-inline': inline ?? group?.inline, 'pg-disabled': off, 'pg-checked': on }, className)}>
       <label>
         <span className="pg-check-control">
           <input {...inputProps} ref={inputRef} type="radio" name={name ?? group?.name} value={value === undefined ? undefined : String(value)} checked={on} disabled={off}
@@ -206,6 +210,8 @@ export const RadioTileGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
 
 /* Toggle */
 export interface ToggleProps extends Omit<BaseProps<HTMLLabelElement, 'onChange'>, 'color'>, Flags {
+  /** Cut-paper look with texture and shadows. On by default; set false for the plain look. */
+  paper?: boolean;
   /** Accent colour. */
   color?: Color;
   /** Switch size. */ size?: 'xs' | Size;
@@ -229,13 +235,13 @@ export interface ToggleProps extends Omit<BaseProps<HTMLLabelElement, 'onChange'
   onChange?: (checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 export const Toggle = React.forwardRef<HTMLLabelElement, ToggleProps>(function Toggle(
-  { as: As = 'label', classPrefix, className, color, size = 'md', checked, defaultChecked = false, disabled, readOnly, plaintext, loading, checkedChildren, unCheckedChildren, label, labelPlacement = 'end', locale, name, onChange, children = label, ...rest }, ref,
+  { as: As = 'label', classPrefix, className, paper = true, color, size = 'md', checked, defaultChecked = false, disabled, readOnly, plaintext, loading, checkedChildren, unCheckedChildren, label, labelPlacement = 'end', locale, name, onChange, children = label, ...rest }, ref,
 ) {
   const [on, setOn] = useControlled(checked, defaultChecked);
   if (plaintext) return <span className="pg-plaintext">{on ? checkedChildren ?? locale?.on ?? 'On' : unCheckedChildren ?? locale?.off ?? 'Off'}</span>;
   const text = children && <span className="pg-toggle-label">{children}</span>;
   return (
-    <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-toggle', `pg-size-${size}`, { 'pg-checked': on, 'pg-disabled': disabled || loading }, className)}>
+    <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-toggle', `pg-size-${size}`, { 'pg-paper': paper, 'pg-checked': on, 'pg-disabled': disabled || loading }, className)}>
       {labelPlacement === 'start' && text}
       <input type="checkbox" role="switch" className="pg-sr-only" name={name} checked={on} disabled={disabled || loading} aria-readonly={readOnly || undefined}
         aria-label={!children ? (on ? locale?.on ?? 'On' : locale?.off ?? 'Off') : undefined}
@@ -251,6 +257,8 @@ export const Toggle = React.forwardRef<HTMLLabelElement, ToggleProps>(function T
 
 /* SegmentedControl */
 export interface SegmentedControlProps extends Omit<BaseProps<HTMLDivElement, 'onChange' | 'defaultValue'>, 'children'> {
+  /** Cut-paper look with texture and shadows. On by default; set false for the plain look. */
+  paper?: boolean;
   /** The choices. */
   data: Array<{
   /** Text of a choice. */ label: React.ReactNode;
@@ -272,14 +280,14 @@ export interface SegmentedControlProps extends Omit<BaseProps<HTMLDivElement, 'o
   onChange?: (value: string | number, event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>(function SegmentedControl(
-  { as: As = 'div', classPrefix, className, data, value, defaultValue, indicator = 'pill', name, block, size = 'md', disabled, readOnly, plaintext, onChange, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, paper = true, data, value, defaultValue, indicator = 'pill', name, block, size = 'md', disabled, readOnly, plaintext, onChange, ...rest }, ref,
 ) {
   const auto = React.useId();
   const items = data.map(d => (typeof d === 'string' ? { label: d, value: d as string | number, disabled: false } : d));
   const [current, setCurrent] = useControlled(value, defaultValue ?? items[0]?.value);
   if (plaintext) return <span className="pg-plaintext">{items.find(i => i.value === current)?.label}</span>;
   return (
-    <As role="radiogroup" {...rest} ref={ref} className={cx(classPrefix ?? 'pg-segmented', `pg-segmented-${indicator}`, `pg-size-${size}`, { 'pg-block': block }, className)}>
+    <As role="radiogroup" {...rest} ref={ref} className={cx(classPrefix ?? 'pg-segmented', `pg-segmented-${indicator}`, `pg-size-${size}`, { 'pg-paper': paper, 'pg-block': block }, className)}>
       {items.map(item => (
         <label key={item.value} className={cx({ 'pg-checked': current === item.value, 'pg-disabled': disabled || item.disabled })}>
           <input type="radio" className="pg-sr-only" name={name ?? auto} checked={current === item.value} disabled={disabled || item.disabled}

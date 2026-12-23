@@ -96,6 +96,8 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(function Badge
 
 /* Tag */
 export interface TagProps extends BaseProps<HTMLDivElement, 'color'> {
+  /** Cut-paper look with texture and shadows. Off by default. */
+  paper?: boolean;
   /** Tag size. */
   size?: 'sm' | 'md' | 'lg';
   /** Tag colour. */ color?: Color;
@@ -104,11 +106,11 @@ export interface TagProps extends BaseProps<HTMLDivElement, 'color'> {
   onClose?: (event: React.MouseEvent) => void;
 }
 export const Tag = React.forwardRef<HTMLDivElement, TagProps>(function Tag(
-  { as: As = 'div', classPrefix, className, size = 'md', color, closable, onClose, children, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, paper, size = 'md', color, closable, onClose, children, ...rest }, ref,
 ) {
   const { locale } = useCustom();
   return (
-    <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-tag', `pg-size-${size}`, className)}>
+    <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-tag', `pg-size-${size}`, { 'pg-paper': paper }, className)}>
       <span className="pg-tag-text">{children}</span>
       {closable && <button type="button" className="pg-close" aria-label={locale.close} onClick={onClose}><CloseIcon /></button>}
     </As>
@@ -118,6 +120,8 @@ export const TagGroup = createComponent('TagGroup', 'tag-group');
 
 /* Card */
 export interface CardProps extends BaseProps {
+  /** Cut-paper look with texture and shadows. Off by default. */
+  paper?: boolean;
   /** Draws a border. */
   bordered?: boolean;
   /** Adds a shadow. */
@@ -130,10 +134,10 @@ export interface CardProps extends BaseProps {
   size?: 'sm' | 'md' | 'lg';
 }
 const BaseCard = React.forwardRef<HTMLDivElement, CardProps>(function Card(
-  { as: As = 'div', classPrefix, className, bordered = true, shaded, width, direction = 'column', size = 'md', style, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, paper, bordered = true, shaded, width, direction = 'column', size = 'md', style, ...rest }, ref,
 ) {
   return <As {...rest} ref={ref} style={{ width: toCss(width), flexDirection: direction, ...style }}
-    className={cx(classPrefix ?? 'pg-card', `pg-size-${size}`, { 'pg-bordered': bordered, 'pg-shaded': shaded === true, 'pg-shaded-hover': shaded === 'hover' }, className)} />;
+    className={cx(classPrefix ?? 'pg-card', `pg-size-${size}`, { 'pg-paper': paper, 'pg-bordered': bordered, 'pg-shaded': shaded === true, 'pg-shaded-hover': shaded === 'hover' }, className)} />;
 });
 export const Card = Object.assign(BaseCard, {
   Header: createComponent('CardHeader', 'card-header'),
@@ -158,6 +162,8 @@ interface GroupCtx {
 const PanelContext = React.createContext<GroupCtx | null>(null);
 
 export interface PanelProps extends BaseProps<HTMLDivElement, 'onSelect' | 'onToggle'> {
+  /** Cut-paper look with texture and shadows. Off by default. */
+  paper?: boolean;
   /** Heading content. */
   header?: React.ReactNode;
   /** Draws a border. */
@@ -185,7 +191,7 @@ export interface PanelProps extends BaseProps<HTMLDivElement, 'onSelect' | 'onTo
   onToggle?: (expanded: boolean) => void;
 }
 export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(function Panel(
-  { as: As = 'div', classPrefix, className, header, bordered, shaded, bodyFill, scrollShadow, bodyProps, collapsible, expanded, defaultExpanded = false, disabled, eventKey, caretAs: Caret = ChevronDown, headerRole = 'button', panelRole, onSelect, onToggle, id, children, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, paper, header, bordered, shaded, bodyFill, scrollShadow, bodyProps, collapsible, expanded, defaultExpanded = false, disabled, eventKey, caretAs: Caret = ChevronDown, headerRole = 'button', panelRole, onSelect, onToggle, id, children, ...rest }, ref,
 ) {
   const group = React.useContext(PanelContext);
   const auto = React.useId();
@@ -201,7 +207,7 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(function Panel
     onToggle?.(!open);
   };
   return (
-    <As {...rest} ref={ref} id={id} role={panelRole} className={cx(classPrefix ?? 'pg-panel', { 'pg-bordered': bordered, 'pg-shaded': shaded, 'pg-expanded': open, 'pg-collapsible': canCollapse, 'pg-disabled': disabled }, className)}>
+    <As {...rest} ref={ref} id={id} role={panelRole} className={cx(classPrefix ?? 'pg-panel', { 'pg-paper': paper, 'pg-bordered': bordered, 'pg-shaded': shaded, 'pg-expanded': open, 'pg-collapsible': canCollapse, 'pg-disabled': disabled }, className)}>
       {header != null && (canCollapse
         ? <div className="pg-panel-header" role={headerRole} tabIndex={disabled ? -1 : 0} aria-expanded={open} aria-controls={bodyId} aria-disabled={disabled || undefined}
             onClick={toggle} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e); } }}>

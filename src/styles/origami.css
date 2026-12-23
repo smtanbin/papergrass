@@ -24,38 +24,18 @@
 .pg-card.pg-shaded-hover:hover { transform: translateY(-3px); }
 
 /* Sheets carry the same fibre as the desk. */
-.pg-card, .pg-panel, .pg-modal, .pg-drawer, .pg-popover, .pg-notification, .pg-tile, .pg-menu, .pg-navbar, .pg-picker-popup { background-image: var(--pg-grain); }
+:where(.pg-card, .pg-panel, .pg-modal, .pg-drawer, .pg-popover, .pg-notification, .pg-tile, .pg-menu, .pg-navbar) { background-image: var(--pg-grain); }
 
 /* The material travels with the components, whatever page they sit on. */
 :where(.pg-card, .pg-panel, .pg-modal, .pg-drawer, .pg-popover, .pg-notification, .pg-tile, .pg-stat, .pg-menu, .pg-picker-popup, .pg-calendar, .pg-navbar, .pg-table) { color: var(--pg-ink); }
-.pg-btn-default, .pg-tag, .pg-table, .pg-stat, .pg-calendar, .pg-message { background-image: var(--pg-grain); }
+:where(.pg-btn, .pg-input, .pg-input-group, .pg-picker, .pg-tag, .pg-table, .pg-list, .pg-stat, .pg-calendar, .pg-message) { background-image: var(--pg-grain); }
 
 /* Components bring their own typeface, so they look the same in any app. */
 .pg-btn, .pg-input, .pg-input-group, .pg-picker, .pg-card, .pg-panel, .pg-modal, .pg-drawer, .pg-popover, .pg-tooltip, .pg-popup,
 .pg-notification, .pg-message, .pg-tile, .pg-stat, .pg-menu, .pg-calendar, .pg-navbar, .pg-sidenav, .pg-nav, .pg-table, .pg-list, .pg-tag { font-family: var(--pg-font); }
 
-/* Cut paper. Sheets lie on the desk; fields and tracks are windows cut into it. */
-.pg-btn-default, .pg-btn-primary, .pg-tag, .pg-tile, .pg-message { box-shadow: var(--pg-edge), var(--pg-shadow-1); }
-.pg-btn-primary, .pg-tag { background-image: var(--pg-grain); }
-.pg-btn-primary { --pg-edge: inset 1px 1px 0 rgba(255, 255, 255, .28); }
-.pg-btn-default, .pg-tile:not(.pg-checked), .pg-card, .pg-panel.pg-shaded, .pg-modal, .pg-popover, .pg-notification { border-color: transparent; }
-.pg-btn-default:not(:disabled):hover, .pg-btn-primary:not(:disabled):hover { box-shadow: var(--pg-edge), var(--pg-shadow-2); transform: translate(-1px, -1px); }
-/* A disabled button is only an outline on the sheet. */
-.pg-btn-default:disabled, .pg-btn-default.pg-disabled { border-color: var(--pg-line-strong); box-shadow: none; background-image: none; }
-.pg-btn-default.pg-active, .pg-btn-toggle.pg-active { box-shadow: var(--pg-cut); transform: none; }
-.pg-btn-group > .pg-btn:hover { transform: none; }
-.pg-card, .pg-panel.pg-bordered { box-shadow: var(--pg-edge), var(--pg-shadow-1); }
-.pg-card.pg-shaded, .pg-panel.pg-shaded, .pg-tile.pg-checked { box-shadow: var(--pg-edge), var(--pg-shadow-2); }
-.pg-card.pg-shaded-hover:hover { box-shadow: var(--pg-edge), var(--pg-shadow-3); }
-.pg-panel-group > .pg-panel { box-shadow: none; }
-.pg-input:not(:focus), .pg-input-group.pg-inside:not(:focus-within), .pg-picker:not(:focus-within), .pg-segmented:not(.pg-segmented-underline),
-.pg-toggle-track, .pg-slider-bar, .pg-progress-trail { box-shadow: var(--pg-cut); }
-.pg-input-group.pg-inside > .pg-input { box-shadow: none; background-image: none; }
-.pg-check-control input:not(:checked):not(:indeterminate) { box-shadow: var(--pg-cut); }
-.pg-check-control input:checked, .pg-check-control input:indeterminate { background-image: var(--pg-grain); box-shadow: 1px 1px 2px rgba(38, 44, 30, .3); }
-.pg-segmented, .pg-segmented label.pg-checked, .pg-toggle-thumb, .pg-toggle-track, .pg-slider-handle, .pg-slider-fill, .pg-progress:not(.pg-progress-striped):not(.pg-progress-active) .pg-progress-bar,
-.pg-page.pg-active, .pg-badge-content, .pg-tooltip, .pg-nav-pills .pg-nav-item.pg-active { background-image: var(--pg-grain); }
-.pg-toggle-thumb, .pg-slider-handle, .pg-segmented label.pg-checked, .pg-page.pg-active { box-shadow: var(--pg-edge), var(--pg-shadow-1); }
+/* Coloured actions are one flat shade. */
+.pg-btn.pg-btn-primary { background-image: none; }
 
 /* Click: the paper is pressed to the desk, then springs back. */
 .pg-btn { transition: transform .22s cubic-bezier(.3, 1.8, .5, 1), box-shadow var(--pg-fast), background-color var(--pg-fast); }
@@ -69,3 +49,54 @@
 .pg-toggle-track { transition: transform .15s, background var(--pg-fast); }
 @keyframes pg-press { 40% { transform: scale(.78); } }
 @keyframes pg-press-diamond { from { transform: rotate(45deg) scale(.8); } 40% { transform: rotate(45deg) scale(.6); } to { transform: rotate(45deg) scale(.8); } }
+
+/* `paper`: cut card stock. Raised pieces throw a shadow; tracks and boxes are windows cut into the sheet. */
+.pg-btn.pg-paper { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
+.pg-btn-default.pg-paper { border-color: transparent; }
+.pg-btn-primary.pg-paper { --pg-stock-edge: inset 1px 1px 0 rgba(255, 255, 255, .28); }
+.pg-btn.pg-paper:not(:disabled):hover { box-shadow: var(--pg-stock-edge), var(--pg-stock-lift); transform: translate(-1px, -1px); }
+.pg-btn-group > .pg-btn.pg-paper:not(:disabled):hover { transform: none; }
+.pg-btn.pg-paper.pg-active { box-shadow: var(--pg-stock-cut); transform: none; }
+.pg-btn.pg-paper:disabled, .pg-btn.pg-paper.pg-disabled { border-color: var(--pg-line-strong); box-shadow: none; background-image: none; }
+.pg-toggle.pg-paper .pg-toggle-track { background-image: var(--pg-stock); box-shadow: var(--pg-stock-cut); }
+.pg-toggle.pg-paper .pg-toggle-thumb { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
+.pg-check.pg-paper .pg-check-control input { box-shadow: var(--pg-stock-cut); }
+.pg-check.pg-paper .pg-check-control input:checked, .pg-check.pg-paper .pg-check-control input:indeterminate { background-image: var(--pg-stock); box-shadow: 1px 1px 2px rgba(38, 44, 30, .3); }
+.pg-segmented.pg-paper:not(.pg-segmented-underline) { background-image: var(--pg-stock); box-shadow: var(--pg-stock-cut); }
+.pg-segmented.pg-paper:not(.pg-segmented-underline) label.pg-checked { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
+.pg-tabs.pg-paper.pg-nav-tabs > .pg-nav { background: var(--pg-sheet-alt) var(--pg-stock); box-shadow: var(--pg-stock-cut); border-bottom: 0; padding: 3px; }
+.pg-tabs.pg-paper.pg-nav-tabs .pg-nav-item { margin-bottom: 0; }
+.pg-tabs.pg-paper.pg-nav-tabs .pg-nav-item.pg-active, .pg-tabs.pg-paper.pg-nav-pills .pg-nav-item.pg-active { background-image: var(--pg-stock); border-color: transparent; box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
+.pg-card.pg-paper, .pg-panel.pg-paper { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-lift); }
+.pg-tag.pg-paper { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
+.pg-input.pg-paper:not(:focus) { box-shadow: var(--pg-stock-cut); }
+
+/* Origami buttons: the corner is turned over like a card's, folds further under the pointer and flattens when pressed. */
+.pg-btn-default::after, .pg-btn-primary::after {
+  content: ''; position: absolute; right: 0; bottom: 0; width: var(--pg-btn-fold, 12px); height: var(--pg-btn-fold, 12px); pointer-events: none;
+  background: linear-gradient(to bottom right, var(--pg-sheet) 50%, var(--pg-line) 50%);
+  box-shadow: -1px -1px 3px rgba(16, 32, 22, .3); transition: width .18s ease, height .18s ease;
+}
+/* On a coloured button the flap is the pale back of the paper, and the desk shows where the corner was. */
+.pg-btn-primary::after { background: linear-gradient(to bottom right, color-mix(in srgb, var(--pg-c, var(--pg-primary)) 38%, #fff) 50%, var(--pg-sheet) 50%); }
+.pg-btn-primary, .pg-btn-default.pg-paper { border-width: 0; }
+.pg-btn-group > .pg-btn-default.pg-paper, .pg-btn-default.pg-paper:disabled, .pg-btn-default.pg-paper.pg-disabled { border-width: 1px; }
+.pg-btn-group > .pg-btn-default.pg-paper { border-color: var(--pg-line); }
+.pg-btn-default.pg-size-xs::after, .pg-btn-primary.pg-size-xs::after { width: calc(var(--pg-btn-fold, 12px) * .6); height: calc(var(--pg-btn-fold, 12px) * .6); }
+.pg-btn:not(:disabled):hover::after { width: calc(var(--pg-btn-fold, 12px) * 1.5); height: calc(var(--pg-btn-fold, 12px) * 1.5); }
+.pg-btn:not(:disabled):active::after, .pg-btn.pg-active::after { width: 0; height: 0; box-shadow: none; }
+.pg-btn:disabled::after, .pg-btn.pg-disabled::after, .pg-btn-textless::after, .pg-btn-group > .pg-btn:not(:last-child)::after { content: none; }
+[data-pg-theme='high-contrast'] .pg-btn::after { content: none; }
+
+/* Origami cards: one sheet, creased where the header and footer fold, instead of ruled lines. */
+.pg-card:not(.pg-card-row) > .pg-card-header, .pg-card:not(.pg-card-row) > .pg-card-footer { border-color: transparent; position: relative; }
+.pg-card > .pg-card-header:not(:last-child) { padding-bottom: 14px; }
+.pg-card > .pg-card-header:not(:last-child)::after, .pg-card > .pg-card-footer:not(:first-child)::before {
+  content: ''; position: absolute; left: 0; right: 0; height: 18px; pointer-events: none;
+  background: linear-gradient(rgba(16, 32, 22, 0), rgba(16, 32, 22, .075) 49%, rgba(255, 255, 255, .95) 50%, rgba(255, 255, 255, 0));
+}
+.pg-card > .pg-card-header:not(:last-child)::after { bottom: -9px; }
+.pg-card > .pg-card-footer:not(:first-child)::before { top: -9px; }
+[data-pg-theme='dark'] .pg-card > .pg-card-header::after, [data-pg-theme='dark'] .pg-card > .pg-card-footer::before { background: linear-gradient(transparent, rgba(0, 0, 0, .2) 49%, rgba(255, 255, 255, .05) 50%, transparent); }
+[data-pg-theme='high-contrast'] .pg-card > .pg-card-header, [data-pg-theme='high-contrast'] .pg-card > .pg-card-footer { border-color: var(--pg-line); }
+[data-pg-theme='high-contrast'] .pg-card > .pg-card-header::after, [data-pg-theme='high-contrast'] .pg-card > .pg-card-footer::before { content: none; }

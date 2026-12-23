@@ -24,6 +24,26 @@ export default function App() {
 - `locale`: replace any of the English texts.
 - `disableRipple`: turns off the click ripple.
 
+## Paper look
+
+`paper` gives a component the texture and shadows of cut card. It is on by
+default for `Toggle`, `Checkbox`, `Radio`, `SegmentedControl`, `Tabs` and white
+buttons. It is off, and can be turned on, for coloured buttons, `Card`, `Panel`,
+`Tag` and `Input`.
+
+```tsx
+import { Button, Card, Toggle } from 'papergrass';
+
+export default function Paper() {
+  return (
+    <Card paper>
+      <Card.Body><Toggle paper={false} /></Card.Body>
+      <Card.Footer><Button paper appearance="primary">Save</Button></Card.Footer>
+    </Card>
+  );
+}
+```
+
 ## Changing the look
 
 Colours, sizes and shadows are CSS variables. Override them after importing the
@@ -32,8 +52,9 @@ stylesheet:
 ```css
 :root {
   --pg-primary: #0b6e4f;
-  --pg-fold: 0px;   /* no folded corner */
-  --pg-grain: none; /* no paper fibre */
+  --pg-fold: 0px;     /* no folded corner on cards */
+  --pg-btn-fold: 0px; /* no folded corner on buttons */
+  --pg-grain: none;   /* no paper fibre */
 }
 ```
 
