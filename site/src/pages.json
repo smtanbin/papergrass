@@ -241,6 +241,15 @@
  },
  {
   "group": "Data display",
+  "name": "DataTable",
+  "description": "A table with search, sorting, pages and CSV and PDF download built in.",
+  "accessibility": "The search box and download buttons are labelled; sort headers expose aria-sort.",
+  "covers": [
+   "DataTable"
+  ]
+ },
+ {
+  "group": "Data display",
   "name": "Stat",
   "description": "A headline number with a trend.",
   "accessibility": "Rendered as a description list.",

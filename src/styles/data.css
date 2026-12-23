@@ -176,3 +176,9 @@
 .pg-carousel-toolbar input { appearance: none; width: 9px; height: 9px; margin: 0; border-radius: var(--pg-radius); background: rgba(255,255,255,.6); box-shadow: 0 0 2px rgba(0,0,0,.4); cursor: pointer; }
 .pg-carousel-toolbar input:checked { background: var(--pg-primary); }
 .pg-carousel-bar .pg-carousel-toolbar input { width: 24px; height: 4px; }
+.pg-datatable { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pg-datatable-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.pg-datatable-toolbar .pg-datatable-search { width: 280px; max-width: 100%; }
+.pg-datatable-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-inline-start: auto; }
+.pg-datatable-pages { display: flex; justify-content: flex-end; flex-wrap: wrap; }
+.pg-datatable-pages > * { flex: 1; flex-wrap: wrap; }

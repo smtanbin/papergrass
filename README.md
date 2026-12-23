@@ -32,6 +32,18 @@ colours, radii and shadows are CSS variables starting with `--pg-`.
 The paper fibre and folded corner travel with the components; turn them off with
 `--pg-grain: none` and `--pg-fold: 0px`.
 
+## DataTable
+
+Not in React Suite. Give it rows and columns; search, sorting, pages and CSV/PDF
+download are built in, and it also accepts `Table.Column` children.
+
+```tsx
+<DataTable data={rows} fileName="people" columns={[{ key: 'name', title: 'Name' }, { key: 'joined' }]} />
+```
+
+It works on the rows you pass it, in the browser. A PDF that contains non-Latin
+text (Bengali, Arabic, ...) is made of page images, so its text cannot be selected.
+
 ## How close is it to React Suite?
 
 [PARITY.md](PARITY.md) is generated from the TypeScript types and lists every
