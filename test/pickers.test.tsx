@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, act, renderHook } from '@testing-library/react';
-import { SelectPicker, CheckPicker, TagInput, AutoComplete, InputPicker, CheckTree, Tree, Cascader, DatePicker, DateRangePicker, DateInput, useAsyncSearch, toggleChecked, buildTree } from 'papergrass';
+import { SelectPicker, CheckPicker, TagInput, AutoComplete, InputPicker, CheckTree, Tree, Cascader, DatePicker, DateRangePicker, DateInput, useAsyncSearch, toggleChecked, buildTree, WheelDatePicker } from 'papergrass';
 
 const data = [{ label: 'Apple', value: 'a' }, { label: 'Banana', value: 'b' }];
 const tree = [{ label: 'Root', value: 'r', children: [{ label: 'One', value: '1' }, { label: 'Two', value: '2' }] }];
@@ -121,4 +121,22 @@ test('useAsyncSearch ignores a stale response', async () => {
   await act(async () => { resolvers.a(['A']); });
   expect(result.current.items).toEqual(['B']);
   vi.useRealTimers();
+});
+
+test('wheel picker clamps the day when the month changes', () => {
+  const onChange = vi.fn();
+  render(<WheelDatePicker inline defaultValue={new Date(2026, 0, 31)} onChange={onChange} />);
+  fireEvent.keyDown(screen.getByRole('spinbutton', { name: 'Month' }), { key: 'ArrowDown' });
+  const d: Date = onChange.mock.lastCall![0];
+  expect([d.getMonth(), d.getDate()]).toEqual([1, 28]);
+});
+test('wheel picker applies on OK only and stays inside its limits', () => {
+  const onChange = vi.fn();
+  render(<WheelDatePicker defaultValue={new Date(2026, 5, 15)} maxDate={new Date(2026, 5, 16)} onChange={onChange} />);
+  open();
+  fireEvent.keyDown(screen.getByRole('spinbutton', { name: 'Year' }), { key: 'End' });
+  fireEvent.keyDown(screen.getByRole('spinbutton', { name: 'Day' }), { key: 'End' });
+  expect(onChange).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'OK' }));
+  expect(onChange.mock.lastCall![0].getDate()).toBe(16);
 });

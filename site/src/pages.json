@@ -809,6 +809,15 @@
  },
  {
   "group": "Date and time",
+  "name": "WheelDatePicker",
+  "description": "Spinning wheels for date and time, as on a phone.",
+  "accessibility": "Each wheel is a spinbutton: arrow keys, Page Up and Down, Home and End.",
+  "covers": [
+   "WheelDatePicker"
+  ]
+ },
+ {
+  "group": "Date and time",
   "name": "DateRangePicker",
   "description": "Pick a start and end date.",
   "accessibility": "As DatePicker.",

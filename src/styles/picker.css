@@ -67,3 +67,14 @@ button.pg-swatch.pg-active { outline: 2px solid var(--pg-primary); outline-offse
 /* A percentage-width table would otherwise stretch the popup across the page. */
 .pg-date { width: max-content; max-width: 100%; }
 .pg-date .pg-month { width: 268px; max-width: 100%; }
+/* Spinning wheels. The band behind the centre row marks the value. */
+.pg-wheel-picker { padding: 8px; width: max-content; max-width: 100%; }
+.pg-wheels { position: relative; display: flex; justify-content: center; gap: 4px; }
+.pg-wheels::before { content: ''; position: absolute; left: 0; right: 0; top: 72px; height: 36px; background: var(--pg-sheet-alt); }
+.pg-wheel { position: relative; height: 180px; min-width: 56px; padding: 0; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; overscroll-behavior: contain; perspective: 600px; cursor: grab; user-select: none; }
+.pg-wheel::-webkit-scrollbar { display: none; }
+.pg-wheel::before, .pg-wheel::after { content: none; }
+.pg-wheel-row { display: flex; align-items: center; justify-content: center; height: 36px; padding: 0 10px; scroll-snap-align: center; white-space: nowrap; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.pg-wheel-row:first-child { margin-top: 72px; } .pg-wheel-row:last-child { margin-bottom: 72px; }
+.pg-wheel-row.pg-selected { font-weight: 600; }
+.pg-wheel.pg-dragging { scroll-snap-type: none; cursor: grabbing; }

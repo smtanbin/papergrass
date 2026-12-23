@@ -38,3 +38,4 @@ export * from './Hooks';
 export * from './aliases';
 export * from './InlineEdit';
 export * from './DataTable';
+export * from './WheelPicker';
