@@ -24,4 +24,4 @@
 - [ ] 3. Navigation and overlays
 - [ ] 4. Forms, inputs, Schema
 - [ ] 5. Pickers, trees, cascaders, date and time, hooks
-- [ ] 6. Docs site, prop table extraction, PARITY.md, README
+- [ ] 6. Docs site, prop table extraction, PARITY.md, README, GitHub Pages workflow

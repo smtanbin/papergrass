@@ -15,7 +15,7 @@ docs match [RSuite](https://rsuitejs.com/). Written from scratch.
 - No RSuite runtime dependency and no copied RSuite code or CSS.
   RSuite is installed for development only, to compare public types.
 - No translated locale packs (the `locale` mechanism exists; English ships).
-- No npm publish, no hosted docs deployment.
+- No npm publish. (The docs site is deployed to GitHub Pages, at the author's request.)
 
 ## Look
 - Paper: warm off-white surfaces, light grain, soft layered shadows.
