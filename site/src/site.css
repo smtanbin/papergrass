@@ -1,5 +1,6 @@
 @import '../../src/styles/tokens.css';
 .site-top { position: sticky; top: 0; z-index: 10; }
+.site-brand { display: flex; align-items: center; gap: 10px; }
 .site-switches { margin-inline-start: auto; padding-inline-end: 16px; }
 .site-menu, .site-only-phone { display: none; }
 .site-body { display: flex; align-items: flex-start; }

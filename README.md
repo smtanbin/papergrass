@@ -1,4 +1,4 @@
-# papergrass
+# <img src="docs/logo.svg" alt="" width="36" valign="middle"> papergrass
 
 React components that look like folded paper, with square corners and frosted-glass overlays. Component and
 prop names follow [React Suite](https://rsuitejs.com/), but the code is written
@@ -80,10 +80,15 @@ npm run api          # regenerate PARITY.md and the docs prop tables
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/);
 a Husky hook checks them, and another runs the type check and tests before a push.
 
-1. On an up-to-date `main`, run `npm version patch` (or `minor`, `major`). It
-   bumps the version, commits, tags and pushes.
-2. On GitHub, publish a release for that tag. The "Publish to npm" workflow
-   tests the code and publishes it.
+On an up-to-date `main`:
+
+```bash
+npm version patch
+```
+
+(or `minor`, `major`). It bumps the version, commits, tags and pushes. The
+"Publish to npm" workflow then tests the tag, publishes it to npm and creates the
+GitHub release. Publishing a release by hand on GitHub works too.
 
 The workflow publishes with the repository Actions secret `NPM` (an npm access token).
 

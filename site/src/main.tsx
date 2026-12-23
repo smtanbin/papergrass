@@ -97,7 +97,7 @@ function App() {
   return (
     <CustomProvider theme={theme} rtl={rtl}>
       <Navbar className="site-top">
-        <Navbar.Brand href="#/">papergrass</Navbar.Brand>
+        <Navbar.Brand href="#/" className="site-brand"><img src="./logo.svg" alt="" width={26} height={26} />papergrass</Navbar.Brand>
         <div className="site-switches">{switches}</div>
         <button type="button" className="site-menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           <span className="site-burger" aria-hidden="true" />{menu ? 'Close' : 'Menu'}
