@@ -1,4 +1,4 @@
-.pg-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .45em; height: var(--pg-h-md); padding: 0 14px; border: 1px solid var(--pg-line); border-radius: var(--pg-radius); background: var(--pg-sheet); color: var(--pg-ink); font: inherit; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: var(--pg-shadow-1); transition: background var(--pg-fast), box-shadow var(--pg-fast), transform var(--pg-fast); }
+.pg-btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .45em; height: var(--pg-h-md); padding: 0 18px; border: 1px solid var(--pg-line); border-radius: var(--pg-radius); background: var(--pg-sheet); color: var(--pg-ink); font: inherit; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; box-shadow: var(--pg-shadow-1); transition: background var(--pg-fast), box-shadow var(--pg-fast), transform var(--pg-fast); }
 .pg-btn:hover { background: var(--pg-sheet-alt); }
 .pg-btn:active, .pg-btn.pg-active { box-shadow: inset 0 1px 3px rgba(60,48,24,.22); transform: translateY(1px); }
 .pg-btn.pg-size-xs { height: var(--pg-h-xs); padding: 0 8px; font-size: .78rem; }
@@ -67,8 +67,8 @@
 
 .pg-text { margin: 0 0 .6em; }
 .pg-clamp { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
-.pg-heading { font-family: var(--pg-font-display); line-height: 1.25; margin: 0 0 .5em; font-weight: 600; }
-.pg-h1 { font-size: 2.2rem; } .pg-h2 { font-size: 1.75rem; } .pg-h3 { font-size: 1.4rem; } .pg-h4 { font-size: 1.17rem; } .pg-h5 { font-size: 1rem; } .pg-h6 { font-size: .88rem; }
+.pg-heading { font-family: var(--pg-font-display); line-height: 1.15; letter-spacing: -.022em; margin: 0 0 .5em; font-weight: 700; }
+.pg-h1 { font-size: 2.5rem; } .pg-h2 { font-size: 1.75rem; } .pg-h3 { font-size: 1.4rem; } .pg-h4 { font-size: 1.17rem; } .pg-h5 { font-size: 1rem; } .pg-h6 { font-size: .88rem; }
 .pg-heading-group > * { margin-bottom: .25em; }
 .pg-mark { background: #ffe9b3; color: #303742; border-radius: var(--pg-radius); }
 .pg-link { color: var(--pg-primary-strong); display: inline-flex; align-items: center; gap: .25em; text-decoration: none; cursor: pointer; }

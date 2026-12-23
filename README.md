@@ -29,6 +29,8 @@ export default function App() {
 
 Requires React 18 or later. Themes are `light`, `dark` and `high-contrast`;
 colours, radii and shadows are CSS variables starting with `--pg-`.
+The paper fibre, grass and folded corner travel with the components; turn them
+off with `--pg-grain: none`, `--pg-grass: none` and `--pg-fold: 0px`.
 
 ## How close is it to React Suite?
 
