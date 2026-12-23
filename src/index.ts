@@ -6,6 +6,7 @@ import './styles/overlay.css';
 import './styles/navigation.css';
 import './styles/forms.css';
 import './styles/picker.css';
+import './styles/origami.css';
 
 export * from './internal/utils';
 export { enUS, type Locale } from './internal/i18n';

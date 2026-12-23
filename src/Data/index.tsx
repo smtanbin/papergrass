@@ -313,24 +313,27 @@ export interface ProgressCircleProps extends BaseProps {
 }
 const rotation = { top: -90, right: 0, bottom: 90, left: 180 };
 export const ProgressCircle = React.forwardRef<HTMLDivElement, ProgressCircleProps>(function ProgressCircle(
-  { as: As = 'div', classPrefix, className, percent = 0, gapDegree = 0, gapPosition = 'top', showInfo = true, status, width = 120, strokeColor, strokeLinecap = 'round', strokeWidth = 6, trailColor, trailWidth = strokeWidth, sections, renderInfo, style, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, percent = 0, gapDegree = 0, gapPosition = 'top', showInfo = true, status, width = 120, strokeColor, strokeLinecap = 'butt', strokeWidth = 6, trailColor, trailWidth = strokeWidth, sections, renderInfo, style, ...rest }, ref,
 ) {
   const value = clamp(percent, 0, 100);
   const radius = 50 - Math.max(strokeWidth, trailWidth) / 2;
-  const length = 2 * Math.PI * radius;
+  // A square, drawn clockwise from the middle of the top edge.
+  const length = 8 * radius;
+  const square = `M50 ${50 - radius}h${radius}v${2 * radius}h${-2 * radius}v${-2 * radius}Z`;
   const arc = length * (1 - gapDegree / 360);
-  const turn = rotation[gapPosition] + gapDegree / 2;
+  const turn = rotation[gapPosition] + 90;
+  const gapStart = (length * gapDegree) / 720;
   let offset = 0;
-  const circle = { cx: 50, cy: 50, r: radius, fill: 'none', strokeLinecap } as const;
+  const ring = { d: square, fill: 'none', strokeLinecap, transform: `rotate(${turn} 50 50)` } as const;
   return (
     <As {...rest} ref={ref} role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={value} style={{ width, height: width, ...style }}
       className={cx(classPrefix ?? 'pg-progress-circle', status && `pg-progress-${status}`, className)}>
       <svg viewBox="0 0 100 100">
-        <circle {...circle} className="pg-progress-circle-trail" style={{ stroke: trailColor }} strokeWidth={trailWidth} strokeDasharray={`${arc} ${length}`} transform={`rotate(${turn} 50 50)`} />
+        <path {...ring} className="pg-progress-circle-trail" style={{ stroke: trailColor }} strokeWidth={trailWidth} strokeDasharray={`${arc} ${length}`} strokeDashoffset={-gapStart} />
         {(sections ?? [{ percent: value, color: strokeColor }]).map((s, i) => {
           const start = offset; offset += s.percent;
-          return s.percent > 0 && <circle key={i} {...circle} className="pg-progress-circle-bar" style={{ stroke: s.color }} strokeWidth={strokeWidth}
-            strokeDasharray={`${(arc * s.percent) / 100} ${length}`} strokeDashoffset={(-arc * start) / 100} transform={`rotate(${turn} 50 50)`} />;
+          return s.percent > 0 && <path key={i} {...ring} className="pg-progress-circle-bar" style={{ stroke: s.color }} strokeWidth={strokeWidth}
+            strokeDasharray={`${(arc * s.percent) / 100} ${length}`} strokeDashoffset={-gapStart - (arc * start) / 100} />;
         })}
       </svg>
       {showInfo && <span className="pg-progress-info">{renderInfo ? renderInfo(value, status) : statusInfo(value, status)}</span>}

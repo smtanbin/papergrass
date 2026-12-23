@@ -17,7 +17,7 @@
 .pg-nav-item.pg-disabled, .pg-nav-item:disabled { opacity: .45; cursor: not-allowed; }
 .pg-nav .pg-dropdown-anchor { display: flex; }
 .pg-nav-tabs.pg-nav, .pg-nav-tabs > .pg-nav { border-bottom: 1px solid var(--pg-line); align-items: flex-end; }
-.pg-nav-tabs .pg-nav-item { border-radius: var(--pg-radius) var(--pg-radius) 0 0; border: 1px solid transparent; margin-bottom: -1px; }
+.pg-nav-tabs .pg-nav-item { border-radius: var(--pg-radius); border: 1px solid transparent; margin-bottom: -1px; }
 .pg-nav-tabs .pg-nav-item.pg-active { background: var(--pg-sheet); border-color: var(--pg-line) var(--pg-line) var(--pg-sheet); }
 .pg-nav-subtle .pg-nav-item { border-radius: 0; } .pg-nav-subtle .pg-nav-item.pg-active { border-bottom-color: var(--pg-primary); }
 .pg-nav-pills .pg-nav-item.pg-active { background: var(--pg-primary); color: var(--pg-on-primary); }
@@ -73,7 +73,7 @@ button.pg-page:hover:not(:disabled) { background: var(--pg-sheet-alt); }
 .pg-step { flex: 1; display: flex; gap: 10px; align-items: flex-start; position: relative; }
 .pg-step:not(:last-child)::after { content: ''; flex: 1; min-width: 16px; margin-top: 15px; border-top: 2px solid var(--pg-line); order: 3; }
 .pg-step-finish:not(:last-child)::after { border-color: var(--pg-primary); }
-.pg-step-dot { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: 50%; border: 2px solid var(--pg-line-strong); font-size: .85rem; background: var(--pg-sheet); }
+.pg-step-dot { display: grid; place-items: center; width: 30px; height: 30px; flex: none; border-radius: var(--pg-radius); border: 2px solid var(--pg-line-strong); font-size: .85rem; background: var(--pg-sheet); }
 .pg-step-process .pg-step-dot { background: var(--pg-primary); border-color: var(--pg-primary); color: var(--pg-on-primary); }
 .pg-step-finish .pg-step-dot { border-color: var(--pg-primary); color: var(--pg-primary); }
 .pg-step-error .pg-step-dot { border-color: var(--pg-error); color: var(--pg-error); } .pg-step-error .pg-step-title { color: var(--pg-error); }

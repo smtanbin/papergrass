@@ -6,7 +6,7 @@ body { margin: 0; background: var(--pg-paper) var(--pg-grain); color: var(--pg-i
 .pg-muted { color: var(--pg-ink-muted); }
 .pg-close { display: inline-grid; place-items: center; border: 0; background: transparent; color: inherit; cursor: pointer; padding: 4px; border-radius: var(--pg-radius); opacity: .65; font: inherit; }
 .pg-close:hover { opacity: 1; background: var(--pg-sheet-alt); }
-.pg-spinner { display: inline-block; width: 1em; height: 1em; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: pg-spin .7s linear infinite; flex: none; }
+.pg-spinner { display: inline-block; width: 1em; height: 1em; border-radius: var(--pg-radius); border: 2px solid currentColor; border-right-color: transparent; animation: pg-spin .7s linear infinite; flex: none; }
 @keyframes pg-spin { to { transform: rotate(360deg); } }
 @keyframes pg-fade { from { opacity: 0; } }
 @keyframes pg-rise { from { opacity: 0; transform: translateY(6px); } }

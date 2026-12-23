@@ -1,6 +1,6 @@
 # papergrass
 
-React components with a paper surface and frosted-glass overlays. Component and
+React components that look like folded paper, with square corners and frosted-glass overlays. Component and
 prop names follow [React Suite](https://rsuitejs.com/), but the code is written
 from scratch and has no runtime dependencies.
 

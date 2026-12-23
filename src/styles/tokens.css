@@ -5,15 +5,17 @@
   --pg-success: #06592d; --pg-warning: #ff8000; --pg-error: #d73e48; --pg-info: #1d63c9;
 
   --pg-ink: #303742; --pg-ink-muted: #67707d; --pg-on-primary: #fff;
-  --pg-paper: #faf7f0; --pg-sheet: #fffdf8; --pg-sheet-alt: #f3eee3; --pg-line: #ddd5c4; --pg-line-strong: #bfb49d;
-  --pg-glass-bg: rgba(255, 253, 248, .74); --pg-glass-filter: saturate(180%) blur(14px);
+  --pg-paper: #eef0ec; --pg-sheet: #ffffff; --pg-sheet-alt: #e6eae3; --pg-line: #cdd3c8; --pg-line-strong: #a3ad9d;
+  --pg-glass-bg: rgba(255, 255, 255, .74); --pg-glass-filter: saturate(180%) blur(14px);
   --pg-scrim: rgba(48, 55, 66, .38);
   --pg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  --pg-shadow-1: 0 1px 1px rgba(60, 48, 24, .10), 0 1px 3px rgba(60, 48, 24, .06);
-  --pg-shadow-2: 0 2px 4px rgba(60, 48, 24, .08), 0 6px 16px rgba(60, 48, 24, .10);
-  --pg-shadow-3: 0 6px 12px rgba(60, 48, 24, .10), 0 18px 48px rgba(60, 48, 24, .18);
-  --pg-radius: 6px; --pg-radius-lg: 12px;
+  /* Flat offsets, like one sheet lying on another. */
+  --pg-shadow-1: 1px 1px 0 rgba(40, 60, 44, .14);
+  --pg-shadow-2: 4px 4px 0 rgba(40, 60, 44, .11);
+  --pg-shadow-3: 6px 6px 0 rgba(40, 60, 44, .14), 0 18px 40px rgba(40, 60, 44, .14);
+  /* Paper has square corners. Raise these to soften the whole set. */
+  --pg-radius: 0px; --pg-radius-lg: 0px; --pg-fold: 16px;
   --pg-font: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
   --pg-font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --pg-font-mono: "SF Mono", "Segoe UI Mono", "Roboto Mono", Menlo, Courier, monospace;
@@ -24,10 +26,10 @@
   --pg-primary: #2fc78a; --pg-primary-strong: #55d6a2; --pg-primary-soft: #163a2c; --pg-on-primary: #08251a;
   --pg-red: #ff8088; --pg-orange: #ffa24d; --pg-yellow: #f0c94a; --pg-green: #5fd08f; --pg-cyan: #52c8d8; --pg-blue: #7cabff; --pg-violet: #b39bff;
   --pg-success: #5fd08f; --pg-error: #ff8088; --pg-info: #7cabff;
-  --pg-ink: #ebe5d8; --pg-ink-muted: #a79f8e;
-  --pg-paper: #1b1a17; --pg-sheet: #24221e; --pg-sheet-alt: #2d2a25; --pg-line: #423e35; --pg-line-strong: #635d4f;
-  --pg-glass-bg: rgba(36, 34, 30, .72); --pg-scrim: rgba(0, 0, 0, .6);
-  --pg-shadow-1: 0 1px 2px rgba(0, 0, 0, .4); --pg-shadow-2: 0 6px 16px rgba(0, 0, 0, .45); --pg-shadow-3: 0 18px 48px rgba(0, 0, 0, .6);
+  --pg-ink: #e6eae4; --pg-ink-muted: #9fa89f;
+  --pg-paper: #171a18; --pg-sheet: #222623; --pg-sheet-alt: #2b302c; --pg-line: #3d443f; --pg-line-strong: #5d665f;
+  --pg-glass-bg: rgba(34, 38, 35, .72); --pg-scrim: rgba(0, 0, 0, .6);
+  --pg-shadow-1: 1px 1px 0 rgba(0, 0, 0, .5); --pg-shadow-2: 4px 4px 0 rgba(0, 0, 0, .4); --pg-shadow-3: 6px 6px 0 rgba(0, 0, 0, .45), 0 18px 48px rgba(0, 0, 0, .5);
   color-scheme: dark;
 }
 [data-pg-theme='high-contrast'] {
