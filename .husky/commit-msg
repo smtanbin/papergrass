@@ -1,0 +1,6 @@
+# Conventional commits, so the next version number is easy to choose.
+pattern='^((feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: .+|(Merge|Revert) .+)'
+if ! head -n1 "$1" | grep -Eq "$pattern"; then
+  echo 'Commit message must look like "fix: close the menu on Escape" (feat, fix, docs, chore, ...).'
+  exit 1
+fi

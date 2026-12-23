@@ -8,7 +8,7 @@ from scratch and has no runtime dependencies.
 
 ## Install
 
-Not published to npm. Install from GitHub:
+Until the first release is on npm, install from GitHub:
 
 ```bash
 npm install github:smtanbin/papergrass
@@ -56,6 +56,18 @@ npm run build        # library, in dist/
 npm run build:site   # docs site, in site/dist/
 npm run api          # regenerate PARITY.md and the docs prop tables
 ```
+
+## Release
+
+Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/);
+a Husky hook checks them, and another runs the type check and tests before a push.
+
+1. On an up-to-date `main`, run `npm version patch` (or `minor`, `major`). It
+   bumps the version, commits, tags and pushes.
+2. On GitHub, publish a release for that tag. The "Publish to npm" workflow
+   tests the code and publishes it.
+
+The workflow needs a repository Actions secret named `NPM_KEY` or `NPM_TOKEN`.
 
 ## Licence
 
