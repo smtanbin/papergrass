@@ -64,3 +64,6 @@ button.pg-swatch.pg-active { outline: 2px solid var(--pg-primary); outline-offse
 .pg-months-grid button:hover { background: var(--pg-sheet-alt); }
 .pg-months-grid button[aria-pressed='true'] { background: var(--pg-primary); color: var(--pg-on-primary); }
 .pg-months-grid button:disabled { opacity: .35; }
+/* A percentage-width table would otherwise stretch the popup across the page. */
+.pg-date { width: max-content; max-width: 100%; }
+.pg-date .pg-month { width: 268px; max-width: 100%; }

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { render, screen, fireEvent, act } from '@testing-library/react';
-import { Form, Schema, Checkbox, CheckboxGroup, NumberInput, PinInput, MaskedInput, Slider, RangeSlider, Rate, Toggle, RadioGroup, Radio, type FormHandle } from 'papergrass';
+import { Form, Schema, Checkbox, CheckboxGroup, NumberInput, PinInput, MaskedInput, Slider, RangeSlider, Rate, Toggle, RadioGroup, Radio, type FormHandle, InlineEdit } from 'papergrass';
 
 const model = Schema.Model({ email: Schema.Types.StringType().isRequired('need email').isEmail('bad email') });
 
@@ -78,4 +78,18 @@ test('range slider handles cannot cross', () => {
   render(<RangeSlider defaultValue={[50, 50]} onChange={onChange} />);
   fireEvent.keyDown(screen.getByRole('slider', { name: 'Minimum' }), { key: 'ArrowRight' });
   expect(onChange.mock.lastCall![0]).toEqual([50, 50]);
+});
+
+test('inline edit saves on Enter and cancels on Escape', () => {
+  const onChange = vi.fn();
+  render(<InlineEdit defaultValue="old" onChange={onChange} />);
+  fireEvent.click(screen.getByRole('button', { name: 'old' }));
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'skip' } });
+  fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Escape' });
+  expect(onChange).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole('button', { name: 'old' }));
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'new' } });
+  fireEvent.keyDown(screen.getByRole('textbox'), { key: 'Enter' });
+  expect(onChange.mock.lastCall![0]).toBe('new');
+  expect(screen.getByRole('button', { name: 'new' })).toBeInTheDocument();
 });

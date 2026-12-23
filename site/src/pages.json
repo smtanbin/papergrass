@@ -1,0 +1,864 @@
+[
+ {
+  "group": "General",
+  "name": "Button",
+  "description": "Triggers an action. Five appearances, four sizes, seven colours, loading and toggle states.",
+  "accessibility": "Native <button>. Enter and Space activate it. Toggle buttons expose aria-pressed and loading buttons aria-busy.",
+  "covers": [
+   "Button"
+  ]
+ },
+ {
+  "group": "General",
+  "name": "IconButton",
+  "description": "A button with an icon, with or without text.",
+  "accessibility": "Give an icon-only button an aria-label.",
+  "covers": [
+   "IconButton"
+  ]
+ },
+ {
+  "group": "General",
+  "name": "ButtonGroup",
+  "description": "Joins related buttons; size and disabled pass down to each.",
+  "accessibility": "role=\"group\". Label the group with aria-label.",
+  "covers": [
+   "ButtonGroup",
+   "ButtonToolbar"
+  ]
+ },
+ {
+  "group": "Layout",
+  "name": "Box",
+  "description": "A layout element with spacing and sizing shorthand props.",
+  "accessibility": "Choose the element with `as` to keep the document semantic.",
+  "covers": [
+   "Box",
+   "Center"
+  ]
+ },
+ {
+  "group": "Layout",
+  "name": "Stack",
+  "description": "Flexbox row or column with spacing and optional dividers.",
+  "accessibility": "Purely visual; reading order follows the DOM.",
+  "covers": [
+   "Stack",
+   "HStack",
+   "VStack"
+  ]
+ },
+ {
+  "group": "Layout",
+  "name": "Grid",
+  "description": "A 24-column responsive grid.",
+  "accessibility": "Keep the source order meaningful; avoid relying on push and pull.",
+  "covers": [
+   "Grid",
+   "Row",
+   "Col"
+  ]
+ },
+ {
+  "group": "Layout",
+  "name": "FlexboxGrid",
+  "description": "Grid with flex alignment controls.",
+  "accessibility": "Purely visual.",
+  "covers": [
+   "FlexboxGrid"
+  ]
+ },
+ {
+  "group": "Layout",
+  "name": "Container",
+  "description": "Page scaffold: header, sidebar, content and footer.",
+  "accessibility": "Renders header, aside, main and footer landmarks.",
+  "covers": [
+   "Container",
+   "Header",
+   "Content",
+   "Footer",
+   "Sidebar"
+  ]
+ },
+ {
+  "group": "Layout",
+  "name": "Divider",
+  "description": "Separates content, optionally with a label.",
+  "accessibility": "role=\"separator\" with aria-orientation.",
+  "covers": [
+   "Divider"
+  ]
+ },
+ {
+  "group": "Layout",
+  "name": "Splitter",
+  "description": "Resizable panels.",
+  "accessibility": "Handles are separators: focus one and use the arrow keys.",
+  "covers": [
+   "Splitter"
+  ]
+ },
+ {
+  "group": "Layout",
+  "name": "Affix",
+  "description": "Keeps content pinned while the page scrolls.",
+  "accessibility": "Make sure pinned content does not cover focused elements.",
+  "covers": [
+   "Affix"
+  ]
+ },
+ {
+  "group": "Typography",
+  "name": "Text",
+  "description": "Body text with colour, size, weight and line clamping.",
+  "accessibility": "Do not use colour as the only signal.",
+  "covers": [
+   "Text"
+  ]
+ },
+ {
+  "group": "Typography",
+  "name": "Heading",
+  "description": "Headings, levels 1 to 6.",
+  "accessibility": "Keep levels in order so screen readers can navigate.",
+  "covers": [
+   "Heading",
+   "HeadingGroup"
+  ]
+ },
+ {
+  "group": "Typography",
+  "name": "Highlight",
+  "description": "Marks matching text.",
+  "accessibility": "Uses <mark>.",
+  "covers": [
+   "Highlight"
+  ]
+ },
+ {
+  "group": "Typography",
+  "name": "Link",
+  "description": "Anchor with underline and external options.",
+  "accessibility": "External links set rel=\"noopener noreferrer\".",
+  "covers": [
+   "Link"
+  ]
+ },
+ {
+  "group": "Typography",
+  "name": "Kbd",
+  "description": "Shows a keyboard key.",
+  "accessibility": "Uses <kbd>.",
+  "covers": [
+   "Kbd"
+  ]
+ },
+ {
+  "group": "Typography",
+  "name": "VisuallyHidden",
+  "description": "Text for screen readers only.",
+  "accessibility": "Use it to name icon-only controls.",
+  "covers": [
+   "VisuallyHidden"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Avatar",
+  "description": "A picture, initials or fallback icon.",
+  "accessibility": "Pass alt when the avatar carries meaning.",
+  "covers": [
+   "Avatar",
+   "AvatarGroup"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Badge",
+  "description": "A count or dot on another element.",
+  "accessibility": "Include the count in the accessible name of the target.",
+  "covers": [
+   "Badge"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Tag",
+  "description": "A small label, optionally removable.",
+  "accessibility": "The close button is labelled.",
+  "covers": [
+   "Tag",
+   "TagGroup"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Card",
+  "description": "A sheet of paper for grouped content.",
+  "accessibility": "Use a heading in the header.",
+  "covers": [
+   "Card",
+   "CardGroup"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Panel",
+  "description": "A titled, optionally collapsible section.",
+  "accessibility": "Collapsible headers are keyboard buttons with aria-expanded.",
+  "covers": [
+   "Panel",
+   "PanelGroup"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Accordion",
+  "description": "Panels where one is open at a time.",
+  "accessibility": "Headers are buttons with aria-expanded.",
+  "covers": [
+   "Accordion"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "List",
+  "description": "Vertical list, optionally sortable by drag and drop.",
+  "accessibility": "role=\"list\". Drag sorting needs a pointer; offer another way to reorder.",
+  "covers": [
+   "List"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Table",
+  "description": "Rows and columns with sorting, fixed columns, trees and expandable rows.",
+  "accessibility": "Sort buttons sit in the headers, which expose aria-sort.",
+  "covers": [
+   "Table"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Stat",
+  "description": "A headline number with a trend.",
+  "accessibility": "Rendered as a description list.",
+  "covers": [
+   "Stat",
+   "StatGroup"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Timeline",
+  "description": "Events in order.",
+  "accessibility": "Rendered as a list.",
+  "covers": [
+   "Timeline"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Calendar",
+  "description": "A month calendar.",
+  "accessibility": "Arrow keys move by day and week; Page Up and Down by month.",
+  "covers": [
+   "Calendar"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Carousel",
+  "description": "Slides with indicators.",
+  "accessibility": "Autoplay pauses on hover and focus; hidden slides are inert.",
+  "covers": [
+   "Carousel"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Image",
+  "description": "An image with fallback and placeholder.",
+  "accessibility": "Always describe meaningful images with alt.",
+  "covers": [
+   "Image"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "EmptyState",
+  "description": "What to show when there is nothing to show.",
+  "accessibility": "Uses a real heading.",
+  "covers": [
+   "EmptyState"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Placeholder",
+  "description": "Skeletons while content loads.",
+  "accessibility": "Hidden from screen readers; announce loading separately.",
+  "covers": [
+   "Placeholder"
+  ]
+ },
+ {
+  "group": "Data display",
+  "name": "Progress",
+  "description": "Line and circle progress.",
+  "accessibility": "role=\"progressbar\" with the current value.",
+  "covers": [
+   "Progress",
+   "ProgressCircle"
+  ]
+ },
+ {
+  "group": "Feedback",
+  "name": "Loader",
+  "description": "A spinner.",
+  "accessibility": "role=\"status\" with hidden loading text.",
+  "covers": [
+   "Loader"
+  ]
+ },
+ {
+  "group": "Feedback",
+  "name": "Message",
+  "description": "An inline message.",
+  "accessibility": "role=\"alert\".",
+  "covers": [
+   "Message"
+  ]
+ },
+ {
+  "group": "Feedback",
+  "name": "Notification",
+  "description": "A titled notice, usually shown by the toaster.",
+  "accessibility": "role=\"alert\". Keep important notices until dismissed.",
+  "covers": [
+   "Notification"
+  ]
+ },
+ {
+  "group": "Feedback",
+  "name": "Modal",
+  "description": "A dialog that traps focus.",
+  "accessibility": "Focus is trapped, Escape closes, and focus returns to the trigger.",
+  "covers": [
+   "Modal"
+  ]
+ },
+ {
+  "group": "Feedback",
+  "name": "Drawer",
+  "description": "A panel that slides from an edge.",
+  "accessibility": "Same keyboard behaviour as Modal.",
+  "covers": [
+   "Drawer"
+  ]
+ },
+ {
+  "group": "Feedback",
+  "name": "useDialog",
+  "description": "Promise-based alert, confirm and prompt.",
+  "accessibility": "Uses an alertdialog.",
+  "covers": [
+   "useDialog"
+  ]
+ },
+ {
+  "group": "Feedback",
+  "name": "Whisper",
+  "description": "Attaches a Tooltip or Popover to a trigger.",
+  "accessibility": "Use hover and focus together so keyboard users see it. Escape closes.",
+  "covers": [
+   "Whisper",
+   "Tooltip",
+   "Popover"
+  ]
+ },
+ {
+  "group": "Feedback",
+  "name": "Animation",
+  "description": "Fade, collapse, bounce and slide transitions.",
+  "accessibility": "Animations are shortened when the user prefers reduced motion.",
+  "covers": [
+   "Animation"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Nav",
+  "description": "A set of navigation links or tabs.",
+  "accessibility": "The current item has aria-current=\"page\".",
+  "covers": [
+   "Nav"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Navbar",
+  "description": "Top application bar, frosted by default.",
+  "accessibility": "Renders a header; the toggle reports aria-expanded.",
+  "covers": [
+   "Navbar"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Sidenav",
+  "description": "Side navigation with collapsible groups.",
+  "accessibility": "Groups are buttons with aria-expanded.",
+  "covers": [
+   "Sidenav"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Dropdown",
+  "description": "A button that opens a menu.",
+  "accessibility": "Arrow keys move between items; Escape closes.",
+  "covers": [
+   "Dropdown"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Menu",
+  "description": "A standalone menu.",
+  "accessibility": "role=\"menu\" with arrow-key focus.",
+  "covers": [
+   "Menu"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Breadcrumb",
+  "description": "Shows the path to the current page.",
+  "accessibility": "A labelled nav landmark; the last item has aria-current.",
+  "covers": [
+   "Breadcrumb"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Pagination",
+  "description": "Page navigation.",
+  "accessibility": "Buttons are labelled; the current page has aria-current.",
+  "covers": [
+   "Pagination"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Tabs",
+  "description": "Tabbed content.",
+  "accessibility": "Follows the tabs pattern: arrow keys move between tabs.",
+  "covers": [
+   "Tabs"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "Steps",
+  "description": "Progress through stages.",
+  "accessibility": "The current step has aria-current=\"step\".",
+  "covers": [
+   "Steps"
+  ]
+ },
+ {
+  "group": "Navigation",
+  "name": "CommandPalette",
+  "description": "Search and run commands. Press Ctrl or Cmd + J here.",
+  "accessibility": "Combobox with a listbox; arrows and Enter.",
+  "covers": [
+   "CommandPalette"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Form",
+  "description": "Form state and validation with Schema models.",
+  "accessibility": "Labels, help text and errors are linked to their controls.",
+  "covers": [
+   "Form",
+   "FormControl",
+   "FormControlLabel",
+   "FormErrorMessage",
+   "FormErrorSummary",
+   "FormGroup",
+   "FormHelpText",
+   "FormStack"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Schema",
+  "description": "Validation rules, usable without a form.",
+  "accessibility": "Show errors in text, not only colour.",
+  "covers": [
+   "Schema"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Input",
+  "description": "Single-line text input.",
+  "accessibility": "Always give it a label.",
+  "covers": [
+   "Input"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Textarea",
+  "description": "Multi-line input with optional autosize.",
+  "accessibility": "Always give it a label.",
+  "covers": [
+   "Textarea"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "InputGroup",
+  "description": "Input with addons and buttons.",
+  "accessibility": "Label the input, not the addon.",
+  "covers": [
+   "InputGroup"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "NumberInput",
+  "description": "Numeric input with steppers.",
+  "accessibility": "Spinbutton; arrow keys step.",
+  "covers": [
+   "NumberInput",
+   "InputNumber"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "PasswordInput",
+  "description": "Password with a visibility button and strength meter.",
+  "accessibility": "The visibility button reports aria-pressed.",
+  "covers": [
+   "PasswordInput",
+   "PasswordStrengthMeter"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "MaskedInput",
+  "description": "Input that follows a pattern.",
+  "accessibility": "Describe the expected format.",
+  "covers": [
+   "MaskedInput"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "PinInput",
+  "description": "One-time codes and PINs.",
+  "accessibility": "Each cell is labelled; paste fills all cells.",
+  "covers": [
+   "PinInput"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Checkbox",
+  "description": "Checkboxes and groups.",
+  "accessibility": "Native checkboxes, including the mixed state.",
+  "covers": [
+   "Checkbox",
+   "CheckboxGroup"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Radio",
+  "description": "Single choice.",
+  "accessibility": "Native radios in a radiogroup.",
+  "covers": [
+   "Radio",
+   "RadioGroup"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "RadioTile",
+  "description": "Choice shown as cards.",
+  "accessibility": "Native radios behind each tile.",
+  "covers": [
+   "RadioTile",
+   "RadioTileGroup"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Toggle",
+  "description": "On and off switch.",
+  "accessibility": "role=\"switch\"; give it a label.",
+  "covers": [
+   "Toggle"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Slider",
+  "description": "Pick a number or a range.",
+  "accessibility": "Arrows, Page Up/Down, Home and End.",
+  "covers": [
+   "Slider",
+   "RangeSlider"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Rate",
+  "description": "Star rating.",
+  "accessibility": "A slider: arrow keys change the value.",
+  "covers": [
+   "Rate"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "SegmentedControl",
+  "description": "A compact single choice.",
+  "accessibility": "Native radios.",
+  "covers": [
+   "SegmentedControl"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "InlineEdit",
+  "description": "Text that edits in place.",
+  "accessibility": "Click or focus to edit; Enter saves, Escape cancels.",
+  "covers": [
+   "InlineEdit"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Uploader",
+  "description": "File upload with progress.",
+  "accessibility": "The trigger is a button; dropping is optional.",
+  "covers": [
+   "Uploader"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "ColorPicker",
+  "description": "Choose a colour.",
+  "accessibility": "Swatches are labelled with their value.",
+  "covers": [
+   "ColorPicker"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "AutoComplete",
+  "description": "Suggestions while typing.",
+  "accessibility": "Combobox with listbox.",
+  "covers": [
+   "AutoComplete"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "TagInput",
+  "description": "Type to create tags.",
+  "accessibility": "Each tag has a labelled remove button.",
+  "covers": [
+   "TagInput"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "SelectPicker",
+  "description": "Searchable single select.",
+  "accessibility": "Combobox; arrows and Enter choose, Escape closes.",
+  "covers": [
+   "SelectPicker"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "CheckPicker",
+  "description": "Multiple select with checkboxes.",
+  "accessibility": "Multiselectable listbox.",
+  "covers": [
+   "CheckPicker"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "TagPicker",
+  "description": "Multiple select shown as tags.",
+  "accessibility": "Multiselectable listbox; Backspace removes the last tag.",
+  "covers": [
+   "TagPicker"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "InputPicker",
+  "description": "Select that can create options.",
+  "accessibility": "As SelectPicker.",
+  "covers": [
+   "InputPicker"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Tree",
+  "description": "A tree view.",
+  "accessibility": "Arrow keys move, expand and collapse.",
+  "covers": [
+   "Tree"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "CheckTree",
+  "description": "Tree with cascading checkboxes.",
+  "accessibility": "Items expose aria-checked, including mixed.",
+  "covers": [
+   "CheckTree"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "TreePicker",
+  "description": "Tree inside a picker.",
+  "accessibility": "As Tree.",
+  "covers": [
+   "TreePicker"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "CheckTreePicker",
+  "description": "Check tree inside a picker.",
+  "accessibility": "As CheckTree.",
+  "covers": [
+   "CheckTreePicker"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "Cascader",
+  "description": "Pick through columns.",
+  "accessibility": "Arrow keys move between columns.",
+  "covers": [
+   "Cascader",
+   "CascadeTree"
+  ]
+ },
+ {
+  "group": "Data entry",
+  "name": "MultiCascader",
+  "description": "Multiple choice through columns.",
+  "accessibility": "As Cascader, with checkboxes.",
+  "covers": [
+   "MultiCascader",
+   "MultiCascadeTree"
+  ]
+ },
+ {
+  "group": "Date and time",
+  "name": "DateInput",
+  "description": "Type a date.",
+  "accessibility": "State the format; arrows step the part under the caret.",
+  "covers": [
+   "DateInput"
+  ]
+ },
+ {
+  "group": "Date and time",
+  "name": "DateRangeInput",
+  "description": "Type a date range.",
+  "accessibility": "Both fields are labelled.",
+  "covers": [
+   "DateRangeInput"
+  ]
+ },
+ {
+  "group": "Date and time",
+  "name": "DatePicker",
+  "description": "Pick a date, date and time, or month.",
+  "accessibility": "Type in the field or use the calendar with the keyboard.",
+  "covers": [
+   "DatePicker"
+  ]
+ },
+ {
+  "group": "Date and time",
+  "name": "DateRangePicker",
+  "description": "Pick a start and end date.",
+  "accessibility": "As DatePicker.",
+  "covers": [
+   "DateRangePicker"
+  ]
+ },
+ {
+  "group": "Date and time",
+  "name": "TimePicker",
+  "description": "Pick a time.",
+  "accessibility": "Each column is a listbox.",
+  "covers": [
+   "TimePicker"
+  ]
+ },
+ {
+  "group": "Date and time",
+  "name": "TimeRangePicker",
+  "description": "Pick a start and end time.",
+  "accessibility": "As TimePicker.",
+  "covers": [
+   "TimeRangePicker"
+  ]
+ },
+ {
+  "group": "Utilities",
+  "name": "CustomProvider",
+  "description": "Theme, direction, locale and default props.",
+  "accessibility": "Dark and high-contrast themes are built in.",
+  "covers": [
+   "CustomProvider"
+  ]
+ },
+ {
+  "group": "Utilities",
+  "name": "toaster",
+  "description": "Show messages from anywhere.",
+  "accessibility": "Messages use role=\"alert\".",
+  "covers": [
+   "useToaster",
+   "toaster"
+  ]
+ },
+ {
+  "group": "Utilities",
+  "name": "Hooks",
+  "description": "Media queries, clipboard and search hooks.",
+  "accessibility": "Announce copy results to screen readers.",
+  "covers": [
+   "useMediaQuery",
+   "useBreakpointValue",
+   "useClipboard",
+   "useAsyncSearch",
+   "useLocaleSearch",
+   "useFormControl",
+   "StyleRegistry",
+   "createStyleRegistry",
+   "DOMHelper"
+  ]
+ }
+]

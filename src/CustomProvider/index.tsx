@@ -1,10 +1,11 @@
 import * as React from 'react';
 import { enUS, Locale } from '../internal/i18n';
 
+export type Theme = 'light' | 'dark' | 'high-contrast';
 export interface CustomProviderProps {
   children?: React.ReactNode;
   /** Colour theme applied to `document.body`. */
-  theme?: 'light' | 'dark' | 'high-contrast';
+  theme?: Theme;
   /** Text direction. */
   rtl?: boolean;
   /** Partial locale strings merged over English. */

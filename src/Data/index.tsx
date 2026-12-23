@@ -341,7 +341,7 @@ const BaseProgress = React.forwardRef<HTMLDivElement, ProgressLineProps>((p, ref
 export const Progress = Object.assign(BaseProgress, { Line: ProgressLine, Circle: ProgressCircle });
 
 /* Placeholder */
-interface PlaceholderProps extends BaseProps { active?: boolean }
+export interface PlaceholderProps extends BaseProps { active?: boolean }
 const skeleton = (name: string, render: (p: any) => React.ReactNode) =>
   function Skeleton({ as: As = 'div', classPrefix, className, active, ...props }: any) {
     const { rows, rowHeight, rowMargin, columns, graph, width, height, ...rest } = props;

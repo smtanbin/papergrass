@@ -35,3 +35,4 @@ export * from './ColorPicker';
 export * from './DatePicker';
 export * from './Hooks';
 export * from './aliases';
+export * from './InlineEdit';

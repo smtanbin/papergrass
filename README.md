@@ -1,0 +1,62 @@
+# papergrass
+
+React components with a paper surface and frosted-glass overlays. Component and
+prop names follow [React Suite](https://rsuitejs.com/), but the code is written
+from scratch and has no runtime dependencies.
+
+**Docs:** https://smtanbin.github.io/papergrass/
+
+## Install
+
+Not published to npm. Install from GitHub:
+
+```bash
+npm install github:smtanbin/papergrass
+```
+
+```tsx
+import { Button, CustomProvider } from 'papergrass';
+import 'papergrass/styles.css';
+
+export default function App() {
+  return (
+    <CustomProvider theme="light">
+      <Button appearance="primary">Save</Button>
+    </CustomProvider>
+  );
+}
+```
+
+Requires React 18 or later. Themes are `light`, `dark` and `high-contrast`;
+colours, radii and shadows are CSS variables starting with `--pg-`.
+
+## How close is it to React Suite?
+
+[PARITY.md](PARITY.md) is generated from the TypeScript types and lists every
+prop name that is not implemented. The main differences:
+
+- No virtualised lists or tables.
+- English strings only; pass your own `locale` for other languages.
+- Fewer transition lifecycle callbacks (`onEnter`, `onExiting`, ...).
+- CSS shorthand props (`m`, `p`, `w`, ...) are on `Box` only.
+- Styles are a static stylesheet, not generated at runtime.
+- Matching prop names do not guarantee identical behaviour.
+
+It is not a drop-in replacement, and it has not had a screen reader audit or
+visual testing across browsers (only Chromium).
+
+## Develop
+
+```bash
+npm install
+npm run dev          # docs site
+npm test
+npm run typecheck
+npm run build        # library, in dist/
+npm run build:site   # docs site, in site/dist/
+npm run api          # regenerate PARITY.md and the docs prop tables
+```
+
+## Licence
+
+MIT

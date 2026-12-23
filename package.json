@@ -35,7 +35,8 @@
     "build:site": "node scripts/api.mjs && vite build --config site/vite.config.ts",
     "api": "node scripts/api.mjs",
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
