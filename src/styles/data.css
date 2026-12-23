@@ -113,7 +113,7 @@
 
 .pg-loader { display: inline-flex; align-items: center; gap: 8px; }
 .pg-loader .pg-spinner { width: 20px; height: 20px; color: var(--pg-primary); }
-.pg-loader-xs .pg-spinner { width: 12px; height: 12px; } .pg-loader-md .pg-spinner { width: 32px; height: 32px; border-width: 3px; } .pg-loader-lg .pg-spinner { width: 56px; height: 56px; border-width: 4px; }
+.pg-loader-xs .pg-spinner { width: 12px; height: 12px; } .pg-loader-md .pg-spinner { width: 32px; height: 32px;} .pg-loader-lg .pg-spinner { width: 56px; height: 56px; }
 .pg-loader-fast .pg-spinner { animation-duration: .4s; } .pg-loader-slow .pg-spinner { animation-duration: 1.4s; } .pg-loader-paused .pg-spinner { animation-play-state: paused; }
 .pg-loader-vertical { flex-direction: column; }
 .pg-loader-inverse { color: #fff; } .pg-loader-inverse .pg-spinner { color: #fff; }
