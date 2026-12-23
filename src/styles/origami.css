@@ -1,12 +1,12 @@
 /* Folded paper. Loaded last, on top of the component styles. */
 
-/* A dog-ear: the upper triangle is the flap, casting a shadow onto the sheet;
-   the lower one is the green sheet underneath. Nothing shows through. */
+/* A dog-ear in plain paper: the upper triangle is the flap, casting a shadow onto
+   the sheet; the lower one is the soft shade where the corner lifted. */
 :where(.pg-card, .pg-panel, .pg-modal, .pg-popover, .pg-notification, .pg-stat, .pg-tile) { position: relative; }
 .pg-card::after, .pg-panel.pg-bordered::after, .pg-panel.pg-shaded::after, .pg-modal:not(.pg-drawer)::after,
 .pg-popover::after, .pg-notification::after, .pg-stat.pg-bordered::after, .pg-tile::after {
   content: ''; position: absolute; right: 0; bottom: 0; width: var(--pg-fold); height: var(--pg-fold); pointer-events: none;
-  background: linear-gradient(to bottom right, var(--pg-line) 50%, var(--pg-primary) 50%);
+  background: linear-gradient(to bottom right, var(--pg-sheet) 50%, var(--pg-line) 50%);
   box-shadow: -2px -2px 6px -1px rgba(16, 32, 22, .24);
   transition: width var(--pg-fast), height var(--pg-fast);
 }
