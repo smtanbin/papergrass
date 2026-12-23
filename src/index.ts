@@ -34,3 +34,4 @@ export * from './Cascader';
 export * from './ColorPicker';
 export * from './DatePicker';
 export * from './Hooks';
+export * from './aliases';

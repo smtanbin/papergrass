@@ -1,0 +1,38 @@
+// RSuite also exports sub-components under flat names.
+import { createComponent } from './internal/component';
+import { Accordion, Card, List, Placeholder, Progress, Stat, Timeline } from './Data';
+import { Animation, Splitter } from './Utility';
+import { Breadcrumb, Dropdown, Nav, Navbar, Sidenav, Steps, Tabs } from './Navigation';
+import { Drawer, Modal } from './Overlay';
+import { FlexboxGrid } from './Layout';
+import { InputGroup } from './Input';
+import { Button } from './Button';
+import { Table } from './Table';
+
+export const AccordionPanel = Accordion.Panel;
+export const PanelHeader = createComponent('PanelHeader', 'panel-header');
+export const PanelBody = createComponent('PanelBody', 'panel-body');
+export const CardHeader = Card.Header, CardBody = Card.Body, CardFooter = Card.Footer;
+export const ListItem = List.Item;
+export const PlaceholderParagraph = Placeholder.Paragraph, PlaceholderGrid = Placeholder.Grid, PlaceholderGraph = Placeholder.Graph;
+export const ProgressLine = Progress.Line;
+export const StatLabel = Stat.Label, StatValue = Stat.Value, StatTrend = Stat.Trend, StatValueUnit = Stat.ValueUnit, StatHelpText = Stat.HelpText;
+export const TimelineItem = Timeline.Item;
+export const Bounce = Animation.Bounce, Collapse = Animation.Collapse, Fade = Animation.Fade, Slide = Animation.Slide;
+export const SplitterPanel = Splitter.Panel;
+export const BreadcrumbItem = Breadcrumb.Item;
+export const DropdownItem = Dropdown.Item, DropdownMenu = Dropdown.Menu, DropdownSeparator = Dropdown.Separator;
+export const NavItem = Nav.Item, NavMenu = Nav.Menu, NavDropdown = Nav.Dropdown, NavMegaMenu = Nav.MegaMenu;
+export const NavDropdownItem = Dropdown.Item, NavDropdownMenu = Dropdown.Menu;
+export const NavbarBrand = Navbar.Brand, NavbarContent = Navbar.Content, NavbarToggle = Navbar.Toggle;
+export const NavbarItem = Nav.Item, NavbarDropdown = Nav.Dropdown, NavbarDropdownItem = Dropdown.Item, NavbarDropdownMenu = Dropdown.Menu;
+export const SidenavHeader = Sidenav.Header, SidenavBody = Sidenav.Body, SidenavFooter = Sidenav.Footer, SidenavGroupLabel = Sidenav.GroupLabel, SidenavToggle = Sidenav.Toggle;
+export const SidenavItem = Sidenav.Item, SidenavDropdown = Sidenav.Menu, SidenavDropdownItem = Dropdown.Item;
+export const StepItem = Steps.Item;
+export const Tab = Tabs.Tab;
+export const ModalHeader = Modal.Header, ModalTitle = Modal.Title, ModalBody = Modal.Body, ModalFooter = Modal.Footer, ModalDialog = Modal.Dialog;
+export const DrawerHeader = Drawer.Header, DrawerTitle = Drawer.Title, DrawerBody = Drawer.Body, DrawerFooter = Drawer.Footer, DrawerActions = Drawer.Actions;
+export const FlexboxGridItem = FlexboxGrid.Item;
+export const InputGroupAddon = InputGroup.Addon, InputGroupButton = InputGroup.Button;
+export const TableColumn = Table.Column, TableColumnGroup = Table.ColumnGroup, TableCell = Table.Cell, TableHeaderCell = Table.HeaderCell;
+export const DropdownToggle = Button, NavDropdownToggle = Button, NavbarDropdownToggle = Button, SidenavDropdownToggle = Button;

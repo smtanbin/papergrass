@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { cx, clamp, useControlled, useEvent, mergeRefs, toCss } from '../internal/utils';
 import { BaseProps } from '../internal/component';
-import { SearchIcon } from '../internal/icons';
-import { Modal } from '../Overlay';
+import { CloseIcon, SearchIcon } from '../internal/icons';
+import { Modal, ModalProps } from '../Overlay';
 import { useCustom } from '../CustomProvider';
 
 /* Affix */
@@ -159,53 +159,97 @@ const BaseSplitter = React.forwardRef<HTMLDivElement, SplitterProps>(function Sp
 export const Splitter = Object.assign(BaseSplitter, { Panel: SplitterPanel });
 
 /* CommandPalette */
-export interface Command { id: string; label: string; group?: string; keywords?: string[]; icon?: React.ReactNode; shortcut?: React.ReactNode; disabled?: boolean; onRun?: () => void }
-export interface CommandPaletteProps {
-  open?: boolean; defaultOpen?: boolean;
-  commands: Command[];
+export interface CommandDataItem {
+  value: string | number;
+  label: string;
+  keywords?: readonly string[];
+  group?: string;
+  description?: React.ReactNode;
+  icon?: React.ReactNode;
+  shortcut?: React.ReactNode;
+  disabled?: boolean;
+}
+export interface CommandPaletteProps<T extends CommandDataItem = CommandDataItem> extends Omit<ModalProps, 'as' | 'dialogAs' | 'isDrawer' | 'children' | 'role' | 'onSelect' | 'title' | 'filter'> {
+  title?: React.ReactNode;
+  data: readonly T[];
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
   /** Key that toggles the palette together with Ctrl or Cmd. */
   hotkey?: string | false;
+  searchValue?: string; defaultSearchValue?: string;
+  /** Set false when `data` is already filtered, e.g. by a server. */
+  filter?: boolean;
+  searchLocale?: string | string[];
+  collatorOptions?: Intl.CollatorOptions;
+  loading?: boolean;
+  closeOnSelect?: boolean;
   placeholder?: string;
-  width?: number | string;
-  onOpenChange?: (open: boolean) => void;
-  onSelect?: (command: Command) => void;
+  inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
+  inputRef?: React.Ref<HTMLInputElement>;
+  footer?: React.ReactNode;
+  renderItem?: (item: T) => React.ReactNode;
+  renderEmpty?: (query: string) => React.ReactNode;
+  renderError?: (error: Error, retry: () => void) => React.ReactNode;
+  onSearch?: (query: string, event: React.ChangeEvent<HTMLInputElement>) => void;
+  onSelect?: (value: T['value'], item: T, event: React.SyntheticEvent) => void;
 }
-export function CommandPalette({ open, defaultOpen = false, commands, hotkey = 'k', placeholder, width = 560, onOpenChange, onSelect }: CommandPaletteProps) {
+export function CommandPalette<T extends CommandDataItem = CommandDataItem>({ title = 'Command palette', data, open, defaultOpen = false, onOpenChange, onOpen, onClose, hotkey = 'k', searchValue, defaultSearchValue = '', filter = true, searchLocale, collatorOptions, loading, closeOnSelect = true, placeholder, inputProps, inputRef, footer, renderItem, renderEmpty, renderError, onSearch, onSelect, size = 560, dialogClassName, closeButton, ...modal }: CommandPaletteProps<T>) {
   const { locale } = useCustom();
   const [shown, setShown] = useControlled(open, defaultOpen);
-  const [query, setQuery] = React.useState('');
+  const [query, setQuery] = useControlled(searchValue, defaultSearchValue);
   const [index, setIndex] = React.useState(0);
+  const [error, setError] = React.useState<Error | null>(null);
+  const last = React.useRef<[T, React.SyntheticEvent] | null>(null);
   const id = React.useId();
-  const set = useEvent((o: boolean) => { setShown(o); onOpenChange?.(o); if (!o) { setQuery(''); setIndex(0); } });
+  const set = useEvent((o: boolean, event?: React.SyntheticEvent) => {
+    setShown(o); onOpenChange?.(o);
+    if (!o) { setQuery(''); setIndex(0); setError(null); onClose?.(event!); }
+  });
   const toggle = useEvent((e: KeyboardEvent) => {
     if (hotkey && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === hotkey) { e.preventDefault(); set(!shown); }
   });
   React.useEffect(() => { document.addEventListener('keydown', toggle); return () => document.removeEventListener('keydown', toggle); }, [toggle]);
-  const q = query.toLowerCase();
-  const list = commands.filter(c => [c.label, c.group ?? '', ...(c.keywords ?? [])].some(t => t.toLowerCase().includes(q)));
-  const run = (c?: Command) => { if (!c || c.disabled) return; set(false); c.onRun?.(); onSelect?.(c); };
+  const fold = (s: string) => ((collatorOptions?.sensitivity ?? 'base') === 'base' ? s.normalize('NFD').replace(/\p{M}/gu, '') : s).toLocaleLowerCase(searchLocale);
+  const q = fold(query);
+  const list = filter ? data.filter(c => [c.label, c.group ?? '', ...(c.keywords ?? [])].some(t => fold(t).includes(q))) : data;
+  const run = (item: T | undefined, event: React.SyntheticEvent) => {
+    if (!item || item.disabled) return;
+    last.current = [item, event];
+    try { onSelect?.(item.value, item, event); setError(null); }
+    catch (e) { if (!renderError) throw e; setError(e as Error); return; }
+    if (closeOnSelect) set(false, event);
+  };
   return (
-    <Modal open={shown} onClose={() => set(false)} size={toCss(width)} dialogClassName="pg-palette" aria-label="Command palette">
+    <Modal {...modal} open={shown} onOpen={onOpen} onClose={e => set(false, e)} size={toCss(size)} closeButton={closeButton} dialogClassName={cx('pg-palette', dialogClassName)}
+      aria-label={typeof title === 'string' ? title : 'Command palette'}>
       <div className="pg-palette-search">
         <SearchIcon />
-        <input autoFocus role="combobox" aria-expanded="true" aria-controls={id} aria-activedescendant={list[index] ? `${id}-${index}` : undefined}
-          aria-label={locale.search} placeholder={placeholder ?? locale.search} value={query}
-          onChange={e => { setQuery(e.target.value); setIndex(0); }}
+        <input autoFocus {...inputProps} ref={inputRef} role="combobox" aria-expanded="true" aria-controls={id} aria-busy={loading || undefined}
+          aria-activedescendant={list[index] ? `${id}-${index}` : undefined} aria-label={locale.search} placeholder={placeholder ?? locale.search} value={query}
+          onChange={e => { setQuery(e.target.value); setIndex(0); onSearch?.(e.target.value, e); }}
           onKeyDown={e => {
+            inputProps?.onKeyDown?.(e);
             if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setIndex(i => (i + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % (list.length || 1)); }
-            if (e.key === 'Enter') { e.preventDefault(); run(list[index]); }
+            if (e.key === 'Enter') { e.preventDefault(); run(list[index], e); }
           }} />
+        {loading && <span className="pg-spinner" />}
+        {closeButton && <button type="button" className="pg-close" aria-label={locale.close} onClick={e => set(false, e)}><CloseIcon /></button>}
       </div>
-      <div role="listbox" id={id} className="pg-options">
-        {list.map((c, i) => (
-          <React.Fragment key={c.id}>
-            {c.group && c.group !== list[i - 1]?.group && <div className="pg-option-group">{c.group}</div>}
-            <div role="option" id={`${id}-${i}`} aria-selected={i === index} aria-disabled={c.disabled || undefined} className={cx('pg-option', { 'pg-focus': i === index, 'pg-disabled': c.disabled })}
-              onMouseEnter={() => setIndex(i)} onClick={() => run(c)}>{c.icon}<span className="pg-menu-label">{c.label}</span>{c.shortcut}</div>
-          </React.Fragment>
-        ))}
-        {!list.length && <div className="pg-options-empty">{locale.noResults}</div>}
-      </div>
+      {error && renderError ? renderError(error, () => last.current && run(...last.current)) : (
+        <div role="listbox" id={id} className="pg-options">
+          {list.map((c, i) => (
+            <React.Fragment key={c.value}>
+              {c.group && c.group !== list[i - 1]?.group && <div className="pg-option-group">{c.group}</div>}
+              <div role="option" id={`${id}-${i}`} aria-selected={i === index} aria-disabled={c.disabled || undefined} className={cx('pg-option', { 'pg-focus': i === index, 'pg-disabled': c.disabled })}
+                onMouseEnter={() => setIndex(i)} onClick={e => run(c, e)}>
+                {renderItem ? renderItem(c) : <>{c.icon}<span className="pg-menu-label">{c.label}{c.description && <div className="pg-muted">{c.description}</div>}</span>{c.shortcut}</>}
+              </div>
+            </React.Fragment>
+          ))}
+          {!list.length && !loading && <div className="pg-options-empty">{renderEmpty ? renderEmpty(query) : locale.noResults}</div>}
+        </div>
+      )}
+      {footer && <div className="pg-picker-footer">{footer}</div>}
     </Modal>
   );
 }

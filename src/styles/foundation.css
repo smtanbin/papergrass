@@ -80,3 +80,9 @@
 .pg-image.pg-bordered { border: 1px solid var(--pg-line); padding: 4px; background: var(--pg-sheet); }
 .pg-image.pg-rounded { border-radius: var(--pg-radius-lg); } .pg-image.pg-circle { border-radius: 50%; } .pg-image.pg-shaded { box-shadow: var(--pg-shadow-2); }
 .pg-image.pg-zoomed { transition: transform var(--pg-fast); } .pg-image.pg-zoomed:hover { transform: scale(1.05); }
+@media (max-width: 575px) { .pg-col-hidden-xs { display: none; } }
+@media (min-width: 576px) and (max-width: 767px) { .pg-col-hidden-sm { display: none; } }
+@media (min-width: 768px) and (max-width: 991px) { .pg-col-hidden-md { display: none; } }
+@media (min-width: 992px) and (max-width: 1199px) { .pg-col-hidden-lg { display: none; } }
+@media (min-width: 1200px) and (max-width: 1399px) { .pg-col-hidden-xl { display: none; } }
+@media (min-width: 1400px) { .pg-col-hidden-xxl { display: none; } }

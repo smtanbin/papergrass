@@ -24,6 +24,11 @@ export interface ListPickerProps extends PickerBaseProps, DataProps {
   renderMenuItem?: (label: React.ReactNode, item: any) => React.ReactNode;
   renderMenuGroup?: (title: React.ReactNode, group: any) => React.ReactNode;
   renderMenu?: (menu: React.ReactNode) => React.ReactNode;
+  /** RSuite 6 names for `renderMenuItem`, `renderMenuGroup`, `renderMenu` and `menuMaxHeight`. */
+  renderOption?: (label: React.ReactNode, item: any) => React.ReactNode;
+  renderOptionGroup?: (title: React.ReactNode, group: any) => React.ReactNode;
+  renderListbox?: (listbox: React.ReactNode) => React.ReactNode;
+  listboxMaxHeight?: number;
   menuClassName?: string; menuStyle?: React.CSSProperties; menuMaxHeight?: number;
   menuAutoWidth?: boolean;
   onSelect?: (value: any, item: any, event: React.SyntheticEvent) => void;
@@ -76,10 +81,11 @@ interface ListProps {
   id: string; options: Option[]; active: number; selected: (o: Option) => boolean;
   choose: (o: Option, e: React.SyntheticEvent) => void; setActive: (i: number) => void;
   multiple?: boolean; keyword?: string; empty: string;
-  props: Pick<ListPickerProps, 'renderMenuItem' | 'renderMenuGroup' | 'renderMenu' | 'menuClassName' | 'menuStyle' | 'menuMaxHeight' | 'onGroupTitleClick' | 'groupBy'>;
+  props: Pick<ListPickerProps, 'renderMenuItem' | 'renderMenuGroup' | 'renderMenu' | 'renderOption' | 'renderOptionGroup' | 'renderListbox' | 'listboxMaxHeight' | 'menuClassName' | 'menuStyle' | 'menuMaxHeight' | 'onGroupTitleClick' | 'groupBy'>;
 }
 export function OptionList({ id, options, active, selected, choose, setActive, multiple, keyword, empty, props }: ListProps) {
-  const { renderMenuItem, renderMenuGroup, renderMenu, menuClassName, menuStyle, menuMaxHeight = 280, onGroupTitleClick, groupBy } = props;
+  const { renderOption, renderMenuItem = renderOption, renderOptionGroup, renderMenuGroup = renderOptionGroup, renderListbox, renderMenu = renderListbox, listboxMaxHeight = 280,
+    menuClassName, menuStyle, menuMaxHeight = listboxMaxHeight, onGroupTitleClick, groupBy } = props;
   const ref = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => { ref.current?.querySelector('.pg-focus')?.scrollIntoView?.({ block: 'nearest' }); }, [active]);
   const menu = (

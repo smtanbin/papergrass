@@ -68,8 +68,8 @@ const BaseStack = React.forwardRef<HTMLDivElement, StackProps>(function Stack(
 });
 export const Stack = Object.assign(BaseStack, { Item: StackItem });
 
-export const HStack = React.forwardRef<HTMLDivElement, StackProps>((p, ref) => <Stack align="center" {...p} ref={ref} />);
-export const VStack = React.forwardRef<HTMLDivElement, StackProps>((p, ref) => <Stack direction="column" align="flex-start" {...p} ref={ref} />);
+export const HStack = React.forwardRef<HTMLDivElement, StackProps & { reverse?: boolean }>(({ reverse, ...p }, ref) => <Stack direction={reverse ? 'row-reverse' : 'row'} align="center" {...p} ref={ref} />);
+export const VStack = React.forwardRef<HTMLDivElement, StackProps & { reverse?: boolean }>(({ reverse, ...p }, ref) => <Stack direction={reverse ? 'column-reverse' : 'column'} align="flex-start" {...p} ref={ref} />);
 
 export const Center = React.forwardRef<HTMLDivElement, BoxProps & { inline?: boolean }>(function Center({ inline, className, ...rest }, ref) {
   return <Box {...rest} ref={ref} className={cx('pg-center', { 'pg-center-inline': inline }, className)} />;
@@ -107,10 +107,10 @@ export const Grid = React.forwardRef<HTMLDivElement, GridProps>(function Grid({ 
   return <As {...rest} ref={ref} className={cx(classPrefix ?? (fluid ? 'pg-grid-fluid' : 'pg-grid'), className)} />;
 });
 
-export interface RowProps extends BaseProps { gutter?: number }
-export const Row = React.forwardRef<HTMLDivElement, RowProps>(function Row({ as: As = 'div', classPrefix, className, gutter, style, ...rest }, ref) {
+export interface RowProps extends BaseProps { gutter?: number; align?: 'top' | 'middle' | 'bottom'; justify?: 'start' | 'end' | 'center' | 'space-around' | 'space-between' }
+export const Row = React.forwardRef<HTMLDivElement, RowProps>(function Row({ as: As = 'div', classPrefix, className, gutter, align, justify, style, ...rest }, ref) {
   return <As {...rest} ref={ref} className={cx(classPrefix ?? 'pg-row', className)}
-    style={{ ...(gutter !== undefined && { '--pg-gutter': `${gutter}px` }), ...style }} />;
+    style={{ alignItems: align && alignMap[align], justifyContent: justify && justifyMap[justify], ...(gutter !== undefined && { '--pg-gutter': `${gutter}px` }), ...style }} />;
 });
 
 export interface ColProps extends BaseProps {
@@ -118,9 +118,13 @@ export interface ColProps extends BaseProps {
   span?: Responsive; offset?: Responsive; push?: Responsive; pull?: Responsive; order?: Responsive;
   xs?: number; sm?: number; md?: number; lg?: number; xl?: number; xxl?: number;
   hidden?: boolean;
+  xsOffset?: number; smOffset?: number; mdOffset?: number; lgOffset?: number; xlOffset?: number; xxlOffset?: number;
+  xsPush?: number; smPush?: number; mdPush?: number; lgPush?: number; xlPush?: number; xxlPush?: number;
+  xsPull?: number; smPull?: number; mdPull?: number; lgPull?: number; xlPull?: number; xxlPull?: number;
+  xsHidden?: boolean; smHidden?: boolean; mdHidden?: boolean; lgHidden?: boolean; xlHidden?: boolean; xxlHidden?: boolean;
 }
 export const Col = React.forwardRef<HTMLDivElement, ColProps>(function Col(
-  { as: As = 'div', classPrefix, className, span, offset, push, pull, order, xs, sm, md, lg, xl, xxl, style, ...rest }, ref,
+  { as: As = 'div', classPrefix, className, span, offset, push, pull, order, xs, sm, md, lg, xl, xxl, hidden, style, ...props }, ref,
 ) {
   const vars: Record<string, string | number> = {};
   const classes: string[] = [];
@@ -131,7 +135,14 @@ export const Col = React.forwardRef<HTMLDivElement, ColProps>(function Col(
   };
   apply('span', span); apply('offset', offset); apply('push', push); apply('pull', pull); apply('order', order);
   Object.entries({ xs, sm, md, lg, xl, xxl }).forEach(([bp, n]) => n !== undefined && apply('span', { [bp]: n }));
-  return <As {...rest} ref={ref} style={{ ...vars, ...style }} className={cx(classPrefix ?? 'pg-col', ...classes, className)} />;
+  const rest: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(props)) {
+    const match = /^(xs|sm|md|lg|xl|xxl)(Offset|Push|Pull|Hidden)$/.exec(key);
+    if (!match) rest[key] = value;
+    else if (match[2] === 'Hidden') { if (value) classes.push(`pg-col-hidden-${match[1]}`); }
+    else if (value !== undefined) apply(match[2].toLowerCase(), { [match[1]]: value as number });
+  }
+  return <As {...rest} hidden={hidden} ref={ref} style={{ ...vars, ...style }} className={cx(classPrefix ?? 'pg-col', ...classes, className)} />;
 });
 
 export interface FlexboxGridProps extends BaseProps {

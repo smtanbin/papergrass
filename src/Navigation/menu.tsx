@@ -26,11 +26,12 @@ export interface MenuItemProps extends Omit<BaseProps<HTMLElement, 'onSelect'>, 
   active?: boolean; disabled?: boolean;
   icon?: React.ReactNode;
   shortcut?: React.ReactNode;
+  description?: React.ReactNode;
   href?: string;
   onSelect?: (eventKey: unknown, event: React.SyntheticEvent) => void;
 }
 export const MenuItem = React.forwardRef<HTMLElement, MenuItemProps>(function MenuItem(
-  { as, classPrefix, className, eventKey, active, disabled, icon, shortcut, href, onSelect, onClick, children, ...rest }, ref,
+  { as, classPrefix, className, eventKey, active, disabled, icon, shortcut, description, href, onSelect, onClick, children, ...rest }, ref,
 ) {
   const menu = React.useContext(MenuContext);
   const As: React.ElementType = as ?? (href ? 'a' : 'button');
@@ -40,7 +41,7 @@ export const MenuItem = React.forwardRef<HTMLElement, MenuItemProps>(function Me
       aria-disabled={disabled || undefined} aria-current={on || undefined} tabIndex={-1}
       className={cx(classPrefix ?? 'pg-menu-item', { 'pg-active': on, 'pg-disabled': disabled }, className)}
       onClick={(e: React.MouseEvent<HTMLElement>) => { if (disabled) return e.preventDefault(); onClick?.(e); onSelect?.(eventKey, e); menu?.select(eventKey, e); }}>
-      {icon}<span className="pg-menu-label">{children}</span>
+      {icon}<span className="pg-menu-label">{children}{description && <div className="pg-muted">{description}</div>}</span>
       {shortcut && <kbd className="pg-muted">{shortcut}</kbd>}
       {on && <CheckIcon />}
     </As>

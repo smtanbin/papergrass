@@ -337,7 +337,8 @@ export const ProgressCircle = React.forwardRef<HTMLDivElement, ProgressCirclePro
     </As>
   );
 });
-export const Progress = { Line: ProgressLine, Circle: ProgressCircle };
+const BaseProgress = React.forwardRef<HTMLDivElement, ProgressLineProps>((p, ref) => <ProgressLine {...p} ref={ref} />);
+export const Progress = Object.assign(BaseProgress, { Line: ProgressLine, Circle: ProgressCircle });
 
 /* Placeholder */
 interface PlaceholderProps extends BaseProps { active?: boolean }
@@ -347,7 +348,7 @@ const skeleton = (name: string, render: (p: any) => React.ReactNode) =>
     return <As {...rest} aria-hidden="true" className={cx(classPrefix ?? `pg-placeholder-${name}`, { 'pg-placeholder-active': active }, className)}>{render(props)}</As>;
   };
 const bars = (rows: number, h: number, m: number) => Array.from({ length: rows }, (_, i) => <i key={i} className="pg-bone" style={{ height: h, marginBottom: m, width: i === rows - 1 && rows > 1 ? '60%' : '100%' }} />);
-export const Placeholder = {
+const parts = {
   Paragraph: skeleton('paragraph', ({ rows = 2, rowHeight = 10, rowMargin = 12, graph }) => (
     <>{graph && <i className={cx('pg-bone', 'pg-bone-graph', graph === 'circle' && 'pg-circle')} />}<div>{bars(rows, rowHeight, rowMargin)}</div></>
   )) as React.FC<PlaceholderProps & { rows?: number; rowHeight?: number; rowMargin?: number; graph?: boolean | 'circle' | 'square' | 'image' }>,
@@ -356,6 +357,8 @@ export const Placeholder = {
   ) as React.FC<PlaceholderProps & { rows?: number; columns?: number; rowHeight?: number; rowMargin?: number }>,
   Graph: skeleton('graph', ({ width = '100%', height = 200 }) => <i className="pg-bone" style={{ width, height }} />) as React.FC<PlaceholderProps & { width?: number | string; height?: number | string }>,
 };
+const BasePlaceholder = (props: React.ComponentProps<typeof parts.Paragraph>) => <parts.Paragraph {...props} />;
+export const Placeholder = Object.assign(BasePlaceholder, parts);
 
 /* EmptyState */
 export interface EmptyStateProps extends BaseProps<HTMLDivElement, 'title'> {

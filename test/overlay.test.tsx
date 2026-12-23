@@ -68,12 +68,12 @@ test('splitter respects minSize from the keyboard', () => {
   expect(onResize).toHaveBeenCalledWith([20, 80]);
 });
 test('command palette filters and runs', () => {
-  const onRun = vi.fn();
-  render(<CommandPalette defaultOpen commands={[{ id: '1', label: 'Open file' }, { id: '2', label: 'Save', onRun }]} />);
+  const onSelect = vi.fn();
+  render(<CommandPalette defaultOpen onSelect={onSelect} data={[{ value: '1', label: 'Open file' }, { value: '2', label: 'Save' }]} />);
   const input = screen.getByRole('combobox');
   fireEvent.change(input, { target: { value: 'sav' } });
   fireEvent.keyDown(input, { key: 'Enter' });
-  expect(onRun).toHaveBeenCalled();
+  expect(onSelect.mock.calls[0][0]).toBe('2');
 });
 test('steps derive status from current', () => {
   render(<Steps current={1}><Steps.Item title="a" /><Steps.Item title="b" /></Steps>);

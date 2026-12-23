@@ -15,15 +15,17 @@ export interface InputProps extends NativeInput {
   htmlSize?: number;
   value?: string | number; defaultValue?: string | number;
   plaintext?: boolean;
+  /** Ref to the input element. */
+  inputRef?: React.Ref<HTMLInputElement>;
   onChange?: (value: string, event: React.ChangeEvent<HTMLInputElement>) => void;
   onPressEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
-  { as: As = 'input', classPrefix, className, size = 'md', htmlSize, type = 'text', disabled, plaintext, onChange, onPressEnter, onKeyDown, ...rest }, ref,
+  { as: As = 'input', classPrefix, className, size = 'md', htmlSize, type = 'text', disabled, plaintext, inputRef, onChange, onPressEnter, onKeyDown, ...rest }, ref,
 ) {
   const group = React.useContext(InputGroupContext);
   if (plaintext) return <span className="pg-plaintext">{rest.value ?? rest.defaultValue ?? '-'}</span>;
-  return <As {...rest} ref={ref} type={As === 'textarea' ? undefined : type} size={htmlSize} disabled={disabled || group.disabled}
+  return <As {...rest} ref={inputRef ? mergeRefs(ref, inputRef) : ref} type={As === 'textarea' ? undefined : type} size={htmlSize} disabled={disabled || group.disabled}
     className={cx(classPrefix ?? 'pg-input', `pg-size-${size}`, className)}
     onChange={(e: React.ChangeEvent<HTMLInputElement>) => onChange?.(e.target.value, e)}
     onKeyDown={(e: React.KeyboardEvent<HTMLInputElement>) => { onKeyDown?.(e); if (e.key === 'Enter') onPressEnter?.(e); }} />;
