@@ -31,6 +31,7 @@ function propsOf(type, at, all = false) {
         .replace(/ \| undefined$/, '').replace(/import\("[^"]+"\)\./g, ''),
       required: !(p.flags & ts.SymbolFlags.Optional),
       description: ts.displayPartsToString(p.getDocumentationComment(checker)),
+      at: p.declarations?.[0],
     }));
 }
 function collect(file, all = false) {
@@ -54,7 +55,22 @@ const api = collect(ours);
 const accepted = collect(ours, true); // includes inherited HTML attributes
 const reference = collect(theirs);
 mkdirSync(path.join(root, 'site/src'), { recursive: true });
-writeFileSync(path.join(root, 'site/src/api.json'), JSON.stringify(api));
+// `--blank [file]` lists rows that still lack a description and fails if there are any.
+if (process.argv.includes('--blank')) {
+  const only = process.argv[process.argv.indexOf('--blank') + 1] ?? '';
+  let count = 0;
+  for (const [name, props] of Object.entries(api)) for (const p of props) {
+    if (p.description) continue;
+    const file = p.at.getSourceFile();
+    const where = path.relative(root, file.fileName);
+    if (!where.includes(only)) continue;
+    count++;
+    console.log(`${name}.${p.name}  ${where}:${file.getLineAndCharacterOfPosition(p.at.getStart()).line + 1}`);
+  }
+  console.log(`blank ${count}`);
+  process.exit(count ? 1 : 0);
+}
+writeFileSync(path.join(root, 'site/src/api.json'), JSON.stringify(api, (key, value) => (key === 'at' ? undefined : value)));
 
 const version = JSON.parse(readFileSync(path.join(root, 'node_modules/rsuite/package.json'))).version;
 const names = Object.keys(reference).filter(n => !n.includes('.')).sort();
