@@ -55,6 +55,7 @@ function Page({ name }: { name: string }) {
 function Home() {
   return (
     <article>
+      <img src="./logo.svg" alt="" width={220} />
       <Heading level={1}>papergrass</Heading>
       <Text size="lg">React components that feel like paper and frosted glass, with names and props that follow React Suite.</Text>
       <pre className="site-code">{`npm install github:smtanbin/papergrass
@@ -97,7 +98,7 @@ function App() {
   return (
     <CustomProvider theme={theme} rtl={rtl}>
       <Navbar className="site-top">
-        <Navbar.Brand href="#/" className="site-brand"><img src="./logo.svg" alt="" width={26} height={26} />papergrass</Navbar.Brand>
+        <Navbar.Brand href="#/" className="site-brand"><img src="./logo.svg" alt="" width={34} height={32} />papergrass</Navbar.Brand>
         <div className="site-switches">{switches}</div>
         <button type="button" className="site-menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           <span className="site-burger" aria-hidden="true" />{menu ? 'Close' : 'Menu'}

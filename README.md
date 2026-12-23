@@ -1,4 +1,6 @@
-# <img src="docs/logo.svg" alt="" width="36" valign="middle"> papergrass
+<p align="center"><img src="docs/logo-full.svg" alt="Paper Grass: React UI components" width="420"></p>
+
+# papergrass
 
 React components that look like folded paper, with square corners and frosted-glass overlays. Component and
 prop names follow [React Suite](https://rsuitejs.com/), but the code is written
