@@ -25,32 +25,12 @@
 .pg-card.pg-shaded-hover:hover { transform: translateY(-3px); }
 
 /* Sheets carry the same fibre as the desk. */
-:where(.pg-card, .pg-panel, .pg-modal, .pg-notification, .pg-tile) { background-image: var(--pg-grain); }
+:where(.pg-card, .pg-panel, .pg-modal, .pg-drawer, .pg-popover, .pg-notification, .pg-tile, .pg-menu, .pg-navbar) { background-image: var(--pg-grain); }
 
 /* The material travels with the components, whatever page they sit on. */
 :where(.pg-card, .pg-panel, .pg-modal, .pg-drawer, .pg-popover, .pg-notification, .pg-tile, .pg-stat, .pg-menu, .pg-picker-popup, .pg-calendar, .pg-navbar, .pg-table) { color: var(--pg-ink); }
 :where(.pg-btn, .pg-input, .pg-input-group, .pg-picker, .pg-tag, .pg-table, .pg-list, .pg-stat, .pg-calendar, .pg-message) { background-image: var(--pg-grain); }
 
-/* Cut-paper grass along the foot of each sheet. */
-.pg-card, .pg-panel.pg-bordered, .pg-panel.pg-shaded, .pg-modal, .pg-drawer, .pg-popover, .pg-notification, .pg-tile,
-.pg-stat.pg-bordered, .pg-menu, .pg-picker-popup, .pg-calendar, .pg-navbar, .pg-sidenav, .pg-table.pg-bordered, .pg-message {
-  background-image: var(--pg-grass), var(--pg-grain);
-  background-repeat: repeat-x, repeat;
-  background-position: left bottom, left top;
-  background-size: auto 20px, auto;
-}
-/* The main action grows a few blades of its own. */
-.pg-btn.pg-btn-primary {
-  background-image: var(--pg-grass), linear-gradient(to bottom right, rgba(255, 255, 255, .13) 50%, transparent 50%);
-  background-repeat: repeat-x, no-repeat;
-  background-position: left bottom, left top;
-  background-size: auto 11px, auto;
-  background-blend-mode: soft-light, normal;
-}
-
 /* Components bring their own typeface, so they look the same in any app. */
 .pg-btn, .pg-input, .pg-input-group, .pg-picker, .pg-card, .pg-panel, .pg-modal, .pg-drawer, .pg-popover, .pg-tooltip, .pg-popup,
 .pg-notification, .pg-message, .pg-tile, .pg-stat, .pg-menu, .pg-calendar, .pg-navbar, .pg-sidenav, .pg-nav, .pg-table, .pg-list, .pg-tag { font-family: var(--pg-font); }
-
-/* Keep the last line clear of the blades. */
-.pg-menu, .pg-popover, .pg-picker-popup { padding-bottom: 16px; }

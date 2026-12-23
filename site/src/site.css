@@ -9,7 +9,6 @@
 .site-side a[aria-current='page'] { background: var(--pg-primary); color: var(--pg-on-primary); }
 .site-group { margin: 16px 0 4px; font-size: 13px; font-weight: 600; color: var(--pg-ink-muted); }
 .site-props table { background: var(--pg-sheet); }
-.site-main { padding-bottom: 72px !important; }
 .site-main { flex: 1; min-width: 0; max-width: 900px; margin: 0 auto; padding: 24px; box-sizing: border-box; }
 .site-main article > * + * { margin-top: 16px; }
 .site-code { margin: 0; padding: 12px; overflow: auto; background: var(--pg-sheet-alt); border-radius: var(--pg-radius); font-size: 13px; }
