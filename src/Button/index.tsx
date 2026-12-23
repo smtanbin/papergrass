@@ -26,6 +26,10 @@ export interface ButtonProps extends BaseProps<HTMLButtonElement, 'color' | 'onT
   href?: string;
   target?: string;
   type?: 'button' | 'submit' | 'reset';
+  /** Id of the form this button belongs to. */
+  form?: string;
+  name?: string;
+  value?: string;
   /** Behave as a two-state toggle button. */
   toggleable?: boolean;
   onToggle?: (active: boolean, event: React.MouseEvent) => void;
