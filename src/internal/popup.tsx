@@ -5,7 +5,11 @@ import { cx, Placement, useClickOutside, useIsoLayoutEffect, mergeRefs } from '.
 const flip = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' } as const;
 type Side = keyof typeof flip;
 
-export function position(anchor: DOMRect, popup: { width: number; height: number }, placement: Placement, view: { width: number; height: number }, gap = 6) {
+export function position(anchor: DOMRect, popup: {
+  /** Width in pixels. */ width: number;
+  /** Height in pixels. */ height: number }, placement: Placement, view: {
+  /** Width in pixels. */ width: number;
+  /** Height in pixels. */ height: number }, gap = 6) {
   const match = /^(top|bottom|left|right)(Start|End)?$/.exec(placement)!;
   let side = match[1] as Side;
   const align = match[2];
@@ -22,15 +26,21 @@ export function position(anchor: DOMRect, popup: { width: number; height: number
 }
 
 export interface PopupProps extends React.HTMLAttributes<HTMLDivElement> {
+  /** Element the popup is placed against. */
   anchor: React.RefObject<HTMLElement | null>;
+  /** Whether the popup shows. */
   open: boolean;
+  /** Called on Escape or an outside click. */
   onDismiss?: (reason: 'outside' | 'escape') => void;
+  /** Side of the anchor to open on. */
   placement?: Placement;
+  /** Where the popup is mounted. */
   container?: HTMLElement | (() => HTMLElement) | null;
   /** Give the popup at least the anchor's width. */
   matchWidth?: boolean;
   /** Extra nodes that count as inside the popup. */
   within?: Array<React.RefObject<Element | null>>;
+  /** Receives the popup element. */
   popupRef?: React.Ref<HTMLDivElement>;
 }
 

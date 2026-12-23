@@ -7,13 +7,23 @@ import { Button } from '../Button';
 import { PickerBaseProps, PickerHandle, PickerShell } from '../Picker/shell';
 
 const ROW = 36;
-interface Option { value: number; label: string }
+interface Option {
+  /** The number this entry stands for. */ value: number;
+  /** Text shown. */ label: string }
 
 /** One spinning drum. The centred row is the value. */
-function Wheel({ label, options, value, disabled, onChange }: { label: string; options: Option[]; value: number; disabled?: boolean; onChange: (value: number) => void }) {
+function Wheel({ label, options, value, disabled, onChange }: {
+  /** Text shown. */ label: string;
+  /** Entries on the wheel. */ options: Option[];
+  /** The number this entry stands for. */ value: number;
+  /** Blocks input. */ disabled?: boolean;
+  /** Called with the new value. */ onChange: (value: number) => void }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const settle = React.useRef<ReturnType<typeof setTimeout>>(undefined);
-  const drag = React.useRef<{ y: number; top: number; moved: boolean } | null>(null);
+  const drag = React.useRef<{
+  /** Pointer position when the drag began. */ y: number;
+  /** Scroll position when the drag began. */ top: number;
+  /** The pointer has moved far enough to drag. */ moved: boolean } | null>(null);
   const index = Math.max(0, options.findIndex(o => o.value === value));
 
   /** Tilts each row by its distance from the centre, so the list reads as a drum. */
@@ -97,6 +107,7 @@ export interface WheelDatePickerProps extends Omit<PickerBaseProps, 'onClean'> {
   minuteStep?: number;
   /** Shows the wheels on the page instead of behind a field. */
   inline?: boolean;
+  /** Called with the chosen date. */
   onChange?: (value: Date | null, event?: React.SyntheticEvent) => void;
 }
 
@@ -104,7 +115,14 @@ const range = (from: number, to: number, label: (n: number) => string = String, 
   Array.from({ length: Math.floor((to - from) / step) + 1 }, (_, i) => ({ value: from + i * step, label: label(from + i * step) }));
 const two = (n: number) => String(n).padStart(2, '0');
 
-function Wheels({ date, format, minDate, maxDate, minuteStep = 1, disabled, onChange }: { date: Date; format: string; minDate: Date; maxDate: Date; minuteStep?: number; disabled?: boolean; onChange: (d: Date) => void }) {
+function Wheels({ date, format, minDate, maxDate, minuteStep = 1, disabled, onChange }: {
+  /** Date shown on the wheels. */ date: Date;
+  /** Which wheels to show. */ format: string;
+  /** Earliest date. */ minDate: Date;
+  /** Latest date. */ maxDate: Date;
+  /** Minutes between entries. */ minuteStep?: number;
+  /** Blocks input. */ disabled?: boolean;
+  /** Called with the new value. */ onChange: (d: Date) => void }) {
   const { locale } = useCustom();
   const set = (year: number, month: number, day: number, hour: number, minute: number) => {
     // Keep the day inside the new month, and the whole date inside the limits.

@@ -1,12 +1,20 @@
-export interface CheckResult { hasError: boolean; errorMessage?: string }
+export interface CheckResult {
+  /** The value failed. */ hasError: boolean;
+  /** Why it failed. */ errorMessage?: string }
 type Data = Record<string, any>;
-type Rule<V> = { test: (value: V, data: Data) => boolean | CheckResult | Promise<boolean | CheckResult>; message: string; async?: boolean; priority?: boolean };
+type Rule<V> = {
+  /** Returns true when the value passes. */ test: (value: V, data: Data) => boolean | CheckResult | Promise<boolean | CheckResult>;
+  /** Error text when it fails. */ message: string;
+  /** The test returns a promise. */ async?: boolean;
+  /** Runs before the other rules. */ priority?: boolean };
 
 const isEmpty = (v: unknown) => v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length);
 
 export class Type<V = any> {
   protected rules: Rule<V>[] = [];
-  private required: { message: string; trim: boolean } | null = null;
+  private required: {
+  /** Error text when it fails. */ message: string;
+  /** Ignores leading and trailing spaces. */ trim: boolean } | null = null;
   constructor(typeCheck?: (v: any) => boolean, typeMessage?: string) {
     if (typeCheck) this.rules.push({ test: typeCheck, message: typeMessage! });
   }

@@ -10,33 +10,58 @@ export type { PickerBaseProps, PickerHandle } from './shell';
 
 export type Item = Record<string, any>;
 export interface DataProps {
+  /** The items. */
   data: readonly any[];
-  labelKey?: string; valueKey?: string; childrenKey?: string;
+  /** Field holding each item's text. */
+  labelKey?: string;
+  /** Field holding each item's value. */ valueKey?: string;
+  /** Field holding child items. */ childrenKey?: string;
+  /** Items that cannot be picked. */
   disabledItemValues?: readonly any[];
 }
 export interface ListPickerProps extends PickerBaseProps, DataProps {
+  /** Shows a search box. */
   searchable?: boolean;
   /** Field used to group the options. */
   groupBy?: string;
+  /** Orders the items; called for groups and for items. */
   sort?: (isGroup: boolean) => (a: any, b: any) => number;
   /** Custom filter. */
   searchBy?: (keyword: string, label: React.ReactNode, item: any) => boolean;
+  /** Custom content of an item. */
   renderMenuItem?: (label: React.ReactNode, item: any) => React.ReactNode;
+  /** Custom group heading. */
   renderMenuGroup?: (title: React.ReactNode, group: any) => React.ReactNode;
+  /** Wraps the whole list. */
   renderMenu?: (menu: React.ReactNode) => React.ReactNode;
   /** RSuite 6 names for `renderMenuItem`, `renderMenuGroup`, `renderMenu` and `menuMaxHeight`. */
   renderOption?: (label: React.ReactNode, item: any) => React.ReactNode;
+  /** Custom group heading. */
   renderOptionGroup?: (title: React.ReactNode, group: any) => React.ReactNode;
+  /** Wraps the listbox. */
   renderListbox?: (listbox: React.ReactNode) => React.ReactNode;
+  /** Tallest the list grows. */
   listboxMaxHeight?: number;
-  menuClassName?: string; menuStyle?: React.CSSProperties; menuMaxHeight?: number;
+  /** Extra CSS class for the list. */
+  menuClassName?: string;
+  /** Styles for the list. */ menuStyle?: React.CSSProperties;
+  /** Tallest the list grows. */ menuMaxHeight?: number;
+  /** Accepted for React Suite compatibility; has no effect. */
   menuAutoWidth?: boolean;
+  /** Called when an item is picked. */
   onSelect?: (value: any, item: any, event: React.SyntheticEvent) => void;
+  /** Called with the search text. */
   onSearch?: (keyword: string, event?: React.SyntheticEvent) => void;
+  /** Called when a group heading is clicked. */
   onGroupTitleClick?: (event: React.MouseEvent) => void;
 }
 
-export interface Option { label: React.ReactNode; value: any; disabled: boolean; group?: string; item: any }
+export interface Option {
+  /** Text of the item. */ label: React.ReactNode;
+  /** Current value. */ value: any;
+  /** Blocks input. */ disabled: boolean;
+  /** Group it belongs to. */ group?: string;
+  /** The original item. */ item: any }
 
 export function toOptions(data: readonly any[], { labelKey = 'label', valueKey = 'value', disabledItemValues = [] }: Partial<DataProps>, groupBy?: string): Option[] {
   return data.map(raw => {
@@ -78,9 +103,19 @@ export function useListKeys(options: Option[], choose: (o: Option, e: React.Synt
 }
 
 interface ListProps {
-  id: string; options: Option[]; active: number; selected: (o: Option) => boolean;
-  choose: (o: Option, e: React.SyntheticEvent) => void; setActive: (i: number) => void;
-  multiple?: boolean; keyword?: string; empty: string;
+  /** Element id. */
+  id: string;
+  /** Items to list. */ options: Option[];
+  /** Highlighted position. */ active: number;
+  /** Chosen values. */ selected: (o: Option) => boolean;
+  /** Picks an item. */
+  choose: (o: Option, e: React.SyntheticEvent) => void;
+  /** Moves the highlight. */ setActive: (i: number) => void;
+  /** Several items can be chosen. */
+  multiple?: boolean;
+  /** Search text, for highlighting. */ keyword?: string;
+  /** Shown when there are no items. */ empty: string;
+  /** The picker's props. */
   props: Pick<ListPickerProps, 'renderMenuItem' | 'renderMenuGroup' | 'renderMenu' | 'renderOption' | 'renderOptionGroup' | 'renderListbox' | 'listboxMaxHeight' | 'menuClassName' | 'menuStyle' | 'menuMaxHeight' | 'onGroupTitleClick' | 'groupBy'>;
 }
 export function OptionList({ id, options, active, selected, choose, setActive, multiple, keyword, empty, props }: ListProps) {
@@ -114,8 +149,12 @@ export function OptionList({ id, options, active, selected, choose, setActive, m
 
 /* SelectPicker */
 export interface SelectPickerProps extends ListPickerProps {
-  value?: any; defaultValue?: any;
+  /** Current value. */
+  value?: any;
+  /** Initial value when uncontrolled. */ defaultValue?: any;
+  /** Custom content of the closed field. */
   renderValue?: (value: any, item: any, selected: React.ReactNode) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: any, event: React.SyntheticEvent) => void;
 }
 export const SelectPicker = React.forwardRef<PickerHandle, SelectPickerProps>(function SelectPicker(props, ref) {
@@ -156,18 +195,26 @@ export const SelectPicker = React.forwardRef<PickerHandle, SelectPickerProps>(fu
 
 /* CheckPicker and TagPicker */
 export interface CheckPickerProps extends ListPickerProps {
-  value?: any[]; defaultValue?: any[];
+  /** Current value. */
+  value?: any[];
+  /** Initial value when uncontrolled. */ defaultValue?: any[];
   /** Keep checked options at the top. */
   sticky?: boolean;
   /** Show how many are selected. */
   countable?: boolean;
+  /** Custom content of the closed field. */
   renderValue?: (value: any[], items: any[], selected: React.ReactNode) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: any[], event: React.SyntheticEvent) => void;
 }
 interface MultiProps extends CheckPickerProps {
+  /** Shows the chosen items as tags. */
   tags?: boolean;
+  /** Custom content beside each checkbox. */
   renderCheckbox?: boolean;
+  /** New items can be typed in. */
   creatable?: boolean;
+  /** Called when a new item is created. */
   onCreate?: (value: any, item: any, event: React.SyntheticEvent) => void;
 }
 const MultiPicker = React.forwardRef<PickerHandle, MultiProps>(function MultiPicker(props, ref) {
@@ -222,15 +269,21 @@ const MultiPicker = React.forwardRef<PickerHandle, MultiProps>(function MultiPic
 
 export const CheckPicker = React.forwardRef<PickerHandle, CheckPickerProps>((p, ref) => <MultiPicker {...p} ref={ref} />);
 export interface TagPickerProps extends CheckPickerProps {
-  renderMenuItemCheckbox?: boolean; renderCheckbox?: boolean;
+  /** Custom content beside each checkbox. */
+  renderMenuItemCheckbox?: boolean;
+  /** Custom content beside each checkbox. */ renderCheckbox?: boolean;
+  /** New items can be typed in. */
   creatable?: boolean;
+  /** Called when a new item is created. */
   onCreate?: (value: any, item: any, event: React.SyntheticEvent) => void;
 }
 export const TagPicker = React.forwardRef<PickerHandle, TagPickerProps>(({ renderMenuItemCheckbox = true, renderCheckbox = renderMenuItemCheckbox, ...p }, ref) =>
   <MultiPicker {...p} ref={ref} tags renderCheckbox={renderCheckbox} />);
 
 export interface InputPickerProps extends SelectPickerProps {
+  /** New items can be typed in. */
   creatable?: boolean;
+  /** Called when a new item is created. */
   onCreate?: (value: any, item: any, event: React.SyntheticEvent) => void;
 }
 /** SelectPicker that can add the typed text as a new option. */
@@ -246,12 +299,19 @@ export const InputPicker = React.forwardRef<PickerHandle, InputPickerProps>(func
 
 /* TagInput */
 export interface TagInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'onSelect'> {
-  value?: string[]; defaultValue?: string[];
+  /** Current value. */
+  value?: string[];
+  /** Initial value when uncontrolled. */ defaultValue?: string[];
   /** Key that turns the typed text into a tag. */
   trigger?: 'Enter' | 'Comma' | 'Space' | Array<'Enter' | 'Comma' | 'Space'>;
+  /** Control size. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
-  block?: boolean; plaintext?: boolean;
+  /** Stretches to the parent width. */
+  block?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
+  /** Called with the new value. */
   onChange?: (value: string[], event: React.SyntheticEvent) => void;
+  /** Called when a new item is created. */
   onCreate?: (value: string, event: React.SyntheticEvent) => void;
 }
 const triggerKeys = { Enter: 'Enter', Comma: ',', Space: ' ' };
@@ -288,18 +348,34 @@ export const TagInput = React.forwardRef<HTMLInputElement, TagInputProps>(functi
 
 /* AutoComplete */
 export interface AutoCompleteProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'size' | 'onSelect'> {
+  /** The items. */
   data: ReadonlyArray<string | Item>;
-  value?: string; defaultValue?: string;
+  /** Current value. */
+  value?: string;
+  /** Initial value when uncontrolled. */ defaultValue?: string;
+  /** Side the popup opens on. */
   placement?: PickerBaseProps['placement'];
+  /** Enter picks the highlighted suggestion. */
   selectOnEnter?: boolean;
-  open?: boolean; size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** Whether the popup is open. */
+  open?: boolean;
+  /** Control size. */ size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** Says which items match the text. */
   filterBy?: (value: string, item: any) => boolean;
+  /** Custom content of an item. */
   renderMenuItem?: (label: React.ReactNode, item: any) => React.ReactNode;
+  /** Shows the value as plain text. */
   plaintext?: boolean;
+  /** Ref to the native input. */
   inputRef?: React.Ref<HTMLInputElement>;
+  /** Called with the new value. */
   onChange?: (value: string, event: React.SyntheticEvent) => void;
+  /** Called when an item is picked. */
   onSelect?: (value: any, item: any, event: React.SyntheticEvent) => void;
-  onOpen?: () => void; onClose?: () => void;
+  /** Called when the popup opens. */
+  onOpen?: () => void;
+  /** Called when the popup closes. */ onClose?: () => void;
+  /** Called when the highlight moves. */
   onMenuFocus?: (value: any, event: React.KeyboardEvent) => void;
 }
 export const AutoComplete = React.forwardRef<HTMLDivElement, AutoCompleteProps>(function AutoComplete(

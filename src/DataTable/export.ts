@@ -1,6 +1,9 @@
 /* CSV and PDF export without dependencies. */
 
-export interface ExportData { headers: string[]; rows: string[][]; title?: string }
+export interface ExportData {
+  /** Column headings. */ headers: string[];
+  /** Cell text, row by row. */ rows: string[][];
+  /** Heading printed on the PDF. */ title?: string }
 
 /** Text that a spreadsheet would run as a formula gets a leading quote. Plain numbers stay numbers. */
 const safe = (v: string) => (/^[=+\-@\t\r]/.test(v) && !/^[+-]?\d+(\.\d+)?$/.test(v) ? `'${v}` : v);
@@ -12,9 +15,19 @@ export function toCSV({ headers, rows }: ExportData): string {
 
 /* A4 landscape, in points. */
 const PAGE = { w: 842, h: 595, margin: 36, row: 18, size: 9 };
-interface Text { x: number; y: number; width: number; text: string; bold?: boolean; size: number }
-interface Rule { y: number; heavy?: boolean }
-interface Page { texts: Text[]; rules: Rule[] }
+interface Text {
+  /** Left edge in points. */ x: number;
+  /** Distance from the top in points. */ y: number;
+  /** Space for the text. */ width: number;
+  /** The words. */ text: string;
+  /** Heavier weight. */ bold?: boolean;
+  /** Font size. */ size: number }
+interface Rule {
+  /** Distance from the top in points. */ y: number;
+  /** Thicker accent line. */ heavy?: boolean }
+interface Page {
+  /** Text on the page. */ texts: Text[];
+  /** Lines on the page. */ rules: Rule[] }
 
 /** Lays the table out as pages; `y` is measured from the top. */
 export function paginate({ headers, rows, title }: ExportData): Page[] {

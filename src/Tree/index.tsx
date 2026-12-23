@@ -6,7 +6,14 @@ import { highlight } from '../Typography';
 import { DataProps } from '../Picker';
 import { PickerBaseProps, PickerHandle, PickerShell, SearchBox } from '../Picker/shell';
 
-export interface TreeNode { item: any; value: any; label: React.ReactNode; disabled: boolean; parent: TreeNode | null; children: TreeNode[] | null; depth: number }
+export interface TreeNode {
+  /** The original item. */ item: any;
+  /** Current value. */ value: any;
+  /** Text of the item. */ label: React.ReactNode;
+  /** Blocks input. */ disabled: boolean;
+  /** Item above this one. */ parent: TreeNode | null;
+  /** Items below this one. */ children: TreeNode[] | null;
+  /** Level in the tree, from 0. */ depth: number }
 
 export function buildTree(data: readonly any[], keys: Partial<DataProps>, extra: Map<any, any[]> = new Map(), parent: TreeNode | null = null, depth = 0): TreeNode[] {
   const { labelKey = 'label', valueKey = 'value', childrenKey = 'children', disabledItemValues = [] } = keys;
@@ -51,26 +58,48 @@ export function toggleChecked(tree: TreeNode[], value: any[], node: TreeNode, ca
 }
 
 export interface TreeBaseProps extends DataProps {
-  expandItemValues?: any[]; defaultExpandItemValues?: any[]; defaultExpandAll?: boolean;
-  searchKeyword?: string; searchBy?: (keyword: string, label: React.ReactNode, item: any) => boolean;
-  showIndentLine?: boolean; scrollShadow?: boolean;
+  /** Open branches. */
+  expandItemValues?: any[];
+  /** Branches open at first. */ defaultExpandItemValues?: any[];
+  /** Opens every branch at first. */ defaultExpandAll?: boolean;
+  /** Text to filter by. */
+  searchKeyword?: string;
+  /** Says which items match. */ searchBy?: (keyword: string, label: React.ReactNode, item: any) => boolean;
+  /** Draws guide lines. */
+  showIndentLine?: boolean;
+  /** Shows shadows when it scrolls. */ scrollShadow?: boolean;
+  /** Height of the scroll area. */
   height?: number;
+  /** Custom content of an item. */
   renderTreeNode?: (node: any) => React.ReactNode;
+  /** Custom open/close icon. */
   renderTreeIcon?: (node: any, expanded: boolean) => React.ReactNode;
   /** Load children the first time a node with an empty `children` array opens. */
   getChildren?: (node: any) => Promise<any[]>;
+  /** Called when a branch opens or closes. */
   onExpand?: (expandItemValues: any[], node: any, concat?: unknown) => void;
+  /** Called when an item is picked. */
   onSelect?: (node: any, value: any, event: React.SyntheticEvent) => void;
 }
 
 interface ViewProps extends TreeBaseProps {
+  /** Several items can be chosen. */
   multiple?: boolean;
+  /** Highlighted item. */
   selected?: any;
+  /** Ticked items. */
   checked?: any[];
+  /** Ticking a parent ticks its children. */
   cascade?: boolean;
+  /** Items shown without a checkbox. */
   uncheckableItemValues?: any[];
+  /** Called when an item is chosen. */
   onPick: (node: TreeNode, tree: TreeNode[], event: React.SyntheticEvent) => void;
-  className?: string; style?: React.CSSProperties; id?: string; label?: string;
+  /** Extra CSS class. */
+  className?: string;
+  /** Inline styles. */ style?: React.CSSProperties;
+  /** Element id. */ id?: string;
+  /** Text of the item. */ label?: string;
 }
 export function TreeView({ data = [], expandItemValues, defaultExpandItemValues, defaultExpandAll, searchKeyword = '', searchBy, showIndentLine, scrollShadow, height, renderTreeNode, renderTreeIcon, getChildren, onExpand, onSelect, multiple, selected, checked = [], cascade = true, uncheckableItemValues = [], onPick, className, style, id, label, ...keys }: ViewProps) {
   const { locale } = useCustom();
@@ -154,8 +183,15 @@ export function TreeView({ data = [], expandItemValues, defaultExpandItemValues,
 }
 
 export interface TreeProps extends TreeBaseProps {
-  value?: any; defaultValue?: any;
-  className?: string; style?: React.CSSProperties; id?: string; 'aria-label'?: string;
+  /** Current value. */
+  value?: any;
+  /** Initial value when uncontrolled. */ defaultValue?: any;
+  /** Extra CSS class. */
+  className?: string;
+  /** Inline styles. */ style?: React.CSSProperties;
+  /** Element id. */ id?: string;
+  /** Screen reader name. */ 'aria-label'?: string;
+  /** Called with the new value. */
   onChange?: (value: any, event: React.SyntheticEvent) => void;
 }
 export function Tree({ value, defaultValue = null, onChange, 'aria-label': label, ...rest }: TreeProps) {
@@ -164,8 +200,13 @@ export function Tree({ value, defaultValue = null, onChange, 'aria-label': label
 }
 
 export interface CheckTreeProps extends Omit<TreeProps, 'value' | 'defaultValue' | 'onChange'> {
-  value?: any[]; defaultValue?: any[];
-  cascade?: boolean; uncheckableItemValues?: any[];
+  /** Current value. */
+  value?: any[];
+  /** Initial value when uncontrolled. */ defaultValue?: any[];
+  /** Ticking a parent ticks its children. */
+  cascade?: boolean;
+  /** Items shown without a checkbox. */ uncheckableItemValues?: any[];
+  /** Called with the new value. */
   onChange?: (value: any[], event: React.SyntheticEvent) => void;
 }
 export function CheckTree({ value, defaultValue = [], cascade = true, onChange, 'aria-label': label, ...rest }: CheckTreeProps) {
@@ -175,10 +216,18 @@ export function CheckTree({ value, defaultValue = [], cascade = true, onChange, 
 }
 
 export interface TreePickerProps extends PickerBaseProps, TreeBaseProps {
-  value?: any; defaultValue?: any;
-  searchable?: boolean; onlyLeafSelectable?: boolean; treeHeight?: number;
+  /** Current value. */
+  value?: any;
+  /** Initial value when uncontrolled. */ defaultValue?: any;
+  /** Shows a search box. */
+  searchable?: boolean;
+  /** Only items without children can be picked. */ onlyLeafSelectable?: boolean;
+  /** Height of the tree in the popup. */ treeHeight?: number;
+  /** Custom content of the closed field. */
   renderValue?: (value: any, node: any, selected: React.ReactNode) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: any, event: React.SyntheticEvent) => void;
+  /** Called with the search text. */
   onSearch?: (keyword: string, event?: React.SyntheticEvent) => void;
 }
 export const TreePicker = React.forwardRef<PickerHandle, TreePickerProps>(function TreePicker(props, ref) {
@@ -207,10 +256,18 @@ export const TreePicker = React.forwardRef<PickerHandle, TreePickerProps>(functi
 });
 
 export interface CheckTreePickerProps extends Omit<TreePickerProps, 'value' | 'defaultValue' | 'onChange' | 'renderValue' | 'onlyLeafSelectable'> {
-  value?: any[]; defaultValue?: any[];
-  cascade?: boolean; uncheckableItemValues?: any[]; countable?: boolean;
+  /** Current value. */
+  value?: any[];
+  /** Initial value when uncontrolled. */ defaultValue?: any[];
+  /** Ticking a parent ticks its children. */
+  cascade?: boolean;
+  /** Items shown without a checkbox. */ uncheckableItemValues?: any[];
+  /** Shows how many are selected. */ countable?: boolean;
+  /** Custom content of the closed field. */
   renderValue?: (value: any[], nodes: any[], selected: React.ReactNode) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: any[], event: React.SyntheticEvent) => void;
+  /** Called with the items the change ticked. */
   onCascadeChange?: (value: any[], uncheckableItemValues: any[]) => void;
 }
 export const CheckTreePicker = React.forwardRef<PickerHandle, CheckTreePickerProps>(function CheckTreePicker(props, ref) {

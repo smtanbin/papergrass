@@ -8,7 +8,11 @@ export type RowData = Record<string, any>;
 export type SortType = 'asc' | 'desc';
 
 export interface CellProps extends Omit<React.TdHTMLAttributes<HTMLTableCellElement>, 'children'> {
-  dataKey?: string; rowData?: RowData; rowIndex?: number;
+  /** Field of the row to show. */
+  dataKey?: string;
+  /** The row. */ rowData?: RowData;
+  /** Position of the row. */ rowIndex?: number;
+  /** Cell content, or a function of the row. */
   children?: React.ReactNode | ((rowData: any, rowIndex: number) => React.ReactNode);
 }
 const read = (row: RowData | undefined, key?: string) => key?.split('.').reduce<any>((v, k) => v?.[k], row);
@@ -21,42 +25,99 @@ export function HeaderCell({ children, className, ...rest }: React.HTMLAttribute
 }
 
 export interface ColumnProps {
-  align?: 'left' | 'center' | 'right'; verticalAlign?: 'top' | 'middle' | 'bottom';
-  width?: number; minWidth?: number; flexGrow?: number;
-  fixed?: boolean | 'left' | 'right'; fullText?: boolean; sortable?: boolean; treeCol?: boolean; resizable?: boolean;
-  colSpan?: number; rowSpan?: (rowData: any) => number | undefined;
+  /** Horizontal alignment. */
+  align?: 'left' | 'center' | 'right';
+  /** Vertical alignment. */ verticalAlign?: 'top' | 'middle' | 'bottom';
+  /** Width in pixels. */
+  width?: number;
+  /** Smallest width in pixels. */ minWidth?: number;
+  /** Accepted for React Suite compatibility; has no effect. */ flexGrow?: number;
+  /** Keeps the column in place while scrolling sideways. */
+  fixed?: boolean | 'left' | 'right';
+  /** Shows the whole text on hover. */ fullText?: boolean;
+  /** The header sorts by this column. */ sortable?: boolean;
+  /** Column that shows the tree toggle. */ treeCol?: boolean;
+  /** The column can be dragged wider. */ resizable?: boolean;
+  /** Columns the cell covers. */
+  colSpan?: number;
+  /** Returns how many rows the cell covers. */ rowSpan?: (rowData: any) => number | undefined;
+  /** Called with the new width. */
   onResize?: (width: number, dataKey?: string) => void;
+  /** Cell content, or a function of the row. */
   children?: React.ReactNode;
 }
 export function Column(_: ColumnProps): null { return null; }
-export function ColumnGroup(_: { header?: React.ReactNode; children?: React.ReactNode; align?: ColumnProps['align'] }): null { return null; }
+export function ColumnGroup(_: {
+  /** Heading content. */ header?: React.ReactNode;
+  /** Cell content, or a function of the row. */ children?: React.ReactNode;
+  /** Horizontal alignment. */ align?: ColumnProps['align'] }): null { return null; }
 
 export interface TableProps extends Omit<BaseProps, 'children' | 'onScroll'> {
+  /** The rows. */
   data?: readonly RowData[];
-  height?: number; minHeight?: number; maxHeight?: number; width?: number;
-  autoHeight?: boolean; fillHeight?: boolean;
-  bordered?: boolean; cellBordered?: boolean; hover?: boolean; wordWrap?: boolean | 'break-all' | 'break-word' | 'keep-all';
-  showHeader?: boolean; affixHeader?: boolean | number;
-  rowKey?: string; rowHeight?: number | ((rowData?: any) => number); headerHeight?: number;
+  /** Height of the table. */
+  height?: number;
+  /** Smallest height. */ minHeight?: number;
+  /** Largest height. */ maxHeight?: number;
+  /** Width in pixels. */ width?: number;
+  /** Grows to fit the rows. */
+  autoHeight?: boolean;
+  /** Fills the parent's height. */ fillHeight?: boolean;
+  /** Draws an outer border. */
+  bordered?: boolean;
+  /** Draws lines between cells. */ cellBordered?: boolean;
+  /** Highlights the row under the pointer. */ hover?: boolean;
+  /** Lets cell text wrap. */ wordWrap?: boolean | 'break-all' | 'break-word' | 'keep-all';
+  /** Shows the heading row. */
+  showHeader?: boolean;
+  /** Keeps the header visible while the page scrolls. */ affixHeader?: boolean | number;
+  /** Field that identifies a row. */
+  rowKey?: string;
+  /** Height of each row. */ rowHeight?: number | ((rowData?: any) => number);
+  /** Height of the heading row. */ headerHeight?: number;
+  /** Extra CSS class per row. */
   rowClassName?: string | ((rowData: any, rowIndex: number) => string);
+  /** Shows a spinner over the table. */
   loading?: boolean;
-  sortColumn?: string; sortType?: SortType; defaultSortType?: SortType;
+  /** Column being sorted. */
+  sortColumn?: string;
+  /** Sort direction. */ sortType?: SortType;
+  /** Direction used on the first click. */ defaultSortType?: SortType;
+  /** Called when a heading is clicked. */
   onSortColumn?: (dataKey: string, sortType: SortType) => void;
-  isTree?: boolean; defaultExpandAllRows?: boolean;
-  expandedRowKeys?: React.Key[]; defaultExpandedRowKeys?: React.Key[];
+  /** Rows with `children` can be opened. */
+  isTree?: boolean;
+  /** Opens every row at first. */ defaultExpandAllRows?: boolean;
+  /** Keys of open rows. */
+  expandedRowKeys?: React.Key[];
+  /** Rows open at first. */ defaultExpandedRowKeys?: React.Key[];
+  /** Called when a row opens or closes. */
   onExpandChange?: (expanded: boolean, rowData: any) => void;
-  rowExpandedHeight?: number; renderRowExpanded?: (rowData?: any) => React.ReactNode;
+  /** Height of the expanded area. */
+  rowExpandedHeight?: number;
+  /** Content under an opened row. */ renderRowExpanded?: (rowData?: any) => React.ReactNode;
+  /** Custom tree button. */
   renderTreeToggle?: (icon: React.ReactNode, rowData?: any, expanded?: boolean) => React.ReactNode;
+  /** Wraps each row. */
   renderRow?: (children?: React.ReactNode, rowData?: any) => React.ReactNode;
+  /** Shown when there are no rows. */
   renderEmpty?: (info: React.ReactNode) => React.ReactNode;
+  /** Shown while loading. */
   renderLoading?: (loading: React.ReactNode) => React.ReactNode;
+  /** Called when a row is clicked. */
   onRowClick?: (rowData: any, event: React.MouseEvent) => void;
+  /** Called on right click. */
   onRowContextMenu?: (rowData: any, event: React.MouseEvent) => void;
+  /** Called as the table scrolls. */
   onScroll?: (scrollX: number, scrollY: number) => void;
+  /** Cell content, or a function of the row. */
   children?: React.ReactNode;
 }
 
-interface Col extends ColumnProps { header: React.ReactElement<any>; cell: React.ReactElement<CellProps>; group?: React.ReactNode }
+interface Col extends ColumnProps {
+  /** Heading content. */ header: React.ReactElement<any>;
+  /** The cell template. */ cell: React.ReactElement<CellProps>;
+  /** Heading shared by several columns. */ group?: React.ReactNode }
 
 function columnsOf(children: React.ReactNode, group?: React.ReactNode): Col[] {
   return React.Children.toArray(children).flatMap((child): Col[] => {
@@ -85,7 +146,9 @@ const BaseTable = React.forwardRef<HTMLDivElement, TableProps>(function Table(
     onExpandChange?.(!open, row);
   };
 
-  const rows: Array<{ row: RowData; depth: number }> = [];
+  const rows: Array<{
+  /** The row. */ row: RowData;
+  /** Level in a tree, from 0. */ depth: number }> = [];
   const walk = (list: readonly RowData[], depth: number) => list.forEach(row => {
     rows.push({ row, depth });
     if (isTree && row.children && expanded.includes(row[rowKey])) walk(row.children, depth + 1);

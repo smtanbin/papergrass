@@ -8,14 +8,21 @@ import { useCustom } from '../CustomProvider';
 import { Button } from '../Button';
 
 /* Tooltip, Popover, Whisper */
-export interface TooltipProps extends BaseProps { placement?: Placement; visible?: boolean; arrow?: boolean }
+export interface TooltipProps extends BaseProps {
+  /** Side it opens on. */ placement?: Placement;
+  /** Forces it to show. */ visible?: boolean;
+  /** Shows the pointer arrow. */ arrow?: boolean }
 export const Tooltip = React.forwardRef<HTMLDivElement, TooltipProps>(function Tooltip(
   { as: As = 'div', classPrefix, className, placement: _p, visible, arrow = true, ...rest }, ref,
 ) {
   return <As role="tooltip" {...rest} ref={ref} className={cx(classPrefix ?? 'pg-tooltip', { 'pg-arrow': arrow, 'pg-visible': visible }, className)} />;
 });
 
-export interface PopoverProps extends BaseProps<HTMLDivElement, 'title'> { title?: React.ReactNode; visible?: boolean; full?: boolean; arrow?: boolean }
+export interface PopoverProps extends BaseProps<HTMLDivElement, 'title'> {
+  /** Heading. */ title?: React.ReactNode;
+  /** Forces it to show. */ visible?: boolean;
+  /** Removes the padding. */ full?: boolean;
+  /** Shows the pointer arrow. */ arrow?: boolean }
 export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(function Popover(
   { as: As = 'div', classPrefix, className, title, visible, full, arrow = true, children, ...rest }, ref,
 ) {
@@ -28,19 +35,38 @@ export const Popover = React.forwardRef<HTMLDivElement, PopoverProps>(function P
 });
 
 export type TriggerName = 'click' | 'hover' | 'focus' | 'active' | 'contextMenu';
-export interface WhisperHandle { open: () => void; close: () => void }
+export interface WhisperHandle {
+  /** Opens it. */ open: () => void;
+  /** Closes it. */ close: () => void }
 export interface WhisperProps {
+  /** What opens it. */
   trigger?: TriggerName | TriggerName[] | 'none';
+  /** Side it opens on. */
   placement?: Placement;
-  speaker: React.ReactElement | ((props: { onClose: () => void }, ref: React.Ref<HTMLDivElement>) => React.ReactElement);
-  open?: boolean; defaultOpen?: boolean;
-  delay?: number; delayOpen?: number; delayClose?: number;
+  /** The tooltip or popover to show. */
+  speaker: React.ReactElement | ((props: {
+  /** Called when it asks to close. */ onClose: () => void }, ref: React.Ref<HTMLDivElement>) => React.ReactElement);
+  /** Opens it. */
+  open?: boolean;
+  /** Starts open (uncontrolled). */ defaultOpen?: boolean;
+  /** Milliseconds before opening and closing. */
+  delay?: number;
+  /** Milliseconds before opening. */ delayOpen?: number;
+  /** Milliseconds before closing. */ delayClose?: number;
   /** Keep open while the pointer is over the speaker. */
   enterable?: boolean;
-  disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
+  /** Blocks input. */
+  disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
+  /** An outside click closes it. */
   rootClose?: boolean;
+  /** Where it is mounted. */
   container?: HTMLElement | (() => HTMLElement);
-  onOpen?: () => void; onClose?: () => void;
+  /** Called when the popup opens. */
+  onOpen?: () => void;
+  /** Called when it asks to close. */ onClose?: () => void;
+  /** Element it is attached to. */
   children: React.ReactElement;
 }
 export const Whisper = React.forwardRef<WhisperHandle, WhisperProps>(function Whisper(
@@ -128,24 +154,48 @@ export function useDialogBehaviour(open: boolean, ref: React.RefObject<HTMLEleme
   }, [open, ref, escape, acceptsKeys]);
 }
 
-interface ModalCtx { close: (e: React.SyntheticEvent) => void; titleId: string; bodyFill?: boolean; closeButton?: React.ReactNode | boolean }
+interface ModalCtx {
+  /** Closes it. */ close: (e: React.SyntheticEvent) => void;
+  /** Id of the title. */ titleId: string;
+  /** Removes the body padding. */ bodyFill?: boolean;
+  /** Shows a close button. */ closeButton?: React.ReactNode | boolean }
 const ModalContext = React.createContext<ModalCtx | null>(null);
 
 export interface ModalProps extends Omit<BaseProps, 'role'> {
+  /** Opens it. */
   open?: boolean;
+  /** Called when it asks to close. */
   onClose?: (event: React.SyntheticEvent) => void;
-  onOpen?: () => void; onExited?: () => void;
+  /** Called when the popup opens. */
+  onOpen?: () => void;
+  /** Called after the closing animation. */ onExited?: () => void;
+  /** Width. */
   size?: Size | 'full' | number | string;
   /** Show a backdrop; `'static'` keeps the dialog open when it is clicked. */
   backdrop?: boolean | 'static';
+  /** Extra CSS class for the backdrop. */
   backdropClassName?: string;
+  /** Escape closes it. */
   keyboard?: boolean;
+  /** ARIA role. */
   role?: 'dialog' | 'alertdialog';
-  centered?: boolean; overflow?: boolean; bodyFill?: boolean;
+  /** Centres it on screen. */
+  centered?: boolean;
+  /** The body scrolls when content is tall. */ overflow?: boolean;
+  /** Removes the body padding. */ bodyFill?: boolean;
+  /** Shows a close button. */
   closeButton?: React.ReactNode | boolean;
-  animation?: boolean; animationTimeout?: number;
-  dialogClassName?: string; dialogStyle?: React.CSSProperties; dialogAs?: React.ElementType;
-  isDrawer?: boolean; full?: boolean;
+  /** Transition component to use. */
+  animation?: boolean;
+  /** Length of the transition in milliseconds. */ animationTimeout?: number;
+  /** Extra CSS class for the dialog. */
+  dialogClassName?: string;
+  /** Styles for the dialog. */ dialogStyle?: React.CSSProperties;
+  /** Element or component for the dialog. */ dialogAs?: React.ElementType;
+  /** Renders as a side drawer. */
+  isDrawer?: boolean;
+  /** Removes the padding. */ full?: boolean;
+  /** Where it is mounted. */
   container?: HTMLElement | (() => HTMLElement);
 }
 const BaseModal = React.forwardRef<HTMLDivElement, ModalProps>(function Modal(
@@ -181,7 +231,9 @@ const BaseModal = React.forwardRef<HTMLDivElement, ModalProps>(function Modal(
   );
 });
 
-export interface ModalHeaderProps extends BaseProps { closeButton?: React.ReactNode | boolean; onClose?: (e: React.MouseEvent) => void }
+export interface ModalHeaderProps extends BaseProps {
+  /** Shows a close button. */ closeButton?: React.ReactNode | boolean;
+  /** Called when it asks to close. */ onClose?: (e: React.MouseEvent) => void }
 const ModalHeader = React.forwardRef<HTMLDivElement, ModalHeaderProps>(function ModalHeader(
   { as: As = 'div', classPrefix, className, closeButton, onClose, children, ...rest }, ref,
 ) {
@@ -209,7 +261,9 @@ const ModalFooter = createComponent('ModalFooter', 'modal-footer');
 const ModalDialog = createComponent('ModalDialog', 'modal', 'div', { role: 'dialog' });
 export const Modal = Object.assign(BaseModal, { Header: ModalHeader, Title: ModalTitle, Body: ModalBody, Footer: ModalFooter, Dialog: ModalDialog });
 
-export interface DrawerProps extends Omit<ModalProps, 'size'> { placement?: 'top' | 'bottom' | 'left' | 'right'; size?: ModalProps['size'] }
+export interface DrawerProps extends Omit<ModalProps, 'size'> {
+  /** Side it opens on. */ placement?: 'top' | 'bottom' | 'left' | 'right';
+  /** Width. */ size?: ModalProps['size'] }
 const BaseDrawer = React.forwardRef<HTMLDivElement, DrawerProps>(function Drawer({ placement = 'right', size = 'sm', dialogClassName, dialogStyle, ...rest }, ref) {
   const vertical = placement === 'top' || placement === 'bottom';
   const custom = !['xs', 'sm', 'md', 'lg', 'full'].includes(String(size));
@@ -222,9 +276,14 @@ export const Drawer = Object.assign(BaseDrawer, {
 });
 
 /* useDialog */
-export interface DialogOptions { title?: React.ReactNode; okText?: React.ReactNode; cancelText?: React.ReactNode; severity?: 'error' | 'warning' }
+export interface DialogOptions {
+  /** Heading. */ title?: React.ReactNode;
+  /** Text of the confirm button. */ okText?: React.ReactNode;
+  /** Text of the cancel button. */ cancelText?: React.ReactNode;
+  /** Kind of dialog; sets the icon. */ severity?: 'error' | 'warning' }
 export function useDialog() {
-  const show = useEvent((kind: 'alert' | 'confirm' | 'prompt', message: React.ReactNode, options: DialogOptions & { defaultValue?: string } = {}) =>
+  const show = useEvent((kind: 'alert' | 'confirm' | 'prompt', message: React.ReactNode, options: DialogOptions & {
+  /** Text in the field at first. */ defaultValue?: string } = {}) =>
     new Promise<unknown>(resolve => {
       import('react-dom/client').then(({ createRoot }) => {
         const host = document.body.appendChild(document.createElement('div'));
@@ -236,10 +295,16 @@ export function useDialog() {
   return React.useMemo(() => ({
     alert: (message: React.ReactNode, options?: DialogOptions) => show('alert', message, options) as Promise<void>,
     confirm: (message: React.ReactNode, options?: DialogOptions) => show('confirm', message, options) as Promise<boolean>,
-    prompt: (message: React.ReactNode, options?: DialogOptions & { defaultValue?: string }) => show('prompt', message, options) as Promise<string | null>,
+    prompt: (message: React.ReactNode, options?: DialogOptions & {
+      /** Text in the field at first. */ defaultValue?: string }) => show('prompt', message, options) as Promise<string | null>,
   }), [show]);
 }
-function PromptDialog({ kind, message, options, done }: { kind: 'alert' | 'confirm' | 'prompt'; message: React.ReactNode; options: DialogOptions & { defaultValue?: string }; done: (v: unknown) => void }) {
+function PromptDialog({ kind, message, options, done }: {
+  /** Which dialog to show. */ kind: 'alert' | 'confirm' | 'prompt';
+  /** The question or notice. */ message: React.ReactNode;
+  /** Dialog settings. */ options: DialogOptions & {
+  /** Text in the field at first. */ defaultValue?: string };
+  /** Reports the answer. */ done: (v: unknown) => void }) {
   const { locale } = useCustom();
   const [value, setValue] = React.useState(options.defaultValue ?? '');
   const cancel = () => done(kind === 'prompt' ? null : kind === 'confirm' ? false : undefined);

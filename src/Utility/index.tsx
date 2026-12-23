@@ -9,15 +9,22 @@ import { useCustom } from '../CustomProvider';
 export interface AffixProps extends BaseProps<HTMLDivElement, 'onChange'> {
   /** Stop affixing once this element scrolls past. */
   container?: HTMLElement | (() => HTMLElement | null);
+  /** Distance from the top of the window. */
   top?: number;
+  /** Called when it starts or stops sticking. */
   onChange?: (affixed: boolean) => void;
+  /** Called with the position as the page scrolls. */
   onOffsetChange?: (offset: DOMRect) => void;
 }
 export const Affix = React.forwardRef<HTMLDivElement, AffixProps>(function Affix(
   { as: As = 'div', classPrefix, className, container, top = 0, onChange, onOffsetChange, children, ...rest }, ref,
 ) {
   const host = React.useRef<HTMLDivElement>(null);
-  const [box, setBox] = React.useState<{ width: number; height: number; left: number; top: number } | null>(null);
+  const [box, setBox] = React.useState<{
+  /** Width. */ width: number;
+  /** Height. */ height: number;
+  /** Distance from the left. */ left: number;
+  /** Distance from the top of the window. */ top: number } | null>(null);
   const was = React.useRef(false);
   const update = useEvent(() => {
     if (!host.current) return;
@@ -44,13 +51,20 @@ export const Affix = React.forwardRef<HTMLDivElement, AffixProps>(function Affix
 
 /* Animation */
 export interface TransitionProps {
+  /** Shows or hides the content. */
   in?: boolean;
   /** Animate on first mount. */
   transitionAppear?: boolean;
+  /** Removes the content once hidden. */
   unmountOnExit?: boolean;
+  /** Length of the transition in milliseconds. */
   timeout?: number;
-  onEntered?: () => void; onExited?: () => void;
+  /** Called once shown. */
+  onEntered?: () => void;
+  /** Called once hidden. */ onExited?: () => void;
+  /** Extra CSS class. */
   className?: string;
+  /** Content. */
   children: React.ReactElement;
 }
 function transition(name: string) {
@@ -70,7 +84,10 @@ function transition(name: string) {
     }, [show, timeout, transitionAppear, entered, exited]);
     React.useEffect(() => { first.current = false; return () => { first.current = true; }; }, []);
     if (!mounted && !show) return null;
-    const child = children as React.ReactElement<{ className?: string; style?: React.CSSProperties; 'aria-hidden'?: boolean }>;
+    const child = children as React.ReactElement<{
+      /** Extra CSS class. */ className?: string;
+      /** Inline styles. */ style?: React.CSSProperties;
+      /** Hides it from screen readers. */ 'aria-hidden'?: boolean }>;
     return React.cloneElement(child, {
       className: cx(child.props.className, 'pg-anim', `pg-anim-${name}`, `pg-anim-${state}`, className),
       style: { ...child.props.style, transitionDuration: `${timeout}ms` },
@@ -88,16 +105,26 @@ export const Animation = {
 
 /* Splitter */
 export interface SplitterProps extends BaseProps<HTMLDivElement, 'onResize'> {
+  /** Direction of the split. */
   orientation?: 'horizontal' | 'vertical';
   /** Panel sizes in percent. */
-  sizes?: number[]; defaultSizes?: number[];
+  sizes?: number[];
+  /** Starting size of each panel. */ defaultSizes?: number[];
+  /** Blocks input. */
   disabled?: boolean;
+  /** Pixels moved per arrow key. */
   keyboardStep?: number;
+  /** Called when resizing begins. */
   onResizeStart?: (sizes: number[]) => void;
+  /** Called while resizing. */
   onResize?: (sizes: number[]) => void;
+  /** Called when resizing ends. */
   onResizeEnd?: (sizes: number[]) => void;
 }
-export interface SplitterPanelProps extends BaseProps { defaultSize?: number; minSize?: number; maxSize?: number }
+export interface SplitterPanelProps extends BaseProps {
+  /** Starting size. */ defaultSize?: number;
+  /** Smallest size. */ minSize?: number;
+  /** Largest size. */ maxSize?: number }
 function SplitterPanel(_: SplitterPanelProps): null { return null; }
 const BaseSplitter = React.forwardRef<HTMLDivElement, SplitterProps>(function Splitter(
   { as: As = 'div', classPrefix, className, orientation = 'horizontal', sizes, defaultSizes, disabled, keyboardStep = 5, onResizeStart, onResize, onResizeEnd, children, ...rest }, ref,
@@ -160,37 +187,64 @@ export const Splitter = Object.assign(BaseSplitter, { Panel: SplitterPanel });
 
 /* CommandPalette */
 export interface CommandDataItem {
+  /** Current value. */
   value: string | number;
+  /** Text shown. */
   label: string;
+  /** Extra words that match in search. */
   keywords?: readonly string[];
+  /** Heading it is listed under. */
   group?: string;
+  /** Second line. */
   description?: React.ReactNode;
+  /** Icon beside the text. */
   icon?: React.ReactNode;
+  /** Keyboard shortcut to display. */
   shortcut?: React.ReactNode;
+  /** Blocks input. */
   disabled?: boolean;
 }
 export interface CommandPaletteProps<T extends CommandDataItem = CommandDataItem> extends Omit<ModalProps, 'as' | 'dialogAs' | 'isDrawer' | 'children' | 'role' | 'onSelect' | 'title' | 'filter'> {
+  /** Heading of the dialog. */
   title?: React.ReactNode;
+  /** The commands. */
   data: readonly T[];
+  /** Starts open (uncontrolled). */
   defaultOpen?: boolean;
+  /** Called when it opens or closes. */
   onOpenChange?: (open: boolean) => void;
   /** Key that toggles the palette together with Ctrl or Cmd. */
   hotkey?: string | false;
-  searchValue?: string; defaultSearchValue?: string;
+  /** The search text. */
+  searchValue?: string;
+  /** Initial search text. */ defaultSearchValue?: string;
   /** Set false when `data` is already filtered, e.g. by a server. */
   filter?: boolean;
+  /** Language used to compare text. */
   searchLocale?: string | string[];
+  /** Intl.Collator options for matching. */
   collatorOptions?: Intl.CollatorOptions;
+  /** Shows a spinner. */
   loading?: boolean;
+  /** Closes after a command is chosen. */
   closeOnSelect?: boolean;
+  /** Text shown while empty. */
   placeholder?: string;
+  /** Extra attributes for the search input. */
   inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
+  /** Ref to the search input. */
   inputRef?: React.Ref<HTMLInputElement>;
+  /** Content under the list. */
   footer?: React.ReactNode;
+  /** Custom content of a command. */
   renderItem?: (item: T) => React.ReactNode;
+  /** Shown when nothing matches. */
   renderEmpty?: (query: string) => React.ReactNode;
+  /** Shown when search fails. */
   renderError?: (error: Error, retry: () => void) => React.ReactNode;
+  /** Called with the search text. */
   onSearch?: (query: string, event: React.ChangeEvent<HTMLInputElement>) => void;
+  /** Called when a command is chosen. */
   onSelect?: (value: T['value'], item: T, event: React.SyntheticEvent) => void;
 }
 export function CommandPalette<T extends CommandDataItem = CommandDataItem>({ title = 'Command palette', data, open, defaultOpen = false, onOpenChange, onOpen, onClose, hotkey = 'k', searchValue, defaultSearchValue = '', filter = true, searchLocale, collatorOptions, loading, closeOnSelect = true, placeholder, inputProps, inputRef, footer, renderItem, renderEmpty, renderError, onSearch, onSelect, size = 560, dialogClassName, closeButton, ...modal }: CommandPaletteProps<T>) {

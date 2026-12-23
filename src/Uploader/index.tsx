@@ -6,41 +6,86 @@ import { useCustom } from '../CustomProvider';
 import { Button } from '../Button';
 
 export interface FileType {
+  /** File name. */
   name?: string;
+  /** Unique id of the file. */
   fileKey?: number | string;
+  /** The browser File. */
   blobFile?: File;
+  /** Upload state. */
   status?: 'inited' | 'uploading' | 'error' | 'finished';
+  /** Percent uploaded. */
   progress?: number;
+  /** Address of the uploaded file. */
   url?: string;
 }
-export interface UploaderHandle { root: HTMLDivElement | null; start: (file?: FileType) => void }
+export interface UploaderHandle {
+  /** The uploader element. */ root: HTMLDivElement | null;
+  /** Starts uploading. */ start: (file?: FileType) => void }
 export interface UploaderProps extends Omit<BaseProps, 'onChange' | 'onError' | 'onProgress'> {
   /** Upload URL. */
   action: string;
-  accept?: string; multiple?: boolean; disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
-  autoUpload?: boolean; draggable?: boolean; removable?: boolean; withCredentials?: boolean;
-  disabledFileItem?: boolean; disableMultipart?: boolean;
-  fileList?: FileType[]; defaultFileList?: FileType[];
+  /** File types offered in the dialog. */
+  accept?: string;
+  /** Several files can be chosen. */ multiple?: boolean;
+  /** Blocks input. */ disabled?: boolean;
+  /** Shows the files without allowing changes. */ readOnly?: boolean;
+  /** Shows the files as text. */ plaintext?: boolean;
+  /** Uploads as soon as files are chosen. */
+  autoUpload?: boolean;
+  /** Accepts dropped files. */ draggable?: boolean;
+  /** Files can be removed. */ removable?: boolean;
+  /** Sends cookies with the request. */ withCredentials?: boolean;
+  /** Disables the listed files. */
+  disabledFileItem?: boolean;
+  /** Sends the raw file instead of form data. */ disableMultipart?: boolean;
+  /** Files shown. */
+  fileList?: FileType[];
+  /** Initial files when uncontrolled. */ defaultFileList?: FileType[];
+  /** Shows the list of files. */
   fileListVisible?: boolean;
+  /** Extra fields sent with the file. */
   data?: Record<string, string | Blob>;
+  /** File name. */
   name?: string;
+  /** Request headers. */
   headers?: Record<string, string>;
-  method?: string; timeout?: number;
+  /** Request method. */
+  method?: string;
+  /** Milliseconds before giving up. */ timeout?: number;
+  /** How files are listed. */
   listType?: 'text' | 'picture-text' | 'picture';
+  /** Largest image previewed, in bytes. */
   maxPreviewFileSize?: number;
+  /** Element or component that opens the dialog. */
   toggleAs?: React.ElementType;
+  /** Return false to refuse the chosen files. */
   shouldQueueUpdate?: (fileList: FileType[], newFile: FileType[] | FileType) => boolean | Promise<boolean>;
+  /** Return false to skip a file. */
   shouldUpload?: (file: FileType) => boolean | Promise<boolean>;
+  /** Called when the file list changes. */
   onChange?: (fileList: FileType[]) => void;
+  /** Called when an upload starts. */
   onUpload?: (file: FileType) => void;
+  /** Called when a failed upload is retried. */
   onReupload?: (file: FileType) => void;
+  /** Called when a file is clicked. */
   onPreview?: (file: FileType, event: React.SyntheticEvent) => void;
-  onError?: (status: { type: 'error' | 'timeout' | 'abort'; response?: any }, file: FileType) => void;
+  /** Called when an upload fails. */
+  onError?: (status: {
+  /** Why it failed. */ type: 'error' | 'timeout' | 'abort';
+  /** What the server sent. */ response?: any }, file: FileType) => void;
+  /** Called when an upload finishes. */
   onSuccess?: (response: any, file: FileType) => void;
+  /** Called as bytes are sent. */
   onProgress?: (percent: number, file: FileType) => void;
+  /** Called when a file is removed. */
   onRemove?: (file: FileType) => void;
+  /** Called when every upload is done. */
   onCompletion?: () => void;
+  /** Custom text for a file. */
   renderFileInfo?: (file: FileType, element: React.ReactNode) => React.ReactNode;
+  /** Custom thumbnail. */
   renderThumbnail?: (file: FileType, thumbnail: React.ReactNode) => React.ReactNode;
 }
 
@@ -125,7 +170,9 @@ export const Uploader = React.forwardRef<UploaderHandle, UploaderProps>(function
         onChange={e => { add(e.target.files); e.target.value = ''; }} />
       <div className={cx('pg-uploader-trigger', { 'pg-dropzone': draggable, 'pg-over': over })} {...drop}>
         {children
-          ? React.cloneElement(React.Children.only(children) as React.ReactElement<{ onClick?: () => void; tabIndex?: number }>, { onClick: open, tabIndex: 0 })
+          ? React.cloneElement(React.Children.only(children) as React.ReactElement<{
+            /** Opens the file dialog. */ onClick?: () => void;
+            /** Keyboard order. */ tabIndex?: number }>, { onClick: open, tabIndex: 0 })
           : <Toggle onClick={open} disabled={disabled || readOnly} startIcon={<UploadIcon />}>{locale.upload}</Toggle>}
       </div>
       {fileListVisible && !!files.length && (

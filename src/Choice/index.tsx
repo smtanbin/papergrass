@@ -4,22 +4,42 @@ import { BaseProps } from '../internal/component';
 import { CheckIcon } from '../internal/icons';
 
 type Change<V> = (value: V, checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
-interface Flags { disabled?: boolean; readOnly?: boolean; plaintext?: boolean }
+interface Flags {
+  /** Blocks input. */ disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean }
 
 /* Checkbox */
-interface CheckGroupCtx extends Flags { value: any[]; name?: string; inline?: boolean; toggle: (v: any, checked: boolean, e: React.ChangeEvent) => void }
+interface CheckGroupCtx extends Flags {
+  /** Current value. */ value: any[];
+  /** Name sent with a form. */ name?: string;
+  /** Lays items out in a row. */ inline?: boolean;
+  /** Adds or removes a value from the group. */ toggle: (v: any, checked: boolean, e: React.ChangeEvent) => void }
 const CheckGroupContext = React.createContext<CheckGroupCtx | null>(null);
 export interface CheckboxProps extends Omit<BaseProps<HTMLDivElement, 'onChange'>, 'onClick'>, Flags {
+  /** Accent colour. */
   color?: Color;
-  checked?: boolean; defaultChecked?: boolean; indeterminate?: boolean;
+  /** Whether it is on. */
+  checked?: boolean;
+  /** Starts on (uncontrolled). */ defaultChecked?: boolean;
+  /** Shows the partly-checked state. */ indeterminate?: boolean;
+  /** Set false to hide the box. */
   checkable?: boolean;
   /** Whether clicking the label toggles the box. */
   labelClickable?: boolean;
-  inline?: boolean; name?: string; value?: any;
+  /** Lays items out in a row. */
+  inline?: boolean;
+  /** Name sent with a form. */ name?: string;
+  /** Current value. */ value?: any;
+  /** Extra attributes for the native input. */
   inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
+  /** Ref to the native input. */
   inputRef?: React.Ref<HTMLInputElement>;
+  /** Called with the new value. */
   onChange?: Change<any>;
+  /** Called on click. */
   onClick?: React.MouseEventHandler;
+  /** Called when the box itself is clicked. */
   onCheckboxClick?: React.MouseEventHandler;
 }
 export const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>(function Checkbox(
@@ -55,8 +75,13 @@ export const Checkbox = React.forwardRef<HTMLDivElement, CheckboxProps>(function
 });
 
 export interface CheckboxGroupProps extends Omit<BaseProps<HTMLDivElement, 'onChange' | 'defaultValue'>, 'role'>, Flags {
-  value?: any[]; defaultValue?: any[];
-  name?: string; inline?: boolean;
+  /** Current value. */
+  value?: any[];
+  /** Initial value when uncontrolled. */ defaultValue?: any[];
+  /** Name sent with a form. */
+  name?: string;
+  /** Lays items out in a row. */ inline?: boolean;
+  /** Called with the new value. */
   onChange?: (value: any[], event: React.ChangeEvent) => void;
 }
 export const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps>(function CheckboxGroup(
@@ -75,14 +100,27 @@ export const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupProps
 });
 
 /* Radio */
-interface RadioCtx extends Flags { value: any; name: string; inline?: boolean; select: (v: any, e: React.ChangeEvent<HTMLInputElement>) => void }
+interface RadioCtx extends Flags {
+  /** Current value. */ value: any;
+  /** Name sent with a form. */ name: string;
+  /** Lays items out in a row. */ inline?: boolean;
+  /** Chooses a value in the group. */ select: (v: any, e: React.ChangeEvent<HTMLInputElement>) => void }
 const RadioContext = React.createContext<RadioCtx | null>(null);
 export interface RadioProps extends Omit<BaseProps<HTMLDivElement, 'onChange'>, 'role'>, Flags {
+  /** Accent colour. */
   color?: Color;
-  checked?: boolean; defaultChecked?: boolean;
-  inline?: boolean; name?: string; value?: any;
+  /** Whether it is on. */
+  checked?: boolean;
+  /** Starts on (uncontrolled). */ defaultChecked?: boolean;
+  /** Lays items out in a row. */
+  inline?: boolean;
+  /** Name sent with a form. */ name?: string;
+  /** Current value. */ value?: any;
+  /** Extra attributes for the native input. */
   inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
+  /** Ref to the native input. */
   inputRef?: React.Ref<HTMLInputElement>;
+  /** Called with the new value. */
   onChange?: Change<any>;
 }
 export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(function Radio(
@@ -108,9 +146,15 @@ export const Radio = React.forwardRef<HTMLDivElement, RadioProps>(function Radio
 });
 
 export interface RadioGroupProps extends Omit<BaseProps<HTMLDivElement, 'onChange' | 'defaultValue'>, 'role'>, Flags {
-  value?: any; defaultValue?: any;
-  name?: string; inline?: boolean;
+  /** Current value. */
+  value?: any;
+  /** Initial value when uncontrolled. */ defaultValue?: any;
+  /** Name sent with a form. */
+  name?: string;
+  /** Lays items out in a row. */ inline?: boolean;
+  /** Look of the group. */
   appearance?: 'default' | 'picker';
+  /** Called with the new value. */
   onChange?: (value: any, event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
@@ -127,8 +171,16 @@ export const RadioGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(func
 
 /* RadioTile */
 export interface RadioTileProps extends Omit<BaseProps<HTMLLabelElement, 'onChange'>, 'role'> {
-  value?: any; checked?: boolean; defaultChecked?: boolean; disabled?: boolean;
-  icon?: React.ReactNode; label?: React.ReactNode; name?: string;
+  /** Value this tile stands for. */
+  value?: any;
+  /** Whether it is on. */ checked?: boolean;
+  /** Starts on (uncontrolled). */ defaultChecked?: boolean;
+  /** Blocks input. */ disabled?: boolean;
+  /** Icon beside the label. */
+  icon?: React.ReactNode;
+  /** Main text of the tile. */ label?: React.ReactNode;
+  /** Name sent with a form. */ name?: string;
+  /** Called with the new value. */
   onChange?: (value: any, event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 export const RadioTile = React.forwardRef<HTMLLabelElement, RadioTileProps>(function RadioTile(
@@ -154,12 +206,26 @@ export const RadioTileGroup = React.forwardRef<HTMLDivElement, RadioGroupProps>(
 
 /* Toggle */
 export interface ToggleProps extends Omit<BaseProps<HTMLLabelElement, 'onChange'>, 'color'>, Flags {
-  color?: Color; size?: 'xs' | Size;
-  checked?: boolean; defaultChecked?: boolean; loading?: boolean;
-  checkedChildren?: React.ReactNode; unCheckedChildren?: React.ReactNode;
-  label?: string; labelPlacement?: 'start' | 'end';
-  locale?: { on?: string; off?: string };
+  /** Accent colour. */
+  color?: Color;
+  /** Switch size. */ size?: 'xs' | Size;
+  /** Whether it is on. */
+  checked?: boolean;
+  /** Starts on (uncontrolled). */ defaultChecked?: boolean;
+  /** Shows a spinner and blocks input. */ loading?: boolean;
+  /** Content inside the switch when on. */
+  checkedChildren?: React.ReactNode;
+  /** Content inside the switch when off. */ unCheckedChildren?: React.ReactNode;
+  /** Text beside the switch. */
+  label?: string;
+  /** Side the text sits on. */ labelPlacement?: 'start' | 'end';
+  /** Screen reader texts. */
+  locale?: {
+  /** Screen reader text for the on state. */ on?: string;
+  /** Screen reader text for the off state. */ off?: string };
+  /** Name sent with a form. */
   name?: string;
+  /** Called with the new value. */
   onChange?: (checked: boolean, event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 export const Toggle = React.forwardRef<HTMLLabelElement, ToggleProps>(function Toggle(
@@ -185,10 +251,24 @@ export const Toggle = React.forwardRef<HTMLLabelElement, ToggleProps>(function T
 
 /* SegmentedControl */
 export interface SegmentedControlProps extends Omit<BaseProps<HTMLDivElement, 'onChange' | 'defaultValue'>, 'children'> {
-  data: Array<{ label: React.ReactNode; value: string | number; disabled?: boolean } | string>;
-  value?: string | number; defaultValue?: string | number;
+  /** The choices. */
+  data: Array<{
+  /** Text of a choice. */ label: React.ReactNode;
+  /** Current value. */ value: string | number;
+  /** Blocks input. */ disabled?: boolean } | string>;
+  /** Current value. */
+  value?: string | number;
+  /** Initial value when uncontrolled. */ defaultValue?: string | number;
+  /** Look of the selection marker. */
   indicator?: 'pill' | 'underline';
-  name?: string; block?: boolean; size?: Size; disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
+  /** Name sent with a form. */
+  name?: string;
+  /** Stretches to the parent width. */ block?: boolean;
+  /** Control size. */ size?: Size;
+  /** Blocks input. */ disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
+  /** Called with the new value. */
   onChange?: (value: string | number, event: React.ChangeEvent<HTMLInputElement>) => void;
 }
 export const SegmentedControl = React.forwardRef<HTMLDivElement, SegmentedControlProps>(function SegmentedControl(

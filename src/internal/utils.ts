@@ -63,6 +63,7 @@ export const textOf = (node: React.ReactNode): string => {
   if (node == null || typeof node === 'boolean') return '';
   if (typeof node === 'string' || typeof node === 'number') return String(node);
   if (Array.isArray(node)) return node.map(textOf).join('');
-  if (React.isValidElement(node)) return textOf((node.props as { children?: React.ReactNode }).children);
+  if (React.isValidElement(node)) return textOf((node.props as {
+  /** Content to read as text. */ children?: React.ReactNode }).children);
   return '';
 };

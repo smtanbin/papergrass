@@ -9,10 +9,16 @@ import { PickerBaseProps, PickerHandle, PickerShell } from '../Picker/shell';
 
 /* DateInput */
 export interface DateInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'value' | 'defaultValue' | 'onChange' | 'size'> {
-  value?: Date | null; defaultValue?: Date | null;
+  /** Current value. */
+  value?: Date | null;
+  /** Initial value when uncontrolled. */ defaultValue?: Date | null;
+  /** Pattern of the text, e.g. "yyyy-MM-dd". */
   format?: string;
+  /** Control size. */
   size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** Shows the value as plain text. */
   plaintext?: boolean;
+  /** Called with the new value. */
   onChange?: (value: Date | null, event: React.SyntheticEvent) => void;
 }
 /** Text entry for a date in `format`. Emits once the text is a real date. */
@@ -52,10 +58,14 @@ export const DateInput = React.forwardRef<HTMLInputElement, DateInputProps>(func
 
 export type DateRange = [Date, Date];
 export interface DateRangeInputProps extends Omit<DateInputProps, 'value' | 'defaultValue' | 'onChange' | 'placeholder'> {
-  value?: DateRange | null; defaultValue?: DateRange | null;
+  /** Current value. */
+  value?: DateRange | null;
+  /** Initial value when uncontrolled. */ defaultValue?: DateRange | null;
   /** Text between the two dates. */
   character?: string;
+  /** Text shown while empty. */
   placeholder?: string;
+  /** Called with the new value. */
   onChange?: (value: DateRange | null, event: React.SyntheticEvent) => void;
 }
 export const DateRangeInput = React.forwardRef<HTMLDivElement, DateRangeInputProps>(function DateRangeInput(
@@ -81,14 +91,24 @@ export const DateRangeInput = React.forwardRef<HTMLDivElement, DateRangeInputPro
 
 /* Time columns */
 interface TimeRules {
+  /** Says which hours cannot be picked. */
   shouldDisableHour?: (hour: number, date: Date) => boolean;
+  /** Says which minutes cannot be picked. */
   shouldDisableMinute?: (minute: number, date: Date) => boolean;
+  /** Says which seconds cannot be picked. */
   shouldDisableSecond?: (second: number, date: Date) => boolean;
+  /** Says which hours are not listed. */
   hideHours?: (hour: number, date: Date) => boolean;
+  /** Says which minutes are not listed. */
   hideMinutes?: (minute: number, date: Date) => boolean;
+  /** Says which seconds are not listed. */
   hideSeconds?: (second: number, date: Date) => boolean;
 }
-export function TimeColumns({ date, format, showMeridiem, onChange, ...rules }: TimeRules & { date: Date; format: string; showMeridiem?: boolean; onChange: (d: Date, e: React.SyntheticEvent) => void }) {
+export function TimeColumns({ date, format, showMeridiem, onChange, ...rules }: TimeRules & {
+  /** Date being edited. */ date: Date;
+  /** Date pattern; it also decides which columns show. */ format: string;
+  /** 12-hour clock with AM and PM. */ showMeridiem?: boolean;
+  /** Called with the new value. */ onChange: (d: Date, e: React.SyntheticEvent) => void }) {
   const { locale } = useCustom();
   const twelve = showMeridiem || /h|aa/.test(format);
   const column = (label: string, values: number[], current: number, apply: (d: Date, v: number) => void, hide?: (v: number, d: Date) => boolean, off?: (v: number, d: Date) => boolean, show = (v: number) => String(v).padStart(2, '0')) => (
@@ -115,7 +135,15 @@ export function TimeColumns({ date, format, showMeridiem, onChange, ...rules }: 
 }
 
 /* Month grid used when the format has no day. */
-function Months({ month, limitStartYear = 100, limitEndYear = 100, selected, disabled, onPick, onYear }: { month: Date; limitStartYear?: number; limitEndYear?: number; selected: Date | null; disabled?: (d: Date) => boolean; onPick: (d: Date, e: React.SyntheticEvent) => void; onYear: (d: Date) => void }) {
+function Months({ month, limitStartYear = 100, limitEndYear = 100, selected, disabled, onPick, onYear }: {
+  /** Month being shown. */ month: Date;
+  /** Earliest year offered, counted back from now. */ limitStartYear?: number;
+  /** Latest year offered, counted forward from now. */ limitEndYear?: number;
+  /** Chosen date. */
+  selected: Date | null;
+  /** Blocks input. */ disabled?: (d: Date) => boolean;
+  /** Called when a value is picked. */ onPick: (d: Date, e: React.SyntheticEvent) => void;
+  /** Called when the year is changed. */ onYear: (d: Date) => void }) {
   const { locale } = useCustom();
   const year = month.getFullYear(), now = new Date().getFullYear();
   return (
@@ -135,8 +163,15 @@ function Months({ month, limitStartYear = 100, limitEndYear = 100, selected, dis
   );
 }
 
-export interface Shortcut<V> { label: React.ReactNode; value: V | ((current: V | null) => V); closeOverlay?: boolean; placement?: 'bottom' | 'left' }
-function Shortcuts<V>({ items, current, onPick }: { items: Shortcut<V>[]; current: V | null; onPick: (value: V, item: Shortcut<V>, e: React.MouseEvent) => void }) {
+export interface Shortcut<V> {
+  /** Text of the shortcut. */ label: React.ReactNode;
+  /** Current value. */ value: V | ((current: V | null) => V);
+  /** Picking it also closes the popup. */ closeOverlay?: boolean;
+  /** Accepted for React Suite compatibility; has no effect. */ placement?: 'bottom' | 'left' }
+function Shortcuts<V>({ items, current, onPick }: {
+  /** The shortcuts. */ items: Shortcut<V>[];
+  /** Date the shortcuts work from. */ current: V | null;
+  /** Called when a value is picked. */ onPick: (value: V, item: Shortcut<V>, e: React.MouseEvent) => void }) {
   if (!items.length) return null;
   return <div className="pg-shortcuts">{items.map((r, i) => (
     <Button key={i} size="xs" appearance="link" onClick={e => onPick(typeof r.value === 'function' ? (r.value as (c: V | null) => V)(current) : r.value, r, e)}>{r.label}</Button>
@@ -144,31 +179,55 @@ function Shortcuts<V>({ items, current, onPick }: { items: Shortcut<V>[]; curren
 }
 
 interface DateCommon extends Omit<PickerBaseProps, 'onClean'>, TimeRules {
+  /** Date pattern; it also decides which columns show. */
   format?: string;
-  isoWeek?: boolean; weekStart?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Weeks start on Monday, numbered by ISO 8601. */
+  isoWeek?: boolean;
+  /** First day of the week, 0 (Sunday) to 6. */ weekStart?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Adds a week number column. */
   showWeekNumbers?: boolean;
-  showMeridiem?: boolean; showMeridian?: boolean;
+  /** 12-hour clock with AM and PM. */
+  showMeridiem?: boolean;
+  /** Same as `showMeridiem`. */ showMeridian?: boolean;
   /** Close and apply on the first click. */
   oneTap?: boolean;
   /** Allow typing in the toggle. */
   editable?: boolean;
+  /** Opens when the field is clicked. */
   openOnInputClick?: boolean;
-  limitStartYear?: number; limitEndYear?: number;
+  /** Earliest year offered, counted back from now. */
+  limitStartYear?: number;
+  /** Latest year offered, counted forward from now. */ limitEndYear?: number;
+  /** Extra content under a day number. */
   renderCell?: (date: Date) => React.ReactNode;
+  /** Called when the field is cleared. */
   onClean?: (event: React.MouseEvent) => void;
 }
 
 export interface DatePickerProps extends DateCommon {
-  value?: Date | null; defaultValue?: Date | null;
+  /** Current value. */
+  value?: Date | null;
+  /** Initial value when uncontrolled. */ defaultValue?: Date | null;
+  /** Month shown first when there is no value. */
   calendarDefaultDate?: Date;
+  /** Shortcut buttons for common choices. */
   ranges?: Shortcut<Date>[];
+  /** Says which days cannot be picked. */
   shouldDisableDate?: (date: Date) => boolean;
+  /** Custom content of the closed field. */
   renderValue?: (value: Date, format: string) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: Date | null, event: React.SyntheticEvent) => void;
+  /** Called when the calendar moves. */
   onChangeCalendarDate?: (date: Date, event?: React.SyntheticEvent) => void;
+  /** Called when an item is picked. */
   onSelect?: (date: Date, event: React.SyntheticEvent) => void;
-  onNextMonth?: (date: Date) => void; onPrevMonth?: (date: Date) => void;
+  /** Called when moving to the next month. */
+  onNextMonth?: (date: Date) => void;
+  /** Called when moving to the previous month. */ onPrevMonth?: (date: Date) => void;
+  /** Called when OK is pressed. */
   onOk?: (date: Date, event: React.SyntheticEvent) => void;
+  /** Called when a shortcut is pressed. */
   onShortcutClick?: (range: Shortcut<Date>, event: React.MouseEvent) => void;
 }
 export const DatePicker = React.forwardRef<PickerHandle, DatePickerProps>(function DatePicker(props, ref) {
@@ -236,19 +295,33 @@ export const DatePicker = React.forwardRef<PickerHandle, DatePickerProps>(functi
 });
 
 export interface DateRangePickerProps extends DateCommon {
-  value?: DateRange | null; defaultValue?: DateRange | null;
+  /** Current value. */
+  value?: DateRange | null;
+  /** Initial value when uncontrolled. */ defaultValue?: DateRange | null;
+  /** Months shown first when there is no value. */
   defaultCalendarValue?: DateRange;
+  /** Text between the two dates. */
   character?: string;
+  /** Shortcut buttons for common choices. */
   ranges?: Shortcut<DateRange>[];
-  showOneCalendar?: boolean; showHeader?: boolean;
+  /** Shows one month instead of two. */
+  showOneCalendar?: boolean;
+  /** Shows the chosen range above the calendar. */ showHeader?: boolean;
   /** Select a whole week or month with one hover. */
   hoverRange?: 'week' | 'month' | ((date: Date) => DateRange);
+  /** Says which days cannot be picked. */
   shouldDisableDate?: (date: Date, selected?: Date | null) => boolean;
+  /** Custom content of the closed field. */
   renderValue?: (value: DateRange, format: string) => React.ReactNode;
+  /** Custom heading above each month. */
   renderTitle?: (date: Date) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: DateRange | null, event: React.SyntheticEvent) => void;
+  /** Called when an item is picked. */
   onSelect?: (date: Date, event: React.SyntheticEvent) => void;
+  /** Called when OK is pressed. */
   onOk?: (value: DateRange, event: React.SyntheticEvent) => void;
+  /** Called when a shortcut is pressed. */
   onShortcutClick?: (range: Shortcut<DateRange>, event: React.MouseEvent) => void;
 }
 export const DateRangePicker = React.forwardRef<PickerHandle, DateRangePickerProps>(function DateRangePicker(props, ref) {

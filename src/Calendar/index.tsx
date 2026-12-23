@@ -7,17 +7,29 @@ import { useCustom } from '../CustomProvider';
 import type { Locale } from '../internal/i18n';
 
 export interface MonthViewProps {
+  /** Month being shown. */
   month: Date;
+  /** First day of the week, 0 (Sunday) to 6. */
   weekStart?: number;
+  /** Weeks start on Monday, numbered by ISO 8601. */
   isoWeek?: boolean;
+  /** Says whether a day is selected. */
   isSelected?: (date: Date) => boolean;
+  /** Says whether a day falls inside the chosen range. */
   inRange?: (date: Date) => boolean;
+  /** Says whether a day cannot be chosen. */
   disabled?: (date: Date) => boolean;
+  /** Extra content under a day number. */
   renderCell?: (date: Date) => React.ReactNode;
+  /** Extra CSS class for a day. */
   cellClassName?: (date: Date) => string | undefined;
+  /** Called when a day is clicked. */
   onSelect: (date: Date, event: React.SyntheticEvent) => void;
+  /** Called when the pointer is over a day. */
   onHover?: (date: Date) => void;
+  /** Called when the keyboard moves to another month. */
   onMonthChange: (date: Date) => void;
+  /** Texts and date names. */
   locale: Locale;
 }
 
@@ -75,14 +87,26 @@ export function MonthView({ month, weekStart = 0, isoWeek, isSelected, inRange, 
 }
 
 export interface CalendarProps extends BaseProps<HTMLDivElement, 'onChange' | 'onSelect' | 'defaultValue'> {
-  value?: Date; defaultValue?: Date;
-  isoWeek?: boolean; weekStart?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
-  compact?: boolean; bordered?: boolean;
+  /** The selected date. */
+  value?: Date;
+  /** Initial date when uncontrolled. */ defaultValue?: Date;
+  /** Weeks start on Monday, numbered by ISO 8601. */
+  isoWeek?: boolean;
+  /** First day of the week, 0 (Sunday) to 6. */ weekStart?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  /** Smaller day cells. */
+  compact?: boolean;
+  /** Draws lines between days. */ bordered?: boolean;
+  /** Texts and date names. */
   locale?: Partial<Locale>;
+  /** Called when a date is chosen. */
   onChange?: (date: Date) => void;
+  /** Called when another month is shown. */
   onMonthChange?: (date: Date) => void;
+  /** Called when a day is clicked. */
   onSelect?: (date: Date, event: React.SyntheticEvent) => void;
+  /** Extra content under a day number. */
   renderCell?: (date: Date) => React.ReactNode;
+  /** Extra CSS class for a day. */
   cellClassName?: (date: Date) => string | undefined;
 }
 export const Calendar = React.forwardRef<HTMLDivElement, CalendarProps>(function Calendar(

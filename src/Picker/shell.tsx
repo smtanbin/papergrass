@@ -8,41 +8,84 @@ import type { Locale } from '../internal/i18n';
 
 /** Props shared by every popup picker. */
 export interface PickerBaseProps {
-  id?: string; name?: string; className?: string; style?: React.CSSProperties;
+  /** Element id. */
+  id?: string;
+  /** Field name. */ name?: string;
+  /** Extra CSS class. */ className?: string;
+  /** Inline styles. */ style?: React.CSSProperties;
+  /** Replaces the base CSS class. */
   classPrefix?: string;
+  /** Text shown while empty. */
   placeholder?: React.ReactNode;
-  disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
+  /** Blocks input. */
+  disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
   /** Fill the parent width. */
   block?: boolean;
-  cleanable?: boolean; loading?: boolean;
+  /** Shows a clear button. */
+  cleanable?: boolean;
+  /** Shows a spinner. */ loading?: boolean;
+  /** Control size. */
   size?: 'xs' | Size;
+  /** Look of the field. */
   appearance?: 'default' | 'subtle';
+  /** Side the popup opens on. */
   placement?: Placement;
+  /** Where the popup is mounted. */
   container?: HTMLElement | (() => HTMLElement);
-  open?: boolean; defaultOpen?: boolean;
+  /** Opens the popup. */
+  open?: boolean;
+  /** Starts open (uncontrolled). */ defaultOpen?: boolean;
+  /** Text shown inside the field, before the value. */
   label?: React.ReactNode;
+  /** Element or component for the field. */
   toggleAs?: React.ElementType;
+  /** Icon component for the arrow. */
   caretAs?: React.ElementType;
-  popupClassName?: string; popupStyle?: React.CSSProperties; popupAutoWidth?: boolean;
+  /** Extra CSS class for the popup. */
+  popupClassName?: string;
+  /** Styles for the popup. */ popupStyle?: React.CSSProperties;
+  /** Popup is at least as wide as the field. */ popupAutoWidth?: boolean;
   /** Extra content under the popup body. */
   renderExtraFooter?: () => React.ReactNode;
+  /** Texts to use instead of the provider's. */
   locale?: Partial<Locale>;
-  onOpen?: () => void; onClose?: () => void;
+  /** Called when the popup opens. */
+  onOpen?: () => void;
+  /** Called when the popup closes. */ onClose?: () => void;
+  /** Called when the field is cleared. */
   onClean?: (event: React.MouseEvent) => void;
-  'aria-label'?: string; 'aria-labelledby'?: string; 'aria-describedby'?: string; 'aria-invalid'?: boolean;
+  /** Screen reader name. */
+  'aria-label'?: string;
+  /** Id of the element naming the field. */ 'aria-labelledby'?: string;
+  /** Id of the element describing it. */ 'aria-describedby'?: string;
+  /** Marks the value as wrong. */ 'aria-invalid'?: boolean;
+  /** Called when focus leaves. */
   onBlur?: React.FocusEventHandler;
 }
-export interface PickerHandle { open: () => void; close: () => void; target: HTMLElement | null }
+export interface PickerHandle {
+  /** Opens the popup. */ open: () => void;
+  /** Closes the popup. */ close: () => void;
+  /** The field element. */ target: HTMLElement | null }
 
 interface ShellProps extends PickerBaseProps {
   /** Text shown in the toggle; null shows the placeholder. */
   display: React.ReactNode;
+  /** A value is chosen. */
   hasValue: boolean;
+  /** Clears the value. */
   onClear?: (event: React.MouseEvent) => void;
+  /** Kind of popup, for screen readers. */
   haspopup?: 'listbox' | 'tree' | 'dialog';
+  /** Handles keys on the field. */
   onToggleKey?: (event: React.KeyboardEvent) => void;
+  /** Icon at the end of the field. */
   caret?: React.ReactNode;
-  popup: (api: { close: () => void; id: string }) => React.ReactNode;
+  /** Renders the popup content. */
+  popup: (api: {
+  /** Closes the popup. */ close: () => void;
+  /** Element id. */ id: string }) => React.ReactNode;
 }
 
 export const PickerShell = React.forwardRef<PickerHandle, ShellProps>(function PickerShell(
@@ -91,7 +134,13 @@ export const PickerShell = React.forwardRef<PickerHandle, ShellProps>(function P
   );
 });
 
-export function SearchBox({ value, onChange, onKeyDown, placeholder, activeId, listId }: { value: string; onChange: (v: string, e: React.ChangeEvent) => void; onKeyDown?: React.KeyboardEventHandler; placeholder: string; activeId?: string; listId?: string }) {
+export function SearchBox({ value, onChange, onKeyDown, placeholder, activeId, listId }: {
+  /** Current value. */ value: string;
+  /** Called with the new value. */ onChange: (v: string, e: React.ChangeEvent) => void;
+  /** Called on key presses. */ onKeyDown?: React.KeyboardEventHandler;
+  /** Text shown while empty. */ placeholder: string;
+  /** Id of the highlighted item. */ activeId?: string;
+  /** Id of the list. */ listId?: string }) {
   return (
     <div className="pg-picker-search">
       <SearchIcon />

@@ -55,7 +55,9 @@ export interface DataTableProps<Row extends RowData = any> extends Omit<TablePro
   toolbar?: React.ReactNode;
 }
 
-interface Resolved extends DataColumn { header: React.ReactNode; cell?: React.ReactElement<any> }
+interface Resolved extends DataColumn {
+  /** Heading content. */ header: React.ReactNode;
+  /** The `Table.Cell` element, if one was given. */ cell?: React.ReactElement<any> }
 
 const read = (row: RowData, key: string) => key.split('.').reduce<any>((v, k) => v?.[k], row);
 

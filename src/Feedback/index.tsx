@@ -7,8 +7,15 @@ import { CloseIcon, ErrorIcon, InfoIcon, SuccessIcon, WarningIcon } from '../int
 import { useCustom } from '../CustomProvider';
 
 export interface LoaderProps extends BaseProps<HTMLDivElement, 'content'> {
-  center?: boolean; backdrop?: boolean; inverse?: boolean; vertical?: boolean;
-  content?: React.ReactNode; speed?: 'fast' | 'normal' | 'slow' | 'paused'; size?: 'xs' | 'sm' | 'md' | 'lg';
+  /** Centres it in the parent. */
+  center?: boolean;
+  /** Dims the parent behind it. */ backdrop?: boolean;
+  /** White, for dark backgrounds. */ inverse?: boolean;
+  /** Puts the text under the spinner. */ vertical?: boolean;
+  /** Text beside the spinner. */
+  content?: React.ReactNode;
+  /** How fast it turns, or paused. */ speed?: 'fast' | 'normal' | 'slow' | 'paused';
+  /** Spinner size. */ size?: 'xs' | 'sm' | 'md' | 'lg';
 }
 export const Loader = React.forwardRef<HTMLDivElement, LoaderProps>(function Loader(
   { as: As = 'div', classPrefix, className, center, backdrop, inverse, vertical, content, speed = 'normal', size = 'sm', ...rest }, ref,
@@ -26,10 +33,18 @@ export type MessageType = 'info' | 'success' | 'warning' | 'error';
 const typeIcons = { info: InfoIcon, success: SuccessIcon, warning: WarningIcon, error: ErrorIcon };
 
 export interface MessageProps extends BaseProps<HTMLDivElement, 'onClose'> {
-  type?: MessageType; bordered?: boolean; centered?: boolean; closable?: boolean;
+  /** Kind of message; sets colour and icon. */
+  type?: MessageType;
+  /** Draws a border. */ bordered?: boolean;
+  /** Centres the content. */ centered?: boolean;
+  /** Shows a close button. */ closable?: boolean;
   /** Milliseconds before closing itself; 0 keeps it open. */
   duration?: number;
-  header?: React.ReactNode; showIcon?: boolean; full?: boolean;
+  /** Heading line. */
+  header?: React.ReactNode;
+  /** Shows the type icon. */ showIcon?: boolean;
+  /** Spans the full width without side borders. */ full?: boolean;
+  /** Called when it is closed. */
   onClose?: (event?: React.MouseEvent) => void;
 }
 function useAutoClose(duration: number, close: () => void) {
@@ -58,7 +73,8 @@ export const Message = React.forwardRef<HTMLDivElement, MessageProps>(function M
   );
 });
 
-export interface NotificationProps extends Omit<MessageProps, 'bordered' | 'centered' | 'full' | 'showIcon' | 'type'> { type?: MessageType }
+export interface NotificationProps extends Omit<MessageProps, 'bordered' | 'centered' | 'full' | 'showIcon' | 'type'> {
+  /** Kind of notice; sets the icon. */ type?: MessageType }
 export const Notification = React.forwardRef<HTMLDivElement, NotificationProps>(function Notification(
   { as: As = 'div', classPrefix, className, header, duration = 4500, closable, type, onClose, children, ...rest }, ref,
 ) {
@@ -77,15 +93,25 @@ export const Notification = React.forwardRef<HTMLDivElement, NotificationProps>(
 
 /* toaster */
 export type ToastPlacement = 'topCenter' | 'bottomCenter' | 'topStart' | 'topEnd' | 'bottomStart' | 'bottomEnd';
-export interface ToastOptions { placement?: ToastPlacement; duration?: number; container?: HTMLElement | (() => HTMLElement) }
+export interface ToastOptions {
+  /** Screen edge to show at. */ placement?: ToastPlacement;
+  /** Milliseconds before it closes; 0 keeps it. */ duration?: number;
+  /** Where to mount it. */ container?: HTMLElement | (() => HTMLElement) }
 export interface Toaster {
+  /** Shows a message and returns its key. */
   push: (message: React.ReactElement, options?: ToastOptions) => string;
+  /** Closes one message. */
   remove: (key: string) => void;
+  /** Closes all messages. */
   clear: () => void;
 }
 
 export function createToaster(): Toaster {
-  type Item = { key: string; node: React.ReactElement; placement: ToastPlacement; duration?: number };
+  type Item = {
+  /** Identifies the message. */ key: string;
+  /** Content to show. */ node: React.ReactElement;
+  /** Screen edge. */ placement: ToastPlacement;
+  /** Milliseconds before it closes. */ duration?: number };
   let items: Item[] = [];
   let root: Root | null = null;
   let host: HTMLElement | null = null;
@@ -120,8 +146,14 @@ export function createToaster(): Toaster {
   return api;
 }
 
-function ToastItem({ node, remove, duration }: { node: React.ReactElement; remove: () => void; duration?: number }) {
-  const props = node.props as { duration?: number; type?: string; onClose?: (e?: React.MouseEvent) => void };
+function ToastItem({ node, remove, duration }: {
+  /** Content to show. */ node: React.ReactElement;
+  /** Closes it. */ remove: () => void;
+  /** Milliseconds before it closes. */ duration?: number }) {
+  const props = node.props as {
+  /** Milliseconds before it closes. */ duration?: number;
+  /** Kind of message. */ type?: string;
+  /** Called when it closes. */ onClose?: (e?: React.MouseEvent) => void };
   const ms = duration ?? props.duration ?? (node.type === Notification ? 4500 : 2000);
   const close = useEvent((e?: React.MouseEvent) => { props.onClose?.(e); remove(); });
   React.useEffect(() => {

@@ -4,11 +4,17 @@ import { BaseProps, createComponent } from '../internal/component';
 import { ExternalIcon } from '../internal/icons';
 
 export interface TextProps extends BaseProps<HTMLElement, 'color'> {
+  /** A palette name or any CSS colour. */
   color?: Color | string;
+  /** A named step or a font size. */
   size?: 'sm' | 'md' | 'lg' | 'xl' | 'xxl' | number | string;
+  /** Softer colour for secondary text. */
   muted?: boolean;
+  /** CSS text-transform. */
   transform?: 'uppercase' | 'lowercase' | 'capitalize';
+  /** Text alignment. */
   align?: 'left' | 'center' | 'right' | 'justify';
+  /** Font weight. */
   weight?: 'thin' | 'light' | 'regular' | 'medium' | 'semibold' | 'bold' | 'extrabold';
   /** Clamp to this many lines. */
   maxLines?: number;
@@ -30,7 +36,8 @@ export const Text = React.forwardRef<HTMLElement, TextProps>(function Text(
     }} />;
 });
 
-export interface HeadingProps extends BaseProps<HTMLHeadingElement> { level?: 1 | 2 | 3 | 4 | 5 | 6 }
+export interface HeadingProps extends BaseProps<HTMLHeadingElement> {
+  /** Heading level, 1 to 6. */ level?: 1 | 2 | 3 | 4 | 5 | 6 }
 export const Heading = React.forwardRef<HTMLHeadingElement, HeadingProps>(function Heading(
   { level = 3, as: As = `h${level}` as React.ElementType, classPrefix, className, ...rest }, ref,
 ) {
@@ -42,7 +49,9 @@ export const HeadingGroup = createComponent('HeadingGroup', 'heading-group', 'hg
 export interface HighlightProps extends BaseProps {
   /** Text or texts to mark. */
   query?: string | string[];
+  /** Custom element for each match. */
   renderMark?: (match: string, index: number) => React.ReactNode;
+  /** Text to search. */
   children?: React.ReactNode;
 }
 export const highlight = (text: string, query?: string | string[], renderMark?: HighlightProps['renderMark']): React.ReactNode => {
@@ -62,12 +71,19 @@ export const Highlight = React.forwardRef<HTMLDivElement, HighlightProps>(functi
 });
 
 export interface LinkProps extends Omit<React.AnchorHTMLAttributes<HTMLAnchorElement>, 'color'> {
+  /** Element or component to render, e.g. a router link. */
   as?: React.ElementType;
+  /** Replaces the base CSS class. */
   classPrefix?: string;
+  /** Icon used instead of the default one. */
   anchorIcon?: React.ReactNode;
+  /** When the underline shows. */
   underline?: 'always' | 'hover' | 'not-hover' | 'never';
+  /** Opens in a new tab. */
   external?: boolean;
+  /** Shows an icon after the text. */
   showAnchorIcon?: boolean;
+  /** Removes the link target. */
   disabled?: boolean;
 }
 export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link(
@@ -82,7 +98,8 @@ export const Link = React.forwardRef<HTMLAnchorElement, LinkProps>(function Link
   );
 });
 
-export const Kbd = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & { size?: 'xs' | 'sm' | 'md' | 'lg' }>(function Kbd(
+export const Kbd = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & {
+  /** Key cap size. */ size?: 'xs' | 'sm' | 'md' | 'lg' }>(function Kbd(
   { as: As = 'kbd', classPrefix, className, size, ...rest }, ref,
 ) {
   return <As {...rest} ref={ref} className={cx(classPrefix ?? 'pg-kbd', size && `pg-size-${size}`, className)} />;
@@ -91,11 +108,21 @@ export const Kbd = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & { size
 export const VisuallyHidden = createComponent('VisuallyHidden', 'sr-only', 'span');
 
 export interface ImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, 'placeholder'> {
+  /** Element or component to render. */
   as?: React.ElementType;
+  /** Replaces the base CSS class. */
   classPrefix?: string;
-  bordered?: boolean; circle?: boolean; rounded?: boolean; shaded?: boolean; zoomed?: boolean;
+  /** Adds a border. */
+  bordered?: boolean;
+  /** Crops to a circle. */ circle?: boolean;
+  /** Rounds the corners. */ rounded?: boolean;
+  /** Adds a shadow. */ shaded?: boolean;
+  /** Enlarges on hover. */ zoomed?: boolean;
+  /** Shown when `src` fails to load. */
   fallbackSrc?: string;
+  /** CSS object-fit. */
   fit?: React.CSSProperties['objectFit'];
+  /** CSS object-position. */
   position?: React.CSSProperties['objectPosition'];
   /** Shown until the image loads. */
   placeholder?: React.ReactNode;

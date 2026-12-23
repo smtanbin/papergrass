@@ -4,38 +4,70 @@ import { BaseProps } from '../internal/component';
 import { StarIcon } from '../internal/icons';
 
 interface SliderBase extends Omit<BaseProps<HTMLDivElement, 'onChange' | 'defaultValue'>, 'children'> {
-  min?: number; max?: number; step?: number;
+  /** Smallest value. */
+  min?: number;
+  /** Largest value. */ max?: number;
+  /** Distance between values. */ step?: number;
+  /** Control size. */
   size?: Size;
-  disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
+  /** Blocks input. */
+  disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
+  /** Turns the control upright. */
   vertical?: boolean;
   /** Draw a mark at every step. */
   graduated?: boolean;
   /** Fill the bar up to the value. */
   progress?: boolean;
-  tooltip?: boolean; keepTooltipOpen?: boolean;
-  barClassName?: string; handleClassName?: string; handleStyle?: React.CSSProperties; handleTitle?: React.ReactNode;
-  marks?: Array<{ value: number; label: React.ReactNode }>;
+  /** Shows the value above the handle. */
+  tooltip?: boolean;
+  /** Keeps that tooltip visible. */ keepTooltipOpen?: boolean;
+  /** CSS class for the track. */
+  barClassName?: string;
+  /** CSS class for the handle. */ handleClassName?: string;
+  /** Styles for the handle. */ handleStyle?: React.CSSProperties;
+  /** Content inside the handle. */ handleTitle?: React.ReactNode;
+  /** Labelled points along the track. */
+  marks?: Array<{
+  /** Current value. */ value: number;
+  /** Screen reader name. */ label: React.ReactNode }>;
+  /** Custom text for a mark. */
   renderMark?: (value: number) => React.ReactNode;
+  /** Custom tooltip text. */
   renderTooltip?: (value: number) => React.ReactNode;
+  /** Value as read by screen readers. */
   getAriaValueText?: (value: number) => string;
 }
 export interface SliderProps extends SliderBase {
-  value?: number; defaultValue?: number;
+  /** Current value. */
+  value?: number;
+  /** Initial value when uncontrolled. */ defaultValue?: number;
+  /** Called as the value changes. */
   onChange?: (value: number, event: React.SyntheticEvent) => void;
+  /** Called when the change is finished. */
   onChangeCommitted?: (value: number, event: React.SyntheticEvent) => void;
 }
 export interface RangeSliderProps extends SliderBase {
-  value?: [number, number]; defaultValue?: [number, number];
+  /** Current value. */
+  value?: [number, number];
+  /** Initial value when uncontrolled. */ defaultValue?: [number, number];
   /** Reject values that do not satisfy this. */
   constraint?: (value: [number, number]) => boolean;
+  /** Called as the value changes. */
   onChange?: (value: [number, number], event: React.SyntheticEvent) => void;
+  /** Called when the change is finished. */
   onChangeCommitted?: (value: [number, number], event: React.SyntheticEvent) => void;
 }
 
 type CoreProps = SliderBase & {
+  /** Handle positions. */
   values: number[];
+  /** Two handles. */
   range?: boolean;
+  /** Sets the values. */
   change: (values: number[], e: React.SyntheticEvent) => number[] | null;
+  /** Reports the finished change. */
   commit: (values: number[], e: React.SyntheticEvent) => void;
 };
 const SliderCore = React.forwardRef<HTMLDivElement, CoreProps>(function SliderCore(
@@ -56,7 +88,9 @@ const SliderCore = React.forwardRef<HTMLDivElement, CoreProps>(function SliderCo
     e.preventDefault();
     const box = bar.current.getBoundingClientRect();
     const rtl = getComputedStyle(bar.current).direction === 'rtl';
-    const at = (ev: { clientX: number; clientY: number }) => {
+    const at = (ev: {
+      /** Pointer position across. */ clientX: number;
+      /** Pointer position down. */ clientY: number }) => {
       let ratio = vertical ? (box.bottom - ev.clientY) / box.height : (ev.clientX - box.left) / box.width;
       if (rtl && !vertical) ratio = 1 - ratio;
       return min + clamp(ratio, 0, 1) * (max - min);
@@ -124,14 +158,30 @@ export const RangeSlider = React.forwardRef<HTMLDivElement, RangeSliderProps>(fu
 });
 
 export interface RateProps extends Omit<BaseProps<HTMLUListElement, 'onChange' | 'defaultValue'>, 'color'> {
-  value?: number; defaultValue?: number; max?: number;
-  allowHalf?: boolean; cleanable?: boolean;
-  disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
-  size?: 'xs' | Size; color?: Color; vertical?: boolean;
+  /** Current value. */
+  value?: number;
+  /** Initial value when uncontrolled. */ defaultValue?: number;
+  /** Number of characters. */ max?: number;
+  /** Allows half values. */
+  allowHalf?: boolean;
+  /** Clicking the value again clears it. */ cleanable?: boolean;
+  /** Blocks input. */
+  disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
+  /** Control size. */
+  size?: 'xs' | Size;
+  /** Accent colour. */ color?: Color;
+  /** Turns the control upright. */ vertical?: boolean;
+  /** Symbol to show. */
   character?: React.ReactNode;
+  /** Custom symbol per position. */
   renderCharacter?: (value: number, index: number) => React.ReactNode;
+  /** Name sent with a form. */
   name?: string;
+  /** Called with the new rating. */
   onChange?: (value: number, event: React.SyntheticEvent) => void;
+  /** Called as the pointer moves over. */
   onChangeActive?: (value: number, event: React.SyntheticEvent) => void;
 }
 export const Rate = React.forwardRef<HTMLUListElement, RateProps>(function Rate(

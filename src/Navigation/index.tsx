@@ -12,15 +12,26 @@ export * from './menu';
 type Select = (eventKey: any, event: React.SyntheticEvent) => void;
 
 /* Nav */
-interface NavCtx { activeKey: unknown; select: Select }
+interface NavCtx {
+  /** Key of the current item. */ activeKey: unknown;
+  /** Chooses an item. */ select: Select }
 const NavContext = React.createContext<NavCtx | null>(null);
 export interface NavProps extends BaseProps<HTMLElement, 'onSelect'> {
+  /** Look. */
   appearance?: 'default' | 'subtle' | 'tabs' | 'pills';
-  activeKey?: any; defaultActiveKey?: any;
-  reversed?: boolean; justified?: boolean; vertical?: boolean; pullRight?: boolean;
+  /** Key of the current item. */
+  activeKey?: any;
+  /** Current item at first. */ defaultActiveKey?: any;
+  /** Reverses the order or side. */
+  reversed?: boolean;
+  /** Gives items equal widths. */ justified?: boolean;
+  /** Stacks the items. */ vertical?: boolean;
+  /** Aligns to the end. */ pullRight?: boolean;
+  /** Called when an item is chosen. */
   onSelect?: Select;
 }
-export interface NavItemProps extends MenuItemProps { panelId?: string }
+export interface NavItemProps extends MenuItemProps {
+  /** Id of the panel the item controls. */ panelId?: string }
 const NavItem = React.forwardRef<HTMLElement, NavItemProps>(function NavItem(
   { as, classPrefix, className, eventKey, active, disabled, icon, shortcut, href, panelId, onSelect, onClick, children, ...rest }, ref,
 ) {
@@ -42,7 +53,11 @@ function NavMenu(props: DropdownProps) {
     onSelect={(k, e) => { props.onSelect?.(k, e); nav?.select(k, e); }}
     renderToggle={props.renderToggle ?? (p => <button type="button" {...p} className="pg-nav-item">{props.icon}{props.title}<ChevronDown /></button>)} />;
 }
-function MegaMenu({ title, children, className }: { title?: React.ReactNode; children?: React.ReactNode | ((api: { close: () => void }) => React.ReactNode); className?: string }) {
+function MegaMenu({ title, children, className }: {
+  /** Heading text. */ title?: React.ReactNode;
+  /** Content. */ children?: React.ReactNode | ((api: {
+  /** Closes it. */ close: () => void }) => React.ReactNode);
+  /** Extra CSS class. */ className?: string }) {
   const [open, setOpen] = React.useState(false);
   const anchor = React.useRef<HTMLButtonElement>(null);
   return (
@@ -67,11 +82,17 @@ const BaseNav = React.forwardRef<HTMLElement, NavProps>(function Nav(
 export const Nav = Object.assign(BaseNav, { Item: NavItem, Menu: NavMenu, Dropdown: NavMenu, MegaMenu });
 
 /* Navbar */
-interface NavbarCtx { open: boolean; setOpen: (o: boolean) => void }
+interface NavbarCtx {
+  /** Whether it is open. */ open: boolean;
+  /** Opens or closes it. */ setOpen: (o: boolean) => void }
 const NavbarContext = React.createContext<NavbarCtx | null>(null);
 export interface NavbarProps extends BaseProps<HTMLElement> {
+  /** Look. */
   appearance?: 'default' | 'inverse' | 'subtle';
-  drawerOpen?: boolean; defaultDrawerOpen?: boolean;
+  /** Whether the phone drawer is open. */
+  drawerOpen?: boolean;
+  /** Drawer open at first. */ defaultDrawerOpen?: boolean;
+  /** Called when the drawer opens or closes. */
   onDrawerOpenChange?: (open: boolean) => void;
 }
 const BaseNavbar = React.forwardRef<HTMLElement, NavbarProps>(function Navbar(
@@ -84,7 +105,9 @@ const BaseNavbar = React.forwardRef<HTMLElement, NavbarProps>(function Navbar(
     </NavbarContext.Provider>
   );
 });
-const NavbarToggle = React.forwardRef<HTMLButtonElement, BaseProps<HTMLButtonElement> & { open?: boolean; onToggle?: (open: boolean) => void }>(function NavbarToggle(
+const NavbarToggle = React.forwardRef<HTMLButtonElement, BaseProps<HTMLButtonElement> & {
+  /** Whether it is open. */ open?: boolean;
+  /** Called when the toggle is pressed. */ onToggle?: (open: boolean) => void }>(function NavbarToggle(
   { as: As = 'button', classPrefix, className, open, onToggle, onClick, children, ...rest }, ref,
 ) {
   const bar = React.useContext(NavbarContext);
@@ -101,21 +124,35 @@ function NavbarDrawer({ onClose, ...props }: DrawerProps) {
   return <Drawer placement="left" size="xs" {...props} open={props.open ?? !!bar?.open} onClose={e => { onClose?.(e); bar?.setOpen(false); }} />;
 }
 export const Navbar = Object.assign(BaseNavbar, {
-  Brand: createComponent<{ href?: string }>('NavbarBrand', 'navbar-brand', 'a'),
+  Brand: createComponent<{
+  /** Link address. */ href?: string }>('NavbarBrand', 'navbar-brand', 'a'),
   Content: createComponent('NavbarContent', 'navbar-content'),
   Toggle: NavbarToggle,
   Drawer: NavbarDrawer,
 });
 
 /* Sidenav */
-interface SidenavCtx { expanded: boolean; openKeys: unknown[]; toggleKey: (k: unknown, e: React.MouseEvent) => void; activeKey: unknown; select: Select }
+interface SidenavCtx {
+  /** Full width, or icons only. */ expanded: boolean;
+  /** Open submenus. */ openKeys: unknown[];
+  /** Opens or closes a submenu. */ toggleKey: (k: unknown, e: React.MouseEvent) => void;
+  /** Key of the current item. */ activeKey: unknown;
+  /** Chooses an item. */ select: Select }
 const SidenavContext = React.createContext<SidenavCtx | null>(null);
 export interface SidenavProps extends BaseProps<HTMLDivElement, 'onSelect'> {
+  /** Full width, or icons only. */
   expanded?: boolean;
+  /** Look. */
   appearance?: 'default' | 'inverse' | 'subtle';
-  defaultOpenKeys?: any[]; openKeys?: any[];
-  activeKey?: any; defaultActiveKey?: any;
+  /** Submenus open at first. */
+  defaultOpenKeys?: any[];
+  /** Open submenus. */ openKeys?: any[];
+  /** Key of the current item. */
+  activeKey?: any;
+  /** Current item at first. */ defaultActiveKey?: any;
+  /** Called when a submenu opens or closes. */
   onOpenChange?: (openKeys: any[], event: React.MouseEvent) => void;
+  /** Called when an item is chosen. */
   onSelect?: Select;
 }
 const BaseSidenav = React.forwardRef<HTMLDivElement, SidenavProps>(function Sidenav(
@@ -161,7 +198,9 @@ function SidenavMenu({ eventKey, title, icon, children, disabled }: DropdownProp
     </div>
   );
 }
-const SidenavToggle = React.forwardRef<HTMLDivElement, BaseProps<HTMLDivElement, 'onToggle'> & { expanded?: boolean; onToggle?: (expanded: boolean, e: React.MouseEvent) => void }>(function SidenavToggle(
+const SidenavToggle = React.forwardRef<HTMLDivElement, BaseProps<HTMLDivElement, 'onToggle'> & {
+  /** Full width, or icons only. */ expanded?: boolean;
+  /** Called when the toggle is pressed. */ onToggle?: (expanded: boolean, e: React.MouseEvent) => void }>(function SidenavToggle(
   { as: As = 'div', classPrefix, className, expanded, onToggle, ...rest }, ref,
 ) {
   const side = React.useContext(SidenavContext);
@@ -185,10 +224,19 @@ export const Sidenav = Object.assign(BaseSidenav, {
 
 /* Breadcrumb */
 export interface BreadcrumbProps extends BaseProps<HTMLElement> {
-  separator?: React.ReactNode; maxItems?: number; ellipsis?: React.ReactNode; size?: Size;
+  /** Character between crumbs. */
+  separator?: React.ReactNode;
+  /** Crumbs shown before the middle collapses. */ maxItems?: number;
+  /** Shows "…" for skipped entries. */ ellipsis?: React.ReactNode;
+  /** Control size. */ size?: Size;
+  /** Called when the collapsed part is opened. */
   onExpand?: (event: React.MouseEvent) => void;
 }
-const BreadcrumbItem = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & { active?: boolean; href?: string; icon?: React.ReactNode; title?: string }>(function BreadcrumbItem(
+const BreadcrumbItem = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & {
+  /** Marks the current page. */ active?: boolean;
+  /** Link address. */ href?: string;
+  /** Icon beside the text. */ icon?: React.ReactNode;
+  /** Heading text. */ title?: string }>(function BreadcrumbItem(
   { as, classPrefix, className, active, href, icon, children, ...rest }, ref,
 ) {
   const As: React.ElementType = as ?? (href && !active ? 'a' : 'span');
@@ -212,19 +260,39 @@ export const Breadcrumb = Object.assign(BaseBreadcrumb, { Item: BreadcrumbItem }
 
 /* Pagination */
 export interface PaginationProps extends BaseProps<HTMLElement, 'onSelect' | 'onChange'> {
-  total?: number; limit?: number; pages?: number;
-  activePage?: number; defaultActivePage?: number;
+  /** Number of items. */
+  total?: number;
+  /** Items per page. */ limit?: number;
+  /** Number of pages, when not using `total`. */ pages?: number;
+  /** Current page, from 1. */
+  activePage?: number;
+  /** Initial page when uncontrolled. */ defaultActivePage?: number;
+  /** Most page buttons shown. */
   maxButtons?: number;
-  first?: boolean; last?: boolean; prev?: boolean; next?: boolean;
-  ellipsis?: boolean | React.ReactNode; boundaryLinks?: boolean;
+  /** Shows the first-page button. */
+  first?: boolean;
+  /** Shows the last-page button. */ last?: boolean;
+  /** Shows the previous button. */ prev?: boolean;
+  /** Shows the next button. */ next?: boolean;
+  /** Shows "…" for skipped entries. */
+  ellipsis?: boolean | React.ReactNode;
+  /** Always shows the first and last page numbers. */ boundaryLinks?: boolean;
+  /** Blocks input. */
   disabled?: boolean | ((eventKey: number | string) => boolean);
+  /** Control size. */
   size?: Size;
-  linkAs?: React.ElementType; linkProps?: Record<string, unknown>;
+  /** Element or component for page links. */
+  linkAs?: React.ElementType;
+  /** Extra props for page links. */ linkProps?: Record<string, unknown>;
   /** Which controls to show, in order. */
   layout?: Array<'total' | '-' | 'limit' | '|' | 'pager' | 'skip'>;
+  /** Choices for items per page. */
   limitOptions?: number[];
+  /** Called when an item is chosen. */
   onSelect?: (page: number, event: React.MouseEvent) => void;
+  /** Called with the new page. */
   onChangePage?: (page: number) => void;
+  /** Called with the new page size. */
   onChangeLimit?: (limit: number) => void;
 }
 export function pageWindow(active: number, pages: number, max: number) {
@@ -275,12 +343,22 @@ export const Pagination = React.forwardRef<HTMLElement, PaginationProps>(functio
 
 /* Tabs */
 export interface TabsProps extends BaseProps<HTMLDivElement, 'onSelect'> {
+  /** Look. */
   appearance?: 'tabs' | 'subtle' | 'pills';
-  activeKey?: string | number; defaultActiveKey?: string | number;
-  reversed?: boolean; vertical?: boolean;
+  /** Key of the current item. */
+  activeKey?: string | number;
+  /** Current item at first. */ defaultActiveKey?: string | number;
+  /** Reverses the order or side. */
+  reversed?: boolean;
+  /** Stacks the items. */ vertical?: boolean;
+  /** Called when an item is chosen. */
   onSelect?: Select;
 }
-export interface TabProps extends Omit<BaseProps, 'title'> { eventKey: string | number; title?: React.ReactNode; icon?: React.ReactNode; disabled?: boolean }
+export interface TabProps extends Omit<BaseProps, 'title'> {
+  /** Identifies the item. */ eventKey: string | number;
+  /** Heading text. */ title?: React.ReactNode;
+  /** Icon beside the text. */ icon?: React.ReactNode;
+  /** Blocks input. */ disabled?: boolean }
 function Tab(_: TabProps): null { return null; }
 const BaseTabs = React.forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   { as: As = 'div', classPrefix, className, appearance = 'tabs', activeKey, defaultActiveKey, reversed, vertical, id, onSelect, children, ...rest }, ref,
@@ -318,7 +396,12 @@ export const Tabs = Object.assign(BaseTabs, { Tab });
 
 /* Steps */
 export type StepStatus = 'finish' | 'wait' | 'process' | 'error';
-export interface StepItemProps extends BaseProps<HTMLLIElement, 'title'> { title?: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode; status?: StepStatus; stepNumber?: number }
+export interface StepItemProps extends BaseProps<HTMLLIElement, 'title'> {
+  /** Heading text. */ title?: React.ReactNode;
+  /** Text under the title. */ description?: React.ReactNode;
+  /** Icon beside the text. */ icon?: React.ReactNode;
+  /** State of the step. */ status?: StepStatus;
+  /** Number shown in the marker. */ stepNumber?: number }
 const StepItem = React.forwardRef<HTMLLIElement, StepItemProps>(function StepItem(
   { as: As = 'li', classPrefix, className, title, description, icon, status = 'wait', stepNumber = 1, ...rest }, ref,
 ) {
@@ -329,7 +412,11 @@ const StepItem = React.forwardRef<HTMLLIElement, StepItemProps>(function StepIte
     </As>
   );
 });
-export interface StepsProps extends BaseProps<HTMLOListElement> { vertical?: boolean; small?: boolean; current?: number; currentStatus?: StepStatus }
+export interface StepsProps extends BaseProps<HTMLOListElement> {
+  /** Stacks the items. */ vertical?: boolean;
+  /** Smaller markers and text. */ small?: boolean;
+  /** Current step, from 0. */ current?: number;
+  /** State of the current step. */ currentStatus?: StepStatus }
 const BaseSteps = React.forwardRef<HTMLOListElement, StepsProps>(function Steps(
   { as: As = 'ol', classPrefix, className, vertical, small, current = 0, currentStatus = 'process', children, ...rest }, ref,
 ) {

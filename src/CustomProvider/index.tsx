@@ -3,6 +3,7 @@ import { enUS, Locale } from '../internal/i18n';
 
 export type Theme = 'light' | 'dark' | 'high-contrast';
 export interface CustomProviderProps {
+  /** The part of the app that gets these settings. */
   children?: React.ReactNode;
   /** Colour theme applied to `document.body`. */
   theme?: Theme;
@@ -15,10 +16,12 @@ export interface CustomProviderProps {
   /** Turn off the click ripple. */
   disableRipple?: boolean;
   /** Default props per component name, e.g. `{ Button: { size: 'sm' } }`. */
-  components?: Record<string, { defaultProps?: Record<string, unknown> }>;
+  components?: Record<string, {
+  /** Default props per component name, e.g. { Button: { size: "sm" } }. */ defaultProps?: Record<string, unknown> }>;
 }
 
-interface Ctx extends Omit<CustomProviderProps, 'children' | 'locale'> { locale: Locale }
+interface Ctx extends Omit<CustomProviderProps, 'children' | 'locale'> {
+  /** Texts and date names in use. */ locale: Locale }
 const Context = React.createContext<Ctx>({ locale: enUS });
 
 export function CustomProvider({ children, theme, rtl, locale, ...rest }: CustomProviderProps) {

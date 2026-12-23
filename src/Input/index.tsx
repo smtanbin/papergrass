@@ -4,20 +4,30 @@ import { BaseProps, createComponent } from '../internal/component';
 import { ChevronDown, ChevronUp, EyeIcon, EyeOffIcon } from '../internal/icons';
 import { Button, ButtonProps } from '../Button';
 
-export interface InputGroupCtx { disabled?: boolean }
+export interface InputGroupCtx {
+  /** Blocks input. */ disabled?: boolean }
 export const InputGroupContext = React.createContext<InputGroupCtx>({});
 
 type NativeInput = Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'onChange' | 'value' | 'defaultValue' | 'prefix'>;
 
 export interface InputProps extends NativeInput {
-  as?: React.ElementType; classPrefix?: string;
+  /** Element or component to render. */
+  as?: React.ElementType;
+  /** Replaces the base CSS class. */ classPrefix?: string;
+  /** Field height and text size. */
   size?: Size;
+  /** Native size attribute. */
   htmlSize?: number;
-  value?: string | number; defaultValue?: string | number;
+  /** Current value. */
+  value?: string | number;
+  /** Initial value when uncontrolled. */ defaultValue?: string | number;
+  /** Shows the value as plain text. */
   plaintext?: boolean;
   /** Ref to the input element. */
   inputRef?: React.Ref<HTMLInputElement>;
+  /** Called with the new value. */
   onChange?: (value: string, event: React.ChangeEvent<HTMLInputElement>) => void;
+  /** Called when Enter is pressed. */
   onPressEnter?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
@@ -32,7 +42,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(function Inp
 });
 
 export interface TextareaProps extends Omit<InputProps, 'type' | 'htmlSize'> {
-  autosize?: boolean; rows?: number; minRows?: number; maxRows?: number;
+  /** Grows with its content. */
+  autosize?: boolean;
+  /** Visible lines. */ rows?: number;
+  /** Smallest height when growing. */ minRows?: number;
+  /** Largest height when growing. */ maxRows?: number;
+  /** How the user may resize it. */
   resize?: React.CSSProperties['resize'];
 }
 export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
@@ -53,7 +68,10 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(fun
 });
 
 /* InputGroup */
-export interface InputGroupProps extends BaseProps { inside?: boolean; disabled?: boolean; size?: Size }
+export interface InputGroupProps extends BaseProps {
+  /** Draws the addons inside the field border. */ inside?: boolean;
+  /** Blocks input. */ disabled?: boolean;
+  /** Field height and text size. */ size?: Size }
 const BaseInputGroup = React.forwardRef<HTMLDivElement, InputGroupProps>(function InputGroup(
   { as: As = 'div', classPrefix, className, inside, disabled, size, ...rest }, ref,
 ) {
@@ -71,16 +89,28 @@ export const InputGroup = Object.assign(BaseInputGroup, { Addon: createComponent
 
 /* NumberInput */
 export interface NumberInputProps extends Omit<InputProps, 'value' | 'defaultValue' | 'onChange' | 'type'> {
-  value?: number | string | null; defaultValue?: number | string;
-  min?: number; max?: number; step?: number;
+  /** Current value. */
+  value?: number | string | null;
+  /** Initial value when uncontrolled. */ defaultValue?: number | string;
+  /** Smallest allowed number. */
+  min?: number;
+  /** Largest allowed number. */ max?: number;
+  /** Amount the arrows change it by. */ step?: number;
+  /** Character for the decimal point. */
   decimalSeparator?: string;
   /** Format the number while the field is not focused. */
   formatter?: (value: number) => string;
-  prefix?: React.ReactNode; postfix?: React.ReactNode; suffix?: React.ReactNode;
+  /** Content before the number. */
+  prefix?: React.ReactNode;
+  /** Content after the number. */ postfix?: React.ReactNode;
+  /** Content after the number. */ suffix?: React.ReactNode;
   /** Change the value with the mouse wheel while focused. */
   scrollable?: boolean;
+  /** Shows the step buttons, or custom ones. */
   controls?: boolean | ((trigger: 'up' | 'down') => React.ReactNode);
+  /** Look of the step buttons. */
   buttonAppearance?: ButtonProps['appearance'];
+  /** Called with the new value. */
   onChange?: (value: number | null, event?: React.SyntheticEvent) => void;
 }
 const decimals = (n: number) => (String(n).split('.')[1] ?? '').length;
@@ -146,9 +176,15 @@ export const InputNumber = NumberInput;
 
 /* PasswordInput */
 export interface PasswordInputProps extends Omit<InputProps, 'type'> {
-  visible?: boolean; defaultVisible?: boolean;
-  startIcon?: React.ReactNode; endIcon?: React.ReactNode;
+  /** Whether the password is readable. */
+  visible?: boolean;
+  /** Starts readable. */ defaultVisible?: boolean;
+  /** Content before the field. */
+  startIcon?: React.ReactNode;
+  /** Content after the field. */ endIcon?: React.ReactNode;
+  /** Custom show/hide icon. */
   renderVisibilityIcon?: (visible: boolean) => React.ReactNode;
+  /** Called when visibility changes. */
   onVisibleChange?: (visible: boolean) => void;
 }
 export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(function PasswordInput(
@@ -169,7 +205,10 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
 });
 
 export interface PasswordStrengthMeterProps extends BaseProps {
-  level?: number; max?: number;
+  /** Strength reached. */
+  level?: number;
+  /** Number of segments. */ max?: number;
+  /** Text under the meter. */
   label?: React.ReactNode;
 }
 export const PasswordStrengthMeter = React.forwardRef<HTMLDivElement, PasswordStrengthMeterProps>(function PasswordStrengthMeter(
@@ -192,8 +231,11 @@ export interface MaskedInputProps extends InputProps {
   mask: Array<RegExp | string> | ((raw: string) => Array<RegExp | string>);
   /** Character shown for positions not yet typed. */
   placeholderChar?: string;
+  /** Deleting leaves a gap instead of shifting text. */
   keepCharPositions?: boolean;
+  /** Shows the mask while empty. */
   showMask?: boolean;
+  /** Shows the remaining mask as you type. */
   guide?: boolean;
 }
 export function applyMask(raw: string, mask: Array<RegExp | string>) {
@@ -219,12 +261,29 @@ export const MaskedInput = React.forwardRef<HTMLInputElement, MaskedInputProps>(
 
 /* PinInput */
 export interface PinInputProps extends Omit<BaseProps<HTMLDivElement, 'onChange' | 'defaultValue' | 'placeholder'>, 'children'> {
-  length?: number; value?: string; defaultValue?: string;
+  /** Number of boxes. */
+  length?: number;
+  /** Current value. */ value?: string;
+  /** Initial value when uncontrolled. */ defaultValue?: string;
+  /** Which characters are allowed. */
   type?: 'numeric' | 'alphabetic' | 'alphanumeric' | RegExp;
-  attached?: boolean; autoFocus?: boolean; disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
-  mask?: boolean; otp?: boolean; placeholder?: string; name?: string; form?: string;
+  /** Joins the boxes together. */
+  attached?: boolean;
+  /** Focuses the first box. */ autoFocus?: boolean;
+  /** Blocks input. */ disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
+  /** Hides what is typed. */
+  mask?: boolean;
+  /** Offers one-time codes from the device. */ otp?: boolean;
+  /** Text shown while empty. */ placeholder?: string;
+  /** Name sent with a form. */ name?: string;
+  /** Id of the form it belongs to. */ form?: string;
+  /** Field height and text size. */
   size?: Size;
+  /** Called with the new value. */
   onChange?: (value: string) => void;
+  /** Called when every box is filled. */
   onComplete?: (value: string) => void;
 }
 const pinPatterns = { numeric: /^\d$/, alphabetic: /^[A-Za-z]$/, alphanumeric: /^[A-Za-z0-9]$/ };

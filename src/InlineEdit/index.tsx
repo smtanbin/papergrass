@@ -5,15 +5,27 @@ import { Button } from '../Button';
 import { Input } from '../Input';
 
 export interface InlineEditProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' | 'children'> {
-  value?: any; defaultValue?: any;
+  /** Current value. */
+  value?: any;
+  /** Initial value when uncontrolled. */ defaultValue?: any;
+  /** Blocks input. */
   disabled?: boolean;
+  /** Text shown while empty. */
   placeholder?: string;
+  /** Shows save and cancel buttons. */
   showControls?: boolean;
   /** Custom editor. Receives value, onChange and autoFocus. */
-  children?: (props: { value: any; onChange: (value: any) => void; autoFocus: boolean }, ref: React.Ref<any>) => React.ReactNode;
+  children?: (props: {
+  /** Current value. */ value: any;
+  /** Called with the new value. */ onChange: (value: any) => void;
+  /** Focuses the editor. */ autoFocus: boolean }, ref: React.Ref<any>) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: any, event?: React.SyntheticEvent) => void;
+  /** Called when the edit is saved. */
   onSave?: (event: React.SyntheticEvent) => void;
+  /** Called when the edit is dropped. */
   onCancel?: (event?: React.SyntheticEvent) => void;
+  /** Called when editing starts. */
   onEdit?: (event: React.SyntheticEvent) => void;
 }
 export const InlineEdit = React.forwardRef<HTMLDivElement, InlineEditProps>(function InlineEdit(

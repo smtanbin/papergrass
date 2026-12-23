@@ -3,9 +3,12 @@ import { cx, useControlled } from '../internal/utils';
 import { PickerBaseProps, PickerHandle, PickerShell } from '../Picker/shell';
 
 export interface ColorPickerProps extends Omit<PickerBaseProps, 'caretAs'> {
-  value?: string; defaultValue?: string;
+  /** Current value. */
+  value?: string;
+  /** Initial value when uncontrolled. */ defaultValue?: string;
   /** Swatches offered in the popup. */
   presets?: string[];
+  /** Called with the new value. */
   onChange?: (value: string, event: React.SyntheticEvent) => void;
 }
 const PRESETS = ['#303742', '#d73e48', '#ff8000', '#e0a800', '#019a62', '#007a8a', '#1d63c9', '#6b45c4', '#8a7b5c', '#faf7f0'];

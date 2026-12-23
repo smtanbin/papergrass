@@ -6,14 +6,25 @@ import { useCustom, useDefaults } from '../CustomProvider';
 
 /* Avatar */
 export interface AvatarProps extends BaseProps<HTMLDivElement, 'color' | 'onError'> {
+  /** Width and height. */
   size?: Size | 'xl' | 'xxl' | number;
-  src?: string; sizes?: string; srcSet?: string; alt?: string;
+  /** Image URL. */
+  src?: string;
+  /** Native img sizes. */ sizes?: string;
+  /** Native img srcset. */ srcSet?: string;
+  /** Image description. */ alt?: string;
+  /** Extra attributes for the img. */
   imgProps?: React.ImgHTMLAttributes<HTMLImageElement>;
-  circle?: boolean; bordered?: boolean; color?: Color;
+  /** Round avatar. */
+  circle?: boolean;
+  /** Adds a ring around it. */ bordered?: boolean;
+  /** Background colour. */ color?: Color;
   /** Called when the image fails to load; a fallback icon is shown. */
   onError?: React.ReactEventHandler<HTMLImageElement>;
 }
-const AvatarContext = React.createContext<{ size?: AvatarProps['size']; bordered?: boolean }>({});
+const AvatarContext = React.createContext<{
+  /** Size shared by the group. */ size?: AvatarProps['size'];
+  /** Border shared by the group. */ bordered?: boolean }>({});
 export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(function Avatar(props, ref) {
   const group = React.useContext(AvatarContext);
   const { as: As = 'div', classPrefix, className, size = group.size ?? 'md', src, sizes, srcSet, alt, imgProps, circle, bordered = group.bordered, color, onError, children, style, ...rest } = useDefaults('Avatar', props);
@@ -29,7 +40,11 @@ export const Avatar = React.forwardRef<HTMLDivElement, AvatarProps>(function Ava
   );
 });
 
-export interface AvatarGroupProps extends BaseProps { stack?: boolean; spacing?: number; size?: AvatarProps['size']; bordered?: boolean }
+export interface AvatarGroupProps extends BaseProps {
+  /** Overlaps the avatars. */ stack?: boolean;
+  /** Gap between avatars. */ spacing?: number;
+  /** Size for every avatar. */ size?: AvatarProps['size'];
+  /** Ring on every avatar. */ bordered?: boolean }
 export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(function AvatarGroup(
   { as: As = 'div', classPrefix, className, stack, spacing, size, bordered = stack, style, ...rest }, ref,
 ) {
@@ -42,15 +57,25 @@ export const AvatarGroup = React.forwardRef<HTMLDivElement, AvatarGroupProps>(fu
 
 /* Badge */
 export interface BadgeProps extends BaseProps<HTMLDivElement, 'color' | 'content'> {
+  /** Text or number in the badge; without it a dot shows. */
   content?: React.ReactNode;
+  /** Larger numbers show as "99+". */
   maxCount?: number;
+  /** Badge colour. */
   color?: Color;
+  /** Draws a ring around the badge. */
   outline?: boolean;
+  /** Corner the badge sits on. */
   placement?: 'topStart' | 'topEnd' | 'bottomStart' | 'bottomEnd';
+  /** Smaller badge. */
   compact?: boolean;
+  /** Shape of the wrapped item, to position the badge. */
   shape?: 'rectangle' | 'circle';
+  /** Badge size. */
   size?: Size;
+  /** Nudge in pixels, [x, y]. */
   offset?: [number | string, number | string];
+  /** Hides the badge. */
   invisible?: boolean;
 }
 export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(function Badge(
@@ -71,7 +96,11 @@ export const Badge = React.forwardRef<HTMLDivElement, BadgeProps>(function Badge
 
 /* Tag */
 export interface TagProps extends BaseProps<HTMLDivElement, 'color'> {
-  size?: 'sm' | 'md' | 'lg'; color?: Color; closable?: boolean;
+  /** Tag size. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Tag colour. */ color?: Color;
+  /** Shows a remove button. */ closable?: boolean;
+  /** Called when the remove button is pressed. */
   onClose?: (event: React.MouseEvent) => void;
 }
 export const Tag = React.forwardRef<HTMLDivElement, TagProps>(function Tag(
@@ -89,10 +118,15 @@ export const TagGroup = createComponent('TagGroup', 'tag-group');
 
 /* Card */
 export interface CardProps extends BaseProps {
+  /** Draws a border. */
   bordered?: boolean;
+  /** Adds a shadow. */
   shaded?: boolean | 'hover';
+  /** Card width. */
   width?: number | string;
+  /** Stacks the parts in a column or row. */
   direction?: 'row' | 'column';
+  /** Padding and text size. */
   size?: 'sm' | 'md' | 'lg';
 }
 const BaseCard = React.forwardRef<HTMLDivElement, CardProps>(function Card(
@@ -106,7 +140,9 @@ export const Card = Object.assign(BaseCard, {
   Body: createComponent('CardBody', 'card-body'),
   Footer: createComponent('CardFooter', 'card-footer'),
 });
-export interface CardGroupProps extends BaseProps { columns?: number; spacing?: number }
+export interface CardGroupProps extends BaseProps {
+  /** Cards per row. */ columns?: number;
+  /** Gap between cards. */ spacing?: number }
 export const CardGroup = React.forwardRef<HTMLDivElement, CardGroupProps>(function CardGroup(
   { as: As = 'div', classPrefix, className, columns, spacing = 16, style, ...rest }, ref,
 ) {
@@ -115,18 +151,37 @@ export const CardGroup = React.forwardRef<HTMLDivElement, CardGroupProps>(functi
 });
 
 /* Panel, PanelGroup, Accordion */
-interface GroupCtx { accordion?: boolean; activeKey?: React.Key | null; toggle: (key: React.Key | undefined, e: React.SyntheticEvent) => void }
+interface GroupCtx {
+  /** Only one panel stays open. */ accordion?: boolean;
+  /** Key of the open panel. */ activeKey?: React.Key | null;
+  /** Opens or closes a panel. */ toggle: (key: React.Key | undefined, e: React.SyntheticEvent) => void }
 const PanelContext = React.createContext<GroupCtx | null>(null);
 
 export interface PanelProps extends BaseProps<HTMLDivElement, 'onSelect' | 'onToggle'> {
+  /** Heading content. */
   header?: React.ReactNode;
-  bordered?: boolean; shaded?: boolean; bodyFill?: boolean; scrollShadow?: boolean;
+  /** Draws a border. */
+  bordered?: boolean;
+  /** Adds a shadow. */ shaded?: boolean;
+  /** Removes the body padding. */ bodyFill?: boolean;
+  /** Shows shadows when the body scrolls. */ scrollShadow?: boolean;
+  /** Extra attributes for the body. */
   bodyProps?: React.HTMLAttributes<HTMLDivElement>;
-  collapsible?: boolean; expanded?: boolean; defaultExpanded?: boolean; disabled?: boolean;
+  /** The header opens and closes the body. */
+  collapsible?: boolean;
+  /** Whether the body is open. */ expanded?: boolean;
+  /** Starts open (uncontrolled). */ defaultExpanded?: boolean;
+  /** Stops the panel opening or closing. */ disabled?: boolean;
+  /** Identifies the panel in a group. */
   eventKey?: React.Key;
+  /** Icon component for the arrow. */
   caretAs?: React.ElementType;
-  headerRole?: string; panelRole?: string;
+  /** ARIA role of the header. */
+  headerRole?: string;
+  /** ARIA role of the body. */ panelRole?: string;
+  /** Called when the header is clicked. */
   onSelect?: (eventKey: React.Key | undefined, event: React.SyntheticEvent) => void;
+  /** Called with the new open state. */
   onToggle?: (expanded: boolean) => void;
 }
 export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(function Panel(
@@ -159,8 +214,13 @@ export const Panel = React.forwardRef<HTMLDivElement, PanelProps>(function Panel
 });
 
 export interface PanelGroupProps extends BaseProps<HTMLDivElement, 'onSelect'> {
-  accordion?: boolean; bordered?: boolean;
-  activeKey?: React.Key | null; defaultActiveKey?: React.Key;
+  /** Only one panel stays open. */
+  accordion?: boolean;
+  /** Draws a border round the group. */ bordered?: boolean;
+  /** Key of the open panel. */
+  activeKey?: React.Key | null;
+  /** Panel open at first. */ defaultActiveKey?: React.Key;
+  /** Called when a panel header is clicked. */
   onSelect?: (eventKey: React.Key | undefined, event: React.SyntheticEvent) => void;
 }
 export const PanelGroup = React.forwardRef<HTMLDivElement, PanelGroupProps>(function PanelGroup(
@@ -179,13 +239,27 @@ export const Accordion = Object.assign(BaseAccordion, { Panel });
 
 /* List */
 export interface ListProps extends BaseProps<HTMLDivElement, 'onSelect'> {
-  size?: 'sm' | 'md' | 'lg'; bordered?: boolean; hover?: boolean; divider?: boolean;
+  /** Row padding. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Draws a border. */ bordered?: boolean;
+  /** Highlights the row under the pointer. */ hover?: boolean;
+  /** Lines between rows. */ divider?: boolean;
   /** Allow items to be reordered by dragging. */
   sortable?: boolean;
-  onSort?: (payload: { oldIndex: number; newIndex: number }) => void;
+  /** Called after a row is moved. */
+  onSort?: (payload: {
+  /** Where the row was. */ oldIndex: number;
+  /** Where the row went. */ newIndex: number }) => void;
 }
-const ListContext = React.createContext<{ size: string; sortable?: boolean; drag: React.MutableRefObject<number | null>; onSort?: ListProps['onSort'] } | null>(null);
-export interface ListItemProps extends BaseProps { index?: number; disabled?: boolean; size?: 'sm' | 'md' | 'lg' }
+const ListContext = React.createContext<{
+  /** Row padding. */ size: string;
+  /** Rows can be dragged. */ sortable?: boolean;
+  /** Drag state. */ drag: React.MutableRefObject<number | null>;
+  /** Reports a move. */ onSort?: ListProps['onSort'] } | null>(null);
+export interface ListItemProps extends BaseProps {
+  /** Position, needed for sorting. */ index?: number;
+  /** Stops the row being dragged. */ disabled?: boolean;
+  /** Row padding. */ size?: 'sm' | 'md' | 'lg' }
 const ListItem = React.forwardRef<HTMLDivElement, ListItemProps>(function ListItem(
   { as: As = 'div', classPrefix, className, index, disabled, size, ...rest }, ref,
 ) {
@@ -210,7 +284,9 @@ const BaseList = React.forwardRef<HTMLDivElement, ListProps>(function List(
 export const List = Object.assign(BaseList, { Item: ListItem });
 
 /* Stat */
-export interface StatProps extends BaseProps { bordered?: boolean; icon?: React.ReactNode }
+export interface StatProps extends BaseProps {
+  /** Draws a border. */ bordered?: boolean;
+  /** Icon beside the figures. */ icon?: React.ReactNode }
 const BaseStat = React.forwardRef<HTMLDivElement, StatProps>(function Stat({ as: As = 'div', classPrefix, className, bordered, icon, children, ...rest }, ref) {
   return (
     <As {...rest} ref={ref} className={cx(classPrefix ?? 'pg-stat', { 'pg-bordered': bordered }, className)}>
@@ -219,12 +295,17 @@ const BaseStat = React.forwardRef<HTMLDivElement, StatProps>(function Stat({ as:
     </As>
   );
 });
-const StatValue = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & { value?: number; formatOptions?: Intl.NumberFormatOptions }>(function StatValue(
+const StatValue = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & {
+  /** The number to show. */ value?: number;
+  /** Intl.NumberFormat options. */ formatOptions?: Intl.NumberFormatOptions }>(function StatValue(
   { as: As = 'dd', classPrefix, className, value, formatOptions, children, ...rest }, ref,
 ) {
   return <As {...rest} ref={ref} className={cx(classPrefix ?? 'pg-stat-value', className)}>{value !== undefined ? new Intl.NumberFormat(undefined, formatOptions).format(value) : null}{children}</As>;
 });
-const StatTrend = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & { indicator?: 'up' | 'down'; appearance?: 'default' | 'subtle'; color?: Color }>(function StatTrend(
+const StatTrend = React.forwardRef<HTMLElement, BaseProps<HTMLElement> & {
+  /** Direction of the arrow. */ indicator?: 'up' | 'down';
+  /** Look of the trend. */ appearance?: 'default' | 'subtle';
+  /** Trend colour. */ color?: Color }>(function StatTrend(
   { as: As = 'span', classPrefix, className, indicator = 'up', appearance = 'default', color = indicator === 'up' ? 'green' : 'red', children, ...rest }, ref,
 ) {
   return <As {...rest} ref={ref} data-color={color} className={cx(classPrefix ?? 'pg-stat-trend', `pg-stat-trend-${appearance}`, className)}>
@@ -238,7 +319,9 @@ export const Stat = Object.assign(BaseStat, {
   ValueUnit: createComponent('StatValueUnit', 'stat-unit', 'span'),
   HelpText: createComponent('StatHelpText', 'stat-help', 'dd'),
 });
-export const StatGroup = React.forwardRef<HTMLDivElement, BaseProps & { spacing?: number; columns?: number }>(function StatGroup(
+export const StatGroup = React.forwardRef<HTMLDivElement, BaseProps & {
+  /** Gap between stats. */ spacing?: number;
+  /** Stats per row. */ columns?: number }>(function StatGroup(
   { as: As = 'div', classPrefix, className, spacing = 24, columns, style, ...rest }, ref,
 ) {
   return <As {...rest} ref={ref} className={cx(classPrefix ?? 'pg-stat-group', className)}
@@ -246,7 +329,11 @@ export const StatGroup = React.forwardRef<HTMLDivElement, BaseProps & { spacing?
 });
 
 /* Timeline */
-export interface TimelineItemProps extends BaseProps<HTMLLIElement> { dot?: React.ReactNode; time?: React.ReactNode; last?: boolean; active?: boolean }
+export interface TimelineItemProps extends BaseProps<HTMLLIElement> {
+  /** Custom marker. */ dot?: React.ReactNode;
+  /** Time shown beside the entry. */ time?: React.ReactNode;
+  /** Marks the final entry. */ last?: boolean;
+  /** Highlights the entry. */ active?: boolean }
 const TimelineItem = React.forwardRef<HTMLLIElement, TimelineItemProps>(function TimelineItem(
   { as: As = 'li', classPrefix, className, dot, time, last, active, children, ...rest }, ref,
 ) {
@@ -259,8 +346,13 @@ const TimelineItem = React.forwardRef<HTMLLIElement, TimelineItemProps>(function
   );
 });
 export interface TimelineProps extends BaseProps<HTMLUListElement> {
+  /** Side the content sits on. */
   align?: 'left' | 'right' | 'alternate';
-  horizontal?: boolean; endless?: boolean; reverse?: boolean;
+  /** Runs left to right. */
+  horizontal?: boolean;
+  /** Keeps the line going past the last entry. */ endless?: boolean;
+  /** Newest first. */ reverse?: boolean;
+  /** Says which entry is highlighted. */
   isItemActive?: (index: number, total: number) => boolean;
 }
 const ACTIVE_FIRST = (index: number) => index === 0;
@@ -278,10 +370,24 @@ export const Timeline = Object.assign(BaseTimeline, { Item: TimelineItem, ACTIVE
 /* Progress */
 export type ProgressStatus = 'success' | 'fail' | 'active';
 export interface ProgressLineProps extends BaseProps {
-  percent?: number; percentPlacement?: 'start' | 'end'; showInfo?: boolean; status?: ProgressStatus;
-  strokeColor?: string; strokeWidth?: number; trailColor?: string; trailWidth?: number;
-  striped?: boolean; vertical?: boolean;
-  sections?: Array<{ percent: number; color?: string; label?: React.ReactNode }>;
+  /** Progress from 0 to 100. */
+  percent?: number;
+  /** Where the percentage sits. */ percentPlacement?: 'start' | 'end';
+  /** Shows the percentage. */ showInfo?: boolean;
+  /** Colours and icon for success, failure or running. */ status?: ProgressStatus;
+  /** Colour of the progress. */
+  strokeColor?: string;
+  /** Thickness of the progress. */ strokeWidth?: number;
+  /** Colour of the unfilled part. */ trailColor?: string;
+  /** Thickness of the unfilled part. */ trailWidth?: number;
+  /** Striped fill. */
+  striped?: boolean;
+  /** Fills upwards. */ vertical?: boolean;
+  /** Several coloured segments instead of one. */
+  sections?: Array<{
+  /** Progress from 0 to 100. */ percent: number;
+  /** Bar colour. */ color?: string;
+  /** Text shown with the bar. */ label?: React.ReactNode }>;
 }
 const statusInfo = (percent: number, status?: ProgressStatus) => (status === 'success' ? <CheckIcon /> : status === 'fail' ? <ErrorIcon /> : `${percent}%`);
 const ProgressLine = React.forwardRef<HTMLDivElement, ProgressLineProps>(function ProgressLine(
@@ -305,10 +411,25 @@ const ProgressLine = React.forwardRef<HTMLDivElement, ProgressLineProps>(functio
 });
 
 export interface ProgressCircleProps extends BaseProps {
-  percent?: number; gapDegree?: number; gapPosition?: 'top' | 'bottom' | 'left' | 'right';
-  showInfo?: boolean; status?: ProgressStatus; width?: number;
-  strokeColor?: string; strokeLinecap?: 'round' | 'square' | 'butt'; strokeWidth?: number; trailColor?: string; trailWidth?: number;
-  sections?: Array<{ percent: number; color?: string }>;
+  /** Progress from 0 to 100. */
+  percent?: number;
+  /** Size of the opening in degrees. */ gapDegree?: number;
+  /** Side of the opening. */ gapPosition?: 'top' | 'bottom' | 'left' | 'right';
+  /** Shows the percentage. */
+  showInfo?: boolean;
+  /** Colours and icon for success, failure or running. */ status?: ProgressStatus;
+  /** Width. */ width?: number;
+  /** Colour of the progress. */
+  strokeColor?: string;
+  /** Shape of the line ends. */ strokeLinecap?: 'round' | 'square' | 'butt';
+  /** Thickness of the progress. */ strokeWidth?: number;
+  /** Colour of the unfilled part. */ trailColor?: string;
+  /** Thickness of the unfilled part. */ trailWidth?: number;
+  /** Several coloured segments instead of one. */
+  sections?: Array<{
+  /** Progress from 0 to 100. */ percent: number;
+  /** Line colour. */ color?: string }>;
+  /** Custom content in the middle. */
   renderInfo?: (percent: number, status?: ProgressStatus) => React.ReactNode;
 }
 const rotation = { top: -90, right: 0, bottom: 90, left: 180 };
@@ -344,7 +465,8 @@ const BaseProgress = React.forwardRef<HTMLDivElement, ProgressLineProps>((p, ref
 export const Progress = Object.assign(BaseProgress, { Line: ProgressLine, Circle: ProgressCircle });
 
 /* Placeholder */
-export interface PlaceholderProps extends BaseProps { active?: boolean }
+export interface PlaceholderProps extends BaseProps {
+  /** Animates the placeholder. */ active?: boolean }
 const skeleton = (name: string, render: (p: any) => React.ReactNode) =>
   function Skeleton({ as: As = 'div', classPrefix, className, active, ...props }: any) {
     const { rows, rowHeight, rowMargin, columns, graph, width, height, ...rest } = props;
@@ -354,19 +476,35 @@ const bars = (rows: number, h: number, m: number) => Array.from({ length: rows }
 const parts = {
   Paragraph: skeleton('paragraph', ({ rows = 2, rowHeight = 10, rowMargin = 12, graph }) => (
     <>{graph && <i className={cx('pg-bone', 'pg-bone-graph', graph === 'circle' && 'pg-circle')} />}<div>{bars(rows, rowHeight, rowMargin)}</div></>
-  )) as React.FC<PlaceholderProps & { rows?: number; rowHeight?: number; rowMargin?: number; graph?: boolean | 'circle' | 'square' | 'image' }>,
+  )) as React.FC<PlaceholderProps & {
+  /** Number of lines or rows. */ rows?: number;
+  /** Height of a row. */ rowHeight?: number;
+  /** Space between rows. */ rowMargin?: number;
+  /** Shows a picture block beside the text. */ graph?: boolean | 'circle' | 'square' | 'image' }>,
   Grid: skeleton('grid', ({ rows = 5, columns = 5, rowHeight = 10, rowMargin = 14 }) =>
     Array.from({ length: columns }, (_, c) => <div key={c}>{bars(rows, rowHeight, rowMargin)}</div>),
-  ) as React.FC<PlaceholderProps & { rows?: number; columns?: number; rowHeight?: number; rowMargin?: number }>,
-  Graph: skeleton('graph', ({ width = '100%', height = 200 }) => <i className="pg-bone" style={{ width, height }} />) as React.FC<PlaceholderProps & { width?: number | string; height?: number | string }>,
+  ) as React.FC<PlaceholderProps & {
+  /** Number of lines or rows. */ rows?: number;
+  /** Number of columns. */ columns?: number;
+  /** Height of a row. */ rowHeight?: number;
+  /** Space between rows. */ rowMargin?: number }>,
+  Graph: skeleton('graph', ({ width = '100%', height = 200 }) => <i className="pg-bone" style={{ width, height }} />) as React.FC<PlaceholderProps & {
+  /** Width. */ width?: number | string;
+  /** Height. */ height?: number | string }>,
 };
 const BasePlaceholder = (props: React.ComponentProps<typeof parts.Paragraph>) => <parts.Paragraph {...props} />;
 export const Placeholder = Object.assign(BasePlaceholder, parts);
 
 /* EmptyState */
 export interface EmptyStateProps extends BaseProps<HTMLDivElement, 'title'> {
-  title?: React.ReactNode; description?: React.ReactNode; icon?: React.ReactNode;
-  size?: Size; align?: 'start' | 'center' | 'end'; headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
+  /** Heading. */
+  title?: React.ReactNode;
+  /** Explanation under the heading. */ description?: React.ReactNode;
+  /** Picture above the heading. */ icon?: React.ReactNode;
+  /** Overall size. */
+  size?: Size;
+  /** Alignment. */ align?: 'start' | 'center' | 'end';
+  /** Level of the heading element. */ headingLevel?: 1 | 2 | 3 | 4 | 5 | 6;
 }
 export const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState(
   { as: As = 'div', classPrefix, className, title, description, icon, size = 'md', align = 'center', headingLevel = 4, children, ...rest }, ref,

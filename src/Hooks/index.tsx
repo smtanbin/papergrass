@@ -28,7 +28,8 @@ export function useMediaQuery(query: MediaQueryKey | MediaQueryKey[]): boolean[]
   return matches;
 }
 
-export function useBreakpointValue<T>(values: Partial<Record<keyof typeof breakpoints, T>>, options: { defaultBreakpoint?: keyof typeof breakpoints } = {}): T | undefined {
+export function useBreakpointValue<T>(values: Partial<Record<keyof typeof breakpoints, T>>, options: {
+  /** Used before the screen is measured. */ defaultBreakpoint?: keyof typeof breakpoints } = {}): T | undefined {
   const names = Object.keys(breakpoints) as Array<keyof typeof breakpoints>;
   const matches = useMediaQuery(names.slice(1));
   let index = supported() ? matches.lastIndexOf(true) + 1 : names.indexOf(options.defaultBreakpoint ?? 'xs');
@@ -36,7 +37,8 @@ export function useBreakpointValue<T>(values: Partial<Record<keyof typeof breakp
   return undefined;
 }
 
-export function useClipboard({ timeout = 1500 }: { timeout?: number } = {}) {
+export function useClipboard({ timeout = 1500 }: {
+  /** Milliseconds before `copied` resets. */ timeout?: number } = {}) {
   const [copied, setCopied] = React.useState(false);
   const [error, setError] = React.useState<Error | null>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -56,8 +58,11 @@ export function useClipboard({ timeout = 1500 }: { timeout?: number } = {}) {
 export interface AsyncSearchOptions<T> {
   /** Keep results per keyword. */
   cache?: boolean;
+  /** Milliseconds to wait before searching. */
   debounce?: number;
+  /** Returns the results for a query. */
   onSearch?: (keyword: string) => void;
+  /** Items before the first search. */
   initialItems?: T[];
 }
 /** Debounced remote search that ignores out-of-order responses. */
@@ -90,7 +95,10 @@ export function useAsyncSearch<T = any>(search: (keyword: string) => Promise<T[]
 }
 
 /** Filter items by a keyword, for use with picker `onSearch`. */
-export function useLocaleSearch<T = any>(items: T[], options: { keys?: string[]; locale?: string; sensitivity?: 'base' | 'accent' } = {}) {
+export function useLocaleSearch<T = any>(items: T[], options: {
+  /** Object fields to search. */ keys?: string[];
+  /** Language used to compare text. */ locale?: string;
+  /** How strictly accents and case must match. */ sensitivity?: 'base' | 'accent' } = {}) {
   const [keyword, setKeyword] = React.useState('');
   const { keys = ['label'], locale, sensitivity = 'base' } = options;
   const norm = (s: string) => (sensitivity === 'base' ? s.normalize('NFD').replace(/\p{M}/gu, '') : s.normalize('NFC')).toLocaleLowerCase(locale);
@@ -125,7 +133,8 @@ export const DOMHelper = {
 };
 
 /* StyleRegistry: collects runtime CSS (e.g. for CSP nonces or server rendering). */
-export function createStyleRegistry(options: { nonce?: string } = {}) {
+export function createStyleRegistry(options: {
+  /** Content security policy nonce for the style tags. */ nonce?: string } = {}) {
   const rules = new Map<string, string>();
   return {
     nonce: options.nonce,
@@ -136,7 +145,9 @@ export function createStyleRegistry(options: { nonce?: string } = {}) {
   };
 }
 const RegistryContext = React.createContext<ReturnType<typeof createStyleRegistry> | null>(null);
-export function StyleRegistry({ registry, children }: { registry: ReturnType<typeof createStyleRegistry>; children?: React.ReactNode }) {
+export function StyleRegistry({ registry, children }: {
+  /** The style registry to use. */ registry: ReturnType<typeof createStyleRegistry>;
+  /** Content that uses it. */ children?: React.ReactNode }) {
   return <RegistryContext.Provider value={registry}>{children}</RegistryContext.Provider>;
 }
 export const useStyleRegistry = () => React.useContext(RegistryContext);

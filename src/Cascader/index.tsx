@@ -7,14 +7,25 @@ import { PickerBaseProps, PickerHandle, PickerShell, SearchBox } from '../Picker
 import { buildTree, checkState, flatten, toggleChecked, TreeNode } from '../Tree';
 
 export interface CascadeBaseProps extends DataProps {
-  columnWidth?: number; columnHeight?: number;
+  /** Width of each column. */
+  columnWidth?: number;
+  /** Height of each column. */ columnHeight?: number;
+  /** Shows a search box. */
   searchable?: boolean;
   /** Load children the first time a node with an empty `children` array opens. */
   getChildren?: (node: any) => Promise<any[]>;
-  renderColumn?: (childNodes: React.ReactNode, column: { items: any[]; parentItem?: any; layer: number }) => React.ReactNode;
+  /** Wraps or replaces a column. */
+  renderColumn?: (childNodes: React.ReactNode, column: {
+  /** Items in the column. */ items: any[];
+  /** Item the column belongs to. */ parentItem?: any;
+  /** Column number, from 0. */ layer: number }) => React.ReactNode;
+  /** Custom content of an item. */
   renderTreeNode?: (label: React.ReactNode, item: any) => React.ReactNode;
+  /** Custom content of a search result. */
   renderSearchItem?: (node: React.ReactNode, items: any[]) => React.ReactNode;
+  /** Called when an item is picked. */
   onSelect?: (node: any, selectedPaths: any[], event: React.SyntheticEvent) => void;
+  /** Called with the search text. */
   onSearch?: (keyword: string, event?: React.SyntheticEvent) => void;
 }
 
@@ -22,8 +33,14 @@ export const pathOf = (node: TreeNode) => { const path: TreeNode[] = []; for (le
 const trail = (node: TreeNode) => pathOf(node).map((n, i) => <React.Fragment key={String(n.value)}>{i > 0 && ' / '}{n.label}</React.Fragment>);
 
 interface ColumnsProps extends CascadeBaseProps {
-  multiple?: boolean; cascade?: boolean; uncheckableItemValues?: any[];
-  selected?: any; checked?: any[];
+  /** Several items can be chosen. */
+  multiple?: boolean;
+  /** Ticking a parent ticks its children. */ cascade?: boolean;
+  /** Items shown without a checkbox. */ uncheckableItemValues?: any[];
+  /** Highlighted item. */
+  selected?: any;
+  /** Ticked items. */ checked?: any[];
+  /** Called when an item is chosen. */
   onPick: (node: TreeNode, tree: TreeNode[], event: React.SyntheticEvent) => void;
 }
 function Columns({ data = [], columnWidth = 160, columnHeight = 220, searchable, getChildren, renderColumn, renderTreeNode, renderSearchItem, onSelect, onSearch, multiple, cascade = true, uncheckableItemValues = [], selected, checked = [], onPick, ...keys }: ColumnsProps) {
@@ -38,7 +55,9 @@ function Columns({ data = [], columnWidth = 160, columnHeight = 220, searchable,
     return start ? (start.children ? start.value : start.parent?.value) : undefined;
   });
   const openNode = all.find(n => n.value === open);
-  const columns: Array<{ parent?: TreeNode; nodes: TreeNode[] }> = [{ nodes: tree }];
+  const columns: Array<{
+  /** Item above the column. */ parent?: TreeNode;
+  /** Items in the column. */ nodes: TreeNode[] }> = [{ nodes: tree }];
   if (openNode) pathOf(openNode).forEach(p => p.children && columns.push({ parent: p, nodes: p.children }));
   const set = new Set(checked);
   const cascades = (n: TreeNode) => cascade && !uncheckableItemValues.includes(n.value);
@@ -115,7 +134,11 @@ function Columns({ data = [], columnWidth = 160, columnHeight = 220, searchable,
 }
 
 export interface CascadeTreeProps extends CascadeBaseProps {
-  value?: any; defaultValue?: any; className?: string;
+  /** Current value. */
+  value?: any;
+  /** Initial value when uncontrolled. */ defaultValue?: any;
+  /** Extra CSS class. */ className?: string;
+  /** Called with the new value. */
   onChange?: (value: any, event: React.SyntheticEvent) => void;
 }
 export function CascadeTree({ value, defaultValue = null, className, onChange, ...rest }: CascadeTreeProps) {
@@ -124,8 +147,13 @@ export function CascadeTree({ value, defaultValue = null, className, onChange, .
 }
 
 export interface MultiCascadeTreeProps extends Omit<CascadeTreeProps, 'value' | 'defaultValue' | 'onChange'> {
-  value?: any[]; defaultValue?: any[];
-  cascade?: boolean; uncheckableItemValues?: any[];
+  /** Current value. */
+  value?: any[];
+  /** Initial value when uncontrolled. */ defaultValue?: any[];
+  /** Ticking a parent ticks its children. */
+  cascade?: boolean;
+  /** Items shown without a checkbox. */ uncheckableItemValues?: any[];
+  /** Called with the new value. */
   onChange?: (value: any[], event: React.SyntheticEvent) => void;
 }
 export function MultiCascadeTree({ value, defaultValue = [], cascade = true, className, onChange, ...rest }: MultiCascadeTreeProps) {
@@ -135,11 +163,16 @@ export function MultiCascadeTree({ value, defaultValue = [], cascade = true, cla
 }
 
 export interface CascaderProps extends PickerBaseProps, CascadeBaseProps {
-  value?: any; defaultValue?: any;
+  /** Current value. */
+  value?: any;
+  /** Initial value when uncontrolled. */ defaultValue?: any;
   /** Show the columns in the page instead of a popup. */
   inline?: boolean;
+  /** A parent can be the value. */
   parentSelectable?: boolean;
+  /** Custom content of the closed field. */
   renderValue?: (value: any, selectedPaths: any[], selected: React.ReactNode) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: any, event: React.SyntheticEvent) => void;
 }
 export const Cascader = React.forwardRef<PickerHandle, CascaderProps>(function Cascader(props, ref) {
@@ -160,9 +193,16 @@ export const Cascader = React.forwardRef<PickerHandle, CascaderProps>(function C
 });
 
 export interface MultiCascaderProps extends Omit<CascaderProps, 'value' | 'defaultValue' | 'onChange' | 'renderValue' | 'parentSelectable'> {
-  value?: any[]; defaultValue?: any[];
-  cascade?: boolean; uncheckableItemValues?: any[]; countable?: boolean;
+  /** Current value. */
+  value?: any[];
+  /** Initial value when uncontrolled. */ defaultValue?: any[];
+  /** Ticking a parent ticks its children. */
+  cascade?: boolean;
+  /** Items shown without a checkbox. */ uncheckableItemValues?: any[];
+  /** Shows how many are selected. */ countable?: boolean;
+  /** Custom content of the closed field. */
   renderValue?: (value: any[], selectedItems: any[], selected: React.ReactNode) => React.ReactNode;
+  /** Called with the new value. */
   onChange?: (value: any[], event: React.SyntheticEvent) => void;
 }
 export const MultiCascader = React.forwardRef<PickerHandle, MultiCascaderProps>(function MultiCascader(props, ref) {

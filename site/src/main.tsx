@@ -27,7 +27,7 @@ function Props({ name }: { name: string }) {
       <div className="site-props">
         <table>
           <thead><tr><th>Prop</th><th>Type</th><th>Description</th></tr></thead>
-          <tbody>{table[n].map(p => <tr key={p.name}><td><code>{p.name}{p.required ? ' *' : ''}</code></td><td><code>{p.type}</code></td><td>{p.description}</td></tr>)}</tbody>
+          <tbody>{table[n].map(p => <tr key={p.name}><td><code>{p.name}{p.required ? ' *' : ''}</code></td><td><code>{p.type}</code></td><td>{p.description.split('`').map((part, i) => (i % 2 ? <code key={i}>{part}</code> : part))}</td></tr>)}</tbody>
         </table>
       </div>
     </section>

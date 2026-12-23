@@ -4,12 +4,21 @@ import { BaseProps } from '../internal/component';
 import { useCustom } from '../CustomProvider';
 
 export interface CarouselProps extends BaseProps<HTMLDivElement, 'onSelect'> {
-  autoplay?: boolean; autoplayInterval?: number;
+  /** Moves to the next slide on a timer. */
+  autoplay?: boolean;
+  /** Time between slides in milliseconds. */ autoplayInterval?: number;
+  /** Side the dots or bars sit on. */
   placement?: 'top' | 'bottom' | 'left' | 'right';
+  /** Look of the slide markers. */
   shape?: 'dot' | 'bar';
-  activeIndex?: number; defaultActiveIndex?: number;
+  /** Index of the shown slide. */
+  activeIndex?: number;
+  /** Initial slide when uncontrolled. */ defaultActiveIndex?: number;
+  /** Called when a slide is chosen. */
   onSelect?: (index: number, event?: React.ChangeEvent) => void;
+  /** Called as a slide change begins. */
   onSlideStart?: (index: number) => void;
+  /** Called when a slide change finishes. */
   onSlideEnd?: (index: number) => void;
 }
 export const Carousel = React.forwardRef<HTMLDivElement, CarouselProps>(function Carousel(

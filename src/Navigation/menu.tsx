@@ -6,7 +6,9 @@ import { CheckIcon, ChevronDown, ChevronRight } from '../internal/icons';
 import { Button } from '../Button';
 
 export interface MenuCtx {
+  /** Key of the current item. */
   activeKey?: unknown;
+  /** Chooses an item. */
   select: (eventKey: unknown, event: React.SyntheticEvent) => void;
 }
 export const MenuContext = React.createContext<MenuCtx | null>(null);
@@ -22,12 +24,20 @@ export function menuKeys(e: React.KeyboardEvent<HTMLElement>) {
 }
 
 export interface MenuItemProps extends Omit<BaseProps<HTMLElement, 'onSelect'>, 'role'> {
+  /** Identifies the item. */
   eventKey?: unknown;
-  active?: boolean; disabled?: boolean;
+  /** Marks it as current. */
+  active?: boolean;
+  /** Blocks input. */ disabled?: boolean;
+  /** Icon beside the text. */
   icon?: React.ReactNode;
+  /** Keyboard shortcut to display. */
   shortcut?: React.ReactNode;
+  /** Text under the title. */
   description?: React.ReactNode;
+  /** Link address. */
   href?: string;
+  /** Called when an item is chosen. */
   onSelect?: (eventKey: unknown, event: React.SyntheticEvent) => void;
 }
 export const MenuItem = React.forwardRef<HTMLElement, MenuItemProps>(function MenuItem(
@@ -52,19 +62,39 @@ export const MenuSeparator = React.forwardRef<HTMLDivElement, BaseProps>(functio
 });
 
 export interface DropdownProps extends Omit<BaseProps<HTMLDivElement, 'onSelect' | 'onToggle' | 'title'>, 'children'> {
-  title?: React.ReactNode; icon?: React.ReactNode;
-  activeKey?: unknown; eventKey?: unknown;
-  open?: boolean; defaultOpen?: boolean;
-  disabled?: boolean; noCaret?: boolean;
+  /** Text on the button. */
+  title?: React.ReactNode;
+  /** Icon beside the text. */ icon?: React.ReactNode;
+  /** Key of the current item. */
+  activeKey?: unknown;
+  /** Identifies the item. */ eventKey?: unknown;
+  /** Whether the popup is open. */
+  open?: boolean;
+  /** Starts open (uncontrolled). */ defaultOpen?: boolean;
+  /** Blocks input. */
+  disabled?: boolean;
+  /** Hides the arrow. */ noCaret?: boolean;
+  /** Side the menu opens on. */
   placement?: Placement;
+  /** What opens the menu. */
   trigger?: 'click' | 'hover' | 'contextMenu' | Array<'click' | 'hover' | 'contextMenu'>;
+  /** Styles for the menu. */
   menuStyle?: React.CSSProperties;
-  toggleAs?: React.ElementType; toggleClassName?: string;
+  /** Element or component for the button. */
+  toggleAs?: React.ElementType;
+  /** Extra CSS class for the button. */ toggleClassName?: string;
+  /** Replaces the button. */
   renderToggle?: (props: Record<string, any>, ref: React.Ref<any>) => React.ReactElement;
+  /** Replaces the button content. */
   renderTitle?: (children?: React.ReactNode) => React.ReactNode;
-  onOpen?: () => void; onClose?: () => void;
+  /** Called when the popup opens. */
+  onOpen?: () => void;
+  /** Called when the popup closes. */ onClose?: () => void;
+  /** Called with the new open state. */
   onToggle?: (open: boolean) => void;
+  /** Called when an item is chosen. */
   onSelect?: (eventKey: unknown, event: React.SyntheticEvent) => void;
+  /** Menu items. */
   children?: React.ReactNode;
 }
 const BaseDropdown = React.forwardRef<HTMLDivElement, DropdownProps>(function Dropdown(
@@ -114,7 +144,9 @@ const BaseDropdown = React.forwardRef<HTMLDivElement, DropdownProps>(function Dr
 export const Dropdown = Object.assign(BaseDropdown, { Item: MenuItem, Menu: BaseDropdown, Separator: MenuSeparator });
 
 export interface MenuProps extends Omit<BaseProps<HTMLDivElement, 'onSelect'>, 'role'> {
+  /** Key of the current item. */
   activeKey?: unknown;
+  /** Called when an item is chosen. */
   onSelect?: (eventKey: unknown, event: React.SyntheticEvent) => void;
 }
 const BaseMenu = React.forwardRef<HTMLDivElement, MenuProps>(function Menu({ as: As = 'div', classPrefix, className, activeKey, onSelect, ...rest }, ref) {

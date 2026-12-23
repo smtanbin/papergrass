@@ -6,6 +6,10 @@ from scratch and has no runtime dependencies.
 
 **Docs:** https://smtanbin.github.io/papergrass/
 
+- [Guide](docs/GUIDE.md): themes, forms, dialogs, data tables, date pickers
+- [All components](docs/COMPONENTS.md)
+- [Differences from React Suite](PARITY.md)
+
 ## Install
 
 Until the first release is on npm, install from GitHub:

@@ -10,48 +10,94 @@ type Value = Record<string, any>;
 type Errors = Record<string, any>;
 
 interface FormCtx {
-  value: Value; errors: Errors;
-  checkTrigger: CheckTrigger; errorFromContext: boolean;
-  disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
+  /** Current values. */
+  value: Value;
+  /** Current error messages. */ errors: Errors;
+  /** When fields are validated. */
+  checkTrigger: CheckTrigger;
+  /** Fields read errors from the form. */ errorFromContext: boolean;
+  /** Blocks input. */
+  disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
+  /** Stores a field value. */
   setField: (name: string, value: any, event?: React.SyntheticEvent) => Value;
+  /** Validates one field. */
   checkField: (name: string, data: Value, rule?: Type) => void;
+  /** Makes something known to its parent. */
   register: (name: string, rule?: Type, label?: string) => () => void;
+  /** Label text per field. */
   labels: React.MutableRefObject<Record<string, string>>;
 }
 const FormContext = React.createContext<FormCtx | null>(null);
-interface GroupCtx { controlId: string; register: (part: 'label' | 'help', on: boolean) => void; hasLabel: boolean; hasHelp: boolean; name?: string; setName: (n: string) => void }
+interface GroupCtx {
+  /** Id of the control. */ controlId: string;
+  /** Makes something known to its parent. */ register: (part: 'label' | 'help', on: boolean) => void;
+  /** The group has a label. */ hasLabel: boolean;
+  /** The group has help text. */ hasHelp: boolean;
+  /** Field name. */ name?: string;
+  /** Records the field name. */ setName: (n: string) => void }
 const GroupContext = React.createContext<GroupCtx | null>(null);
 
 export interface FormHandle {
+  /** The form element. */
   root: HTMLFormElement | null;
+  /** Validates everything; returns true when it passes. */
   check: (callback?: (errors: Errors) => void) => boolean;
+  /** Validates one field. */
   checkForField: (name: string, callback?: (result: CheckResult) => void) => boolean;
-  checkAsync: () => Promise<{ hasError: boolean; formError: Errors }>;
+  /** Validates everything, waiting for async rules. */
+  checkAsync: () => Promise<{
+  /** True when any field has an error. */ hasError: boolean;
+  /** The current errors. */ formError: Errors }>;
+  /** Validates one field, waiting for async rules. */
   checkForFieldAsync: (name: string) => Promise<CheckResult>;
+  /** Clears all errors. */
   cleanErrors: (callback?: () => void) => void;
+  /** Clears one field's error. */
   cleanErrorForField: (name: string, callback?: () => void) => void;
+  /** Clears all errors. */
   resetErrors: () => void;
+  /** Restores the initial values. */
   reset: () => void;
+  /** Validates and submits. */
   submit: () => void;
 }
 export interface FormProps extends Omit<React.FormHTMLAttributes<HTMLFormElement>, 'onChange' | 'onError' | 'onSubmit' | 'onReset'> {
-  as?: React.ElementType; classPrefix?: string;
+  /** Element or component to render. */
+  as?: React.ElementType;
+  /** Replaces the base CSS class. */ classPrefix?: string;
+  /** How labels and fields are arranged. */
   layout?: 'vertical' | 'horizontal' | 'inline';
+  /** Fields fill the width. */
   fluid?: boolean;
-  formValue?: Value; formDefaultValue?: Value; formError?: Errors;
+  /** The values of all fields. */
+  formValue?: Value;
+  /** Initial values when uncontrolled. */ formDefaultValue?: Value;
+  /** Errors to show, keyed by field name. */ formError?: Errors;
+  /** When fields are validated. */
   checkTrigger?: CheckTrigger;
+  /** Schema used to validate. */
   model?: SchemaModel;
   /** Return errors keyed by field name; used instead of `model`. */
   resolver?: (value: Value) => Errors | Promise<Errors>;
-  disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
+  /** Blocks input. */
+  disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
   /** Show errors under controls. */
   errorFromContext?: boolean;
   /** Treat dotted names such as `address.city` as nested objects. */
   nestedField?: boolean;
+  /** Called with the new value. */
   onChange?: (value: Value, event?: React.SyntheticEvent) => void;
+  /** Called with the errors after validating. */
   onCheck?: (errors: Errors) => void;
+  /** Called when a submit fails validation. */
   onError?: (errors: Errors) => void;
+  /** Called when a valid form is submitted. */
   onSubmit?: (value: Value | null, event?: React.FormEvent<HTMLFormElement>) => void;
+  /** Called when the form is reset. */
   onReset?: (value: Value | null, event?: React.FormEvent<HTMLFormElement>) => void;
 }
 
@@ -168,7 +214,8 @@ const BaseForm = React.forwardRef<FormHandle, FormProps>(function Form(
 });
 
 /* Group, label, help, error */
-export interface FormGroupProps extends BaseProps { controlId?: string }
+export interface FormGroupProps extends BaseProps {
+  /** Id of the control. */ controlId?: string }
 export const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(function FormGroup(
   { as: As = 'div', classPrefix, className, controlId, ...rest }, ref,
 ) {
@@ -182,7 +229,8 @@ export const FormGroup = React.forwardRef<HTMLDivElement, FormGroupProps>(functi
     </GroupContext.Provider>
   );
 });
-export const FormControlLabel = React.forwardRef<HTMLLabelElement, BaseProps<HTMLLabelElement> & { htmlFor?: string }>(function FormControlLabel(
+export const FormControlLabel = React.forwardRef<HTMLLabelElement, BaseProps<HTMLLabelElement> & {
+  /** Id of the control it labels. */ htmlFor?: string }>(function FormControlLabel(
   { as: As = 'label', classPrefix, className, htmlFor, children, ...rest }, ref,
 ) {
   const group = React.useContext(GroupContext);
@@ -191,7 +239,8 @@ export const FormControlLabel = React.forwardRef<HTMLLabelElement, BaseProps<HTM
   React.useEffect(() => { if (group?.name && form) form.labels.current[group.name] = textOf(children); });
   return <As id={group && `${group.controlId}-label`} htmlFor={htmlFor ?? group?.controlId} {...rest} ref={ref} className={cx(classPrefix ?? 'pg-form-label', className)}>{children}</As>;
 });
-export const FormHelpText = React.forwardRef<HTMLSpanElement, BaseProps<HTMLSpanElement> & { tooltip?: boolean }>(function FormHelpText(
+export const FormHelpText = React.forwardRef<HTMLSpanElement, BaseProps<HTMLSpanElement> & {
+  /** Shows the help behind an icon. */ tooltip?: boolean }>(function FormHelpText(
   { as: As = 'span', classPrefix, className, tooltip, ...rest }, ref,
 ) {
   const group = React.useContext(GroupContext);
@@ -199,7 +248,9 @@ export const FormHelpText = React.forwardRef<HTMLSpanElement, BaseProps<HTMLSpan
   return <As id={group && `${group.controlId}-help`} {...rest} ref={ref} className={cx(classPrefix ?? 'pg-form-help', { 'pg-form-help-tooltip': tooltip }, className)} />;
 });
 export type ErrorPlacement = 'topStart' | 'topEnd' | 'bottomStart' | 'bottomEnd' | 'leftStart' | 'leftEnd' | 'rightStart' | 'rightEnd';
-export const FormErrorMessage = React.forwardRef<HTMLDivElement, BaseProps & { show?: boolean; placement?: ErrorPlacement }>(function FormErrorMessage(
+export const FormErrorMessage = React.forwardRef<HTMLDivElement, BaseProps & {
+  /** Whether the message shows. */ show?: boolean;
+  /** Where it appears. */ placement?: ErrorPlacement }>(function FormErrorMessage(
   { as: As = 'div', classPrefix, className, show, placement = 'bottomStart', ...rest }, ref,
 ) {
   if (!show) return null;
@@ -208,18 +259,31 @@ export const FormErrorMessage = React.forwardRef<HTMLDivElement, BaseProps & { s
 
 /* Control */
 export interface FormControlProps {
+  /** Field name. */
   name: string;
   /** Input component receiving `value` and `onChange`. */
   accepter?: React.ElementType;
+  /** Current values. */
   value?: any;
+  /** When fields are validated. */
   checkTrigger?: CheckTrigger;
+  /** Waits for async rules. */
   checkAsync?: boolean;
+  /** Message to show instead of the schema's. */
   errorMessage?: React.ReactNode;
+  /** Where the message appears. */
   errorPlacement?: ErrorPlacement;
-  disabled?: boolean; readOnly?: boolean; plaintext?: boolean;
+  /** Blocks input. */
+  disabled?: boolean;
+  /** Shows the value without allowing changes. */ readOnly?: boolean;
+  /** Shows the value as plain text. */ plaintext?: boolean;
+  /** Clears the value when the field is removed. */
   shouldResetWithUnmount?: boolean;
+  /** Validation rule for this field alone. */
   rule?: Type;
+  /** Called with the new value. */
   onChange?: (value: any, ...args: any[]) => void;
+  /** Called when focus leaves. */
   onBlur?: (event: React.FocusEvent) => void;
   [prop: string]: any;
 }
@@ -237,7 +301,8 @@ export const FormControl = React.forwardRef<HTMLElement, FormControlProps>(funct
   React.useEffect(() => () => reset(), [reset]);
   const error = errorMessage ?? (form.errorFromContext ? form.errors[name] : undefined);
   const errorId = `${group?.controlId ?? name}-error`;
-  const text = Accepter === Input || (Accepter as { displayName?: string }).displayName === 'Textarea';
+  const text = Accepter === Input || (Accepter as {
+  /** Name shown in React tools. */ displayName?: string }).displayName === 'Textarea';
   return (
     <div className="pg-form-control">
       <Accepter
@@ -266,8 +331,15 @@ export const FormControl = React.forwardRef<HTMLElement, FormControlProps>(funct
 });
 
 export interface FormErrorSummaryProps extends BaseProps<HTMLDivElement, 'onSelect'> {
+  /** Heading above the list. */
   header?: React.ReactNode;
-  items?: Array<{ name: string; label?: React.ReactNode; message: React.ReactNode; controlId?: string }>;
+  /** The errors to list. */
+  items?: Array<{
+  /** Field name. */ name: string;
+  /** Field label. */ label?: React.ReactNode;
+  /** Error text. */ message: React.ReactNode;
+  /** Id of the control. */ controlId?: string }>;
+  /** Called when an item is picked. */
   onSelect?: (item: NonNullable<FormErrorSummaryProps['items']>[number], event: React.MouseEvent) => void;
 }
 export const FormErrorSummary = React.forwardRef<HTMLDivElement, FormErrorSummaryProps>(function FormErrorSummary(
@@ -292,13 +364,19 @@ export const FormErrorSummary = React.forwardRef<HTMLDivElement, FormErrorSummar
   );
 });
 
-export const FormStack = React.forwardRef<HTMLDivElement, BaseProps & { layout?: FormProps['layout']; fluid?: boolean; spacing?: number }>(function FormStack(
+export const FormStack = React.forwardRef<HTMLDivElement, BaseProps & {
+  /** How fields are arranged. */ layout?: FormProps['layout'];
+  /** Fields fill the width. */ fluid?: boolean;
+  /** Gap between fields. */ spacing?: number }>(function FormStack(
   { as: As = 'div', classPrefix, className, layout = 'vertical', fluid, spacing = 18, style, ...rest }, ref,
 ) {
   return <As {...rest} ref={ref} style={{ gap: spacing, ...style }} className={cx(classPrefix ?? 'pg-form-stack', `pg-form-${layout}`, { 'pg-form-fluid': fluid }, className)} />;
 });
 
-export function useFormControl<V = any>(name: string, options: { value?: V; checkTrigger?: CheckTrigger; rule?: Type } = {}) {
+export function useFormControl<V = any>(name: string, options: {
+  /** Current values. */ value?: V;
+  /** When fields are validated. */ checkTrigger?: CheckTrigger;
+  /** Validation rule for this field alone. */ rule?: Type } = {}) {
   const form = React.useContext(FormContext);
   if (!form) throw new Error('useFormControl must be used inside <Form>');
   React.useEffect(() => form.register(name, options.rule), [name, options.rule]);

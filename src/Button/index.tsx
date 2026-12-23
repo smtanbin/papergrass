@@ -6,36 +6,49 @@ import { useCustom, useDefaults } from '../CustomProvider';
 export interface ButtonProps extends BaseProps<HTMLButtonElement, 'color' | 'onToggle'> {
   /** Visual style. */
   appearance?: 'default' | 'primary' | 'link' | 'subtle' | 'ghost';
+  /** Height and text size. */
   size?: Size;
+  /** Accent colour. */
   color?: Color;
   /** Marks the button as currently selected. */
   active?: boolean;
   /** Stretch to the parent width. */
   block?: boolean;
+  /** Blocks clicks and dims the button. */
   disabled?: boolean;
   /** Show a spinner and block clicks. */
   loading?: boolean;
   /** Show the spinner while a promise returned by `onClick` is pending. */
   autoLoading?: boolean;
+  /** Called when the promise from `autoLoading` rejects. */
   onClickError?: (error: unknown) => void;
   /** Turn off the click ripple. */
   ripple?: boolean;
+  /** Icon before the text. */
   startIcon?: React.ReactNode;
+  /** Icon after the text. */
   endIcon?: React.ReactNode;
   /** Render as an anchor with this URL. */
   href?: string;
+  /** Link target, used with `href`. */
   target?: string;
+  /** Native button type. */
   type?: 'button' | 'submit' | 'reset';
   /** Id of the form this button belongs to. */
   form?: string;
+  /** Name sent with a form. */
   name?: string;
+  /** Value sent with a form. */
   value?: string;
   /** Behave as a two-state toggle button. */
   toggleable?: boolean;
+  /** Called with the new state of a toggleable button. */
   onToggle?: (active: boolean, event: React.MouseEvent) => void;
 }
 
-const GroupContext = React.createContext<{ size?: Size; disabled?: boolean }>({});
+const GroupContext = React.createContext<{
+  /** Size shared by the group. */ size?: Size;
+  /** Disabled state shared by the group. */ disabled?: boolean }>({});
 
 export const Button = React.forwardRef<HTMLElement, ButtonProps>(function Button(props, ref) {
   const group = React.useContext(GroupContext);
@@ -101,6 +114,7 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(function Button
 });
 
 export interface IconButtonProps extends ButtonProps {
+  /** The icon to show. */
   icon?: React.ReactNode;
   /** Round button. */
   circle?: boolean;
@@ -121,12 +135,17 @@ export const IconButton = React.forwardRef<HTMLElement, IconButtonProps>(functio
 });
 
 export interface ButtonGroupProps extends BaseProps {
+  /** Stretches the group to the parent width. */
   block?: boolean;
+  /** Disables every button. */
   disabled?: boolean;
   /** Separate buttons with a line. */
   divided?: boolean;
+  /** Stacks the buttons. */
   vertical?: boolean;
+  /** Gives the buttons equal widths. */
   justified?: boolean;
+  /** Size for every button. */
   size?: Size;
 }
 
