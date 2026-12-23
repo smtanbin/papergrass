@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import { Button, CustomProvider, Heading, Input, Link, Message, Navbar, Panel, Sidebar, Stack, Text, Theme, Toggle } from 'papergrass';
+import { Button, CustomProvider, Heading, Link, Message, Navbar, Panel, Stack, Text, Theme, Toggle, useMediaQuery } from 'papergrass';
 import pages from './pages.json';
+import { Sidebar } from './Sidebar';
 import api from './api.json';
 import './site.css';
 
@@ -79,37 +80,31 @@ function App() {
   const [path, setPath] = React.useState(route);
   const [theme, setTheme] = React.useState<Theme>(() => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
   const [rtl, setRtl] = React.useState(false);
-  const [filter, setFilter] = React.useState('');
   const [menu, setMenu] = React.useState(false);
   React.useEffect(() => {
     const change = () => { setPath(route()); setMenu(false); window.scrollTo(0, 0); };
     addEventListener('hashchange', change);
     return () => removeEventListener('hashchange', change);
   }, []);
-  const shown = pages.filter(p => p.name.toLowerCase().includes(filter.toLowerCase()));
+  const [wide] = useMediaQuery('md');
+  const close = React.useCallback(() => setMenu(false), []);
+  const switches = (
+    <Stack spacing={16}>
+      <Toggle label="Dark" checked={theme === 'dark'} onChange={on => setTheme(on ? 'dark' : 'light')} />
+      <Toggle label="RTL" checked={rtl} onChange={setRtl} />
+    </Stack>
+  );
   return (
     <CustomProvider theme={theme} rtl={rtl}>
       <Navbar className="site-top">
         <Navbar.Brand href="#/">papergrass</Navbar.Brand>
-        <Button className="site-menu" size="sm" appearance="subtle" aria-expanded={menu} onClick={() => setMenu(!menu)}>Menu</Button>
-        <Stack spacing={16} className="site-switches">
-          <Toggle label="Dark" checked={theme === 'dark'} onChange={on => setTheme(on ? 'dark' : 'light')} />
-          <Toggle label="RTL" checked={rtl} onChange={setRtl} />
-        </Stack>
+        <div className="site-switches">{switches}</div>
+        <button type="button" className="site-menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
+          <span className="site-burger" aria-hidden="true" />{menu ? 'Close' : 'Menu'}
+        </button>
       </Navbar>
       <div className="site-body">
-        <nav className={`site-side ${menu ? 'open' : ''}`} aria-label="Components">
-          <Input aria-label="Filter components" placeholder="Filter components" value={filter} onChange={setFilter} />
-          {groups.map(g => {
-            const items = shown.filter(p => p.group === g);
-            return items.length ? (
-              <div key={g}>
-                <div className="site-group">{g}</div>
-                {items.map(p => <a key={p.name} href={`#/${p.name}`} aria-current={p.name === path ? 'page' : undefined}>{p.name}</a>)}
-              </div>
-            ) : null;
-          })}
-        </nav>
+        <Sidebar pages={pages} current={path} open={menu && !wide} onClose={close} footer={<div className="site-only-phone">{switches}</div>} />
         <main className="site-main">{path ? <Page name={path} /> : <Home />}</main>
       </div>
     </CustomProvider>
