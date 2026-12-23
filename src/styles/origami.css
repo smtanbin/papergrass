@@ -1,16 +1,13 @@
 /* Folded paper. Loaded last, on top of the component styles. */
 
-/* A turned-up corner on sheets: flat green underside, then the surface behind. */
-:where(.pg-card, .pg-panel, .pg-modal, .pg-popover, .pg-notification, .pg-stat, .pg-tile) { position: relative; --pg-behind: var(--pg-paper); }
-:where(.pg-card, .pg-panel, .pg-modal, .pg-drawer) :where(.pg-card, .pg-panel, .pg-stat, .pg-tile) { --pg-behind: var(--pg-sheet); }
-.pg-modal { --pg-behind: color-mix(in srgb, var(--pg-paper) 62%, #303742); }
+/* A folded corner on sheets: a solid green triangle that stays inside the sheet. */
+:where(.pg-card, .pg-panel, .pg-modal, .pg-popover, .pg-notification, .pg-stat, .pg-tile) { position: relative; }
 .pg-card::after, .pg-panel.pg-bordered::after, .pg-panel.pg-shaded::after, .pg-modal:not(.pg-drawer)::after,
 .pg-popover::after, .pg-notification::after, .pg-stat.pg-bordered::after, .pg-tile::after {
-  content: ''; position: absolute; right: -1px; bottom: -1px; width: var(--pg-fold); height: var(--pg-fold); pointer-events: none;
-  background: linear-gradient(to bottom right, var(--pg-primary) 50%, var(--pg-behind) 50%);
+  content: ''; position: absolute; right: 0; bottom: 0; width: var(--pg-fold); height: var(--pg-fold); pointer-events: none;
+  background: var(--pg-primary); clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 .pg-panel-group > .pg-panel::after, .pg-modal-full::after { content: none; }
-.pg-card { overflow: clip; overflow-clip-margin: 1px; }
 [data-pg-theme='high-contrast'] { --pg-fold: 0px; }
 
 /* Radios are diamonds, so they never read as checkboxes. */
