@@ -90,7 +90,8 @@ npm version patch
 
 (or `minor`, `major`). It bumps the version, commits, tags and pushes. The
 "Publish to npm" workflow then tests the tag, publishes it to npm and creates the
-GitHub release. Publishing a release by hand on GitHub works too.
+GitHub release. Publishing a release by hand on GitHub works too, as does
+**Actions → Publish to npm → Run workflow**, which publishes the version in `package.json`.
 
 The workflow publishes with the repository Actions secret `NPM` (an npm access token).
 

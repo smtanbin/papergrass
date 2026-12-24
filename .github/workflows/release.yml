@@ -1,6 +1,8 @@
 name: Publish to npm
-# Runs when a version tag is pushed (`npm version` does that) or a GitHub release is published.
+# Runs when a version tag is pushed (`npm version` does that), a GitHub release is published,
+# or someone presses "Run workflow" on the Actions page (publishes the version in package.json).
 on:
+  workflow_dispatch:
   push:
     tags: ['v*']
   release:
@@ -14,11 +16,15 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     env:
-      TAG: ${{ github.event.release.tag_name || github.ref_name }}
+      EVENT_TAG: ${{ github.event.release.tag_name || github.ref_name }}
     steps:
+      - run: echo "TAG=$EVENT_TAG" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, registry-url: 'https://registry.npmjs.org' }
+      - name: Take the version from package.json when started by hand
+        if: github.event_name == 'workflow_dispatch'
+        run: echo "TAG=v$(node -p 'require("./package.json").version')" >> "$GITHUB_ENV"
       - name: Check the tag matches package.json
         run: test "$TAG" = "v$(node -p 'require("./package.json").version')"
       - run: npm ci
@@ -38,9 +44,9 @@ jobs:
             npm publish --provenance --tag "$dist"
           fi
       - name: Create the GitHub release
-        if: github.event_name == 'push'
+        if: github.event_name != 'release'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           case "$TAG" in *-*) pre=--prerelease ;; *) pre= ;; esac
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --generate-notes $pre
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --generate-notes $pre
