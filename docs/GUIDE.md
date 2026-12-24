@@ -53,7 +53,7 @@ stylesheet:
 :root {
   --pg-primary: #0b6e4f;
   --pg-fold: 0px;     /* no folded corner on cards */
-  --pg-btn-fold: 0px; /* no folded corner on buttons */
+  --pg-btn-fold: 0px; /* no folded corner when a button is hovered */
   --pg-grain: none;   /* no paper fibre */
 }
 ```

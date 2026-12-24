@@ -71,21 +71,23 @@
 .pg-tag.pg-paper { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
 .pg-input.pg-paper:not(:focus) { box-shadow: var(--pg-stock-cut); }
 
-/* Origami buttons: the corner is turned over like a card's, folds further under the pointer and flattens when pressed. */
+/* Origami buttons: flat at rest. The corner turns over under the pointer or keyboard focus, and flattens when pressed. */
 .pg-btn-default::after, .pg-btn-primary::after {
-  content: ''; position: absolute; right: 0; bottom: 0; width: var(--pg-btn-fold, 12px); height: var(--pg-btn-fold, 12px); pointer-events: none;
+  content: ''; position: absolute; right: 0; bottom: 0; width: 0; height: 0; pointer-events: none;
   background: linear-gradient(to bottom right, var(--pg-sheet) 50%, var(--pg-line) 50%);
-  box-shadow: -1px -1px 3px rgba(16, 32, 22, .3); transition: width .18s ease, height .18s ease;
+  transition: width .18s ease, height .18s ease;
 }
 /* On a coloured button the flap is the pale back of the paper, and the desk shows where the corner was. */
 .pg-btn-primary::after { background: linear-gradient(to bottom right, color-mix(in srgb, var(--pg-c, var(--pg-primary)) 38%, #fff) 50%, var(--pg-sheet) 50%); }
 .pg-btn-primary, .pg-btn-default.pg-paper { border-width: 0; }
 .pg-btn-group > .pg-btn-default.pg-paper, .pg-btn-default.pg-paper:disabled, .pg-btn-default.pg-paper.pg-disabled { border-width: 1px; }
 .pg-btn-group > .pg-btn-default.pg-paper { border-color: var(--pg-line); }
-.pg-btn-default.pg-size-xs::after, .pg-btn-primary.pg-size-xs::after { width: calc(var(--pg-btn-fold, 12px) * .6); height: calc(var(--pg-btn-fold, 12px) * .6); }
-.pg-btn:not(:disabled):hover::after { width: calc(var(--pg-btn-fold, 12px) * 1.5); height: calc(var(--pg-btn-fold, 12px) * 1.5); }
-.pg-btn:not(:disabled):active::after, .pg-btn.pg-active::after { width: 0; height: 0; box-shadow: none; }
-.pg-btn:disabled::after, .pg-btn.pg-disabled::after, .pg-btn-textless::after, .pg-btn-group > .pg-btn:not(:last-child)::after { content: none; }
+.pg-btn:not(.pg-active):focus-visible::after { width: var(--pg-btn-fold, 14px); height: var(--pg-btn-fold, 14px); box-shadow: -1px -1px 3px rgba(16, 32, 22, .3); }
+@media (hover: hover) { .pg-btn:not(.pg-active):hover::after { width: var(--pg-btn-fold, 14px); height: var(--pg-btn-fold, 14px); box-shadow: -1px -1px 3px rgba(16, 32, 22, .3); } }
+.pg-btn-default.pg-paper:not(:disabled):not(.pg-active):hover:not(:active) { background-color: var(--pg-sheet); }
+.pg-btn.pg-size-xs:not(.pg-active):is(:hover, :focus-visible)::after { max-width: 9px; max-height: 9px; }
+.pg-btn:not(.pg-active):active::after { width: 0; height: 0; box-shadow: none; }
+.pg-btn:disabled::after, .pg-btn.pg-disabled::after, .pg-btn-textless::after { content: none; }
 [data-pg-theme='high-contrast'] .pg-btn::after { content: none; }
 
 /* Origami cards: one sheet, creased where the header and footer fold, instead of ruled lines. */
