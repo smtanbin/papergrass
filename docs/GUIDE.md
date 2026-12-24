@@ -27,8 +27,8 @@ export default function App() {
 ## Paper look
 
 `paper` gives a component the texture and shadows of cut card. It is on by
-default for `Toggle`, `Checkbox`, `Radio`, `SegmentedControl`, `Tabs` and white
-buttons. It is off, and can be turned on, for coloured buttons, `Card`, `Panel`,
+default for `Toggle`, `Checkbox`, `Radio`, `SegmentedControl`, `Tabs`, and
+white and coloured buttons. It is off, and can be turned on, for `Card`, `Panel`,
 `Tag` and `Input`.
 
 ```tsx
@@ -38,7 +38,7 @@ export default function Paper() {
   return (
     <Card paper>
       <Card.Body><Toggle paper={false} /></Card.Body>
-      <Card.Footer><Button paper appearance="primary">Save</Button></Card.Footer>
+      <Card.Footer><Button appearance="primary">Save</Button></Card.Footer>
     </Card>
   );
 }

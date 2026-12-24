@@ -4,7 +4,7 @@ import { BaseProps } from '../internal/component';
 import { useCustom, useDefaults } from '../CustomProvider';
 
 export interface ButtonProps extends BaseProps<HTMLButtonElement, 'color' | 'onToggle'> {
-  /** Cut-paper look with texture and shadows. On by default for the white (default) button only. */
+  /** Cut-paper look with texture and shadows. On by default for white (default) and coloured (primary) buttons. */
   paper?: boolean;
   /** Visual style. */
   appearance?: 'default' | 'primary' | 'link' | 'subtle' | 'ghost';
@@ -58,7 +58,7 @@ export const Button = React.forwardRef<HTMLElement, ButtonProps>(function Button
   const {
     as, classPrefix, className, appearance = 'default', size = group.size, color, active, block,
     disabled = group.disabled, loading, autoLoading, onClickError, ripple = true, startIcon, endIcon,
-    href, type = 'button', toggleable, onToggle, paper = appearance === 'default', onClick, onPointerDown, children, ...rest
+    href, type = 'button', toggleable, onToggle, paper = appearance === 'default' || appearance === 'primary', onClick, onPointerDown, children, ...rest
   } = useDefaults('Button', props);
   const [pressed, setPressed] = useControlled<boolean>(toggleable ? active : undefined, false);
   const [pending, setPending] = React.useState(false);

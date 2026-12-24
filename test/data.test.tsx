@@ -56,10 +56,10 @@ test('toaster pushes and removes a message', async () => {
   expect(screen.queryByText('saved')).toBeNull();
 });
 
-test('paper is on for toggles and white buttons only, and can be switched', () => {
-  const { container } = render(<><Toggle /><Toggle paper={false} /><Button>White</Button><Button appearance="primary">Green</Button><Button appearance="primary" paper>Paper</Button><Card>Plain</Card><Card paper>Paper</Card></>);
+test('paper is on for toggles and solid buttons, not cards, and can be switched', () => {
+  const { container } = render(<><Toggle /><Toggle paper={false} /><Button>White</Button><Button appearance="primary">Green</Button><Button appearance="primary" paper={false}>Plain</Button><Button appearance="ghost">Ghost</Button><Card>Plain</Card><Card paper>Paper</Card></>);
   const on = (s: string) => Array.from(container.querySelectorAll(s), e => e.classList.contains('pg-paper'));
   expect(on('.pg-toggle')).toEqual([true, false]);
-  expect(on('.pg-btn')).toEqual([true, false, true]);
+  expect(on('.pg-btn')).toEqual([true, true, false, false]);
   expect(on('.pg-card')).toEqual([false, true]);
 });

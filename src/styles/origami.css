@@ -55,6 +55,11 @@
 .pg-btn-default.pg-paper { border-color: transparent; }
 .pg-btn-primary.pg-paper { --pg-stock-edge: inset 1px 1px 0 rgba(255, 255, 255, .28); }
 .pg-btn.pg-paper:not(:disabled):hover { box-shadow: var(--pg-stock-edge), var(--pg-stock-lift); transform: translate(-1px, -1px); }
+.pg-btn-primary.pg-paper { background-color: color-mix(in srgb, var(--pg-c) var(--pg-dye), #00301c); background-image: var(--pg-fibre); color: var(--pg-on-paper); font-weight: 600; text-shadow: var(--pg-letter); }
+.pg-btn-primary.pg-paper:hover { filter: none; }
+/* The shadow is a border image because it has to fall outside a button that clips its ripple. */
+.pg-btn.pg-paper:not(:disabled):not(.pg-disabled):not(.pg-active):not(:active) { border-style: solid; border-image: var(--pg-corner-shadow) 0 18 16 12 / 0 18px 16px 12px / 0 18px 16px 12px stretch; }
+.pg-btn-group > .pg-btn.pg-btn.pg-paper.pg-paper.pg-paper.pg-paper { border-image: none; }
 .pg-btn-group > .pg-btn.pg-paper:not(:disabled):hover { transform: none; }
 .pg-btn.pg-paper.pg-active { box-shadow: var(--pg-stock-cut); transform: none; }
 .pg-btn.pg-paper:disabled, .pg-btn.pg-paper.pg-disabled { border-color: var(--pg-line-strong); box-shadow: none; background-image: none; }
@@ -74,18 +79,17 @@
 /* Origami buttons: flat at rest. The corner turns over under the pointer or keyboard focus, and flattens when pressed. */
 .pg-btn-default::after, .pg-btn-primary::after {
   content: ''; position: absolute; right: 0; bottom: 0; width: 0; height: 0; pointer-events: none;
-  background: linear-gradient(to bottom right, var(--pg-sheet) 50%, var(--pg-line) 50%);
+  background: var(--pg-curl) 0 0 / 100% 100%;
   transition: width .18s ease, height .18s ease;
 }
-/* On a coloured button the flap is the pale back of the paper, and the desk shows where the corner was. */
-.pg-btn-primary::after { background: linear-gradient(to bottom right, color-mix(in srgb, var(--pg-c, var(--pg-primary)) 38%, #fff) 50%, var(--pg-sheet) 50%); }
+[data-pg-theme='dark'] .pg-btn-default::after { background: linear-gradient(to bottom right, var(--pg-sheet) 50%, var(--pg-line) 50%); }
 .pg-btn-primary, .pg-btn-default.pg-paper { border-width: 0; }
 .pg-btn-group > .pg-btn-default.pg-paper, .pg-btn-default.pg-paper:disabled, .pg-btn-default.pg-paper.pg-disabled { border-width: 1px; }
 .pg-btn-group > .pg-btn-default.pg-paper { border-color: var(--pg-line); }
-.pg-btn:not(.pg-active):focus-visible::after { width: var(--pg-btn-fold, 14px); height: var(--pg-btn-fold, 14px); box-shadow: -1px -1px 3px rgba(16, 32, 22, .3); }
-@media (hover: hover) { .pg-btn:not(.pg-active):hover::after { width: var(--pg-btn-fold, 14px); height: var(--pg-btn-fold, 14px); box-shadow: -1px -1px 3px rgba(16, 32, 22, .3); } }
+.pg-btn:not(.pg-active):focus-visible::after { width: var(--pg-btn-fold, 17px); height: var(--pg-btn-fold, 17px); box-shadow: -1px -1px 4px rgba(16, 32, 22, .38); }
+@media (hover: hover) { .pg-btn:not(.pg-active):hover::after { width: var(--pg-btn-fold, 17px); height: var(--pg-btn-fold, 17px); box-shadow: -1px -1px 4px rgba(16, 32, 22, .38); } }
 .pg-btn-default.pg-paper:not(:disabled):not(.pg-active):hover:not(:active) { background-color: var(--pg-sheet); }
-.pg-btn.pg-size-xs:not(.pg-active):is(:hover, :focus-visible)::after { max-width: 9px; max-height: 9px; }
+.pg-btn.pg-size-xs:not(.pg-active):is(:hover, :focus-visible)::after { max-width: 10px; max-height: 10px; }
 .pg-btn:not(.pg-active):active::after { width: 0; height: 0; box-shadow: none; }
 .pg-btn:disabled::after, .pg-btn.pg-disabled::after, .pg-btn-textless::after { content: none; }
 [data-pg-theme='high-contrast'] .pg-btn::after { content: none; }
