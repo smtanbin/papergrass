@@ -5,7 +5,7 @@
 :where(.pg-card, .pg-panel, .pg-modal, .pg-popover, .pg-notification, .pg-stat, .pg-tile) { position: relative; }
 .pg-modal:not(.pg-drawer)::after, .pg-notification::after {
   content: ''; position: absolute; right: 0; bottom: 0; width: min(var(--pg-fold), 15px); height: min(var(--pg-fold), 15px); pointer-events: none;
-  background: var(--pg-curl) 0 0 / 100% 100%; box-shadow: -1px -1px 5px rgba(16, 32, 22, .36);
+  background: var(--pg-curl) 0 0 / 100% 100%; box-shadow: -1px -1px 3px rgba(16, 32, 22, .14);
 }
 [data-pg-theme='dark'] :is(.pg-modal, .pg-notification)::after { background: linear-gradient(to bottom right, var(--pg-sheet) 50%, var(--pg-line) 50%); }
 .pg-modal-full::after { content: none; }
@@ -77,8 +77,8 @@
 .pg-btn-primary, .pg-btn-default.pg-paper { border-width: 0; }
 .pg-btn-group > .pg-btn-default.pg-paper, .pg-btn-default.pg-paper:disabled, .pg-btn-default.pg-paper.pg-disabled { border-width: 1px; }
 .pg-btn-group > .pg-btn-default.pg-paper { border-color: var(--pg-line); }
-.pg-btn:not(.pg-active):focus-visible::after { width: var(--pg-btn-fold, 17px); height: var(--pg-btn-fold, 17px); box-shadow: -1px -1px 4px rgba(16, 32, 22, .38); }
-@media (hover: hover) { .pg-btn:not(.pg-active):hover::after { width: var(--pg-btn-fold, 17px); height: var(--pg-btn-fold, 17px); box-shadow: -1px -1px 4px rgba(16, 32, 22, .38); } }
+.pg-btn:not(.pg-active):focus-visible::after { width: var(--pg-btn-fold, 17px); height: var(--pg-btn-fold, 17px); box-shadow: -1px -1px 3px rgba(16, 32, 22, .14); }
+@media (hover: hover) { .pg-btn:not(.pg-active):hover::after { width: var(--pg-btn-fold, 17px); height: var(--pg-btn-fold, 17px); box-shadow: -1px -1px 3px rgba(16, 32, 22, .14); } }
 .pg-btn-default.pg-paper:not(:disabled):not(.pg-active):hover:not(:active) { background-color: var(--pg-sheet); }
 .pg-btn.pg-size-xs:not(.pg-active):is(:hover, :focus-visible)::after { max-width: 10px; max-height: 10px; }
 .pg-btn:not(.pg-active):active::after { width: 0; height: 0; box-shadow: none; }
@@ -110,11 +110,11 @@
   background: var(--pg-curl) 0 0 / 100% 100%; transition: width .22s ease, height .22s ease;
 }
 [data-pg-theme='dark'] :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *)::after { background: linear-gradient(to bottom right, var(--pg-sheet) 50%, var(--pg-line) 50%); }
-:is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):is(:focus-visible, :has(> .pg-panel-header:focus-visible, > input:focus-visible))::after { width: var(--pg-fold); height: var(--pg-fold); box-shadow: -1px -1px 5px rgba(16, 32, 22, .36); }
+:is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):is(:focus-visible, :has(> .pg-panel-header:focus-visible, > input:focus-visible))::after { width: var(--pg-fold); height: var(--pg-fold); box-shadow: -1px -1px 3px rgba(16, 32, 22, .14); }
 :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):is(:focus-visible, :active:not(.pg-collapsible), :has(> .pg-panel-header:is(:focus-visible, :active), > input:focus-visible)) { border-style: solid; border-image: var(--pg-corner-shadow) 0 18 16 12 / 0 20px 18px 14px / 0 20px 18px 14px stretch; }
 @media (hover: hover) {
   :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):not(.pg-collapsible):hover, :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):has(> .pg-panel-header:hover) { border-style: solid; border-image: var(--pg-corner-shadow) 0 18 16 12 / 0 20px 18px 14px / 0 20px 18px 14px stretch; }
-  :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):not(.pg-collapsible):hover::after, :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):has(> .pg-panel-header:hover)::after { width: var(--pg-fold); height: var(--pg-fold); box-shadow: -1px -1px 5px rgba(16, 32, 22, .36); }
+  :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):not(.pg-collapsible):hover::after, :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):has(> .pg-panel-header:hover)::after { width: var(--pg-fold); height: var(--pg-fold); box-shadow: -1px -1px 3px rgba(16, 32, 22, .14); }
 }
 /* Small enough to clear the arrow of a closed panel. */
 .pg-panel.pg-collapsible:not(.pg-expanded)::after { max-width: 16px; max-height: 16px; }
