@@ -43,7 +43,7 @@ function Page({ name }: { name: string }) {
       <Text muted>{page.group}</Text>
       <Heading level={1}>{name}</Heading>
       <Text size="lg">{page.description}</Text>
-      <Panel bordered shaded header="Example"><Boundary><Demo /></Boundary></Panel>
+      <Panel bordered header="Example"><Boundary><Demo /></Boundary></Panel>
       <Panel bordered collapsible header="Code"><pre className="site-code">{sources[`./demos/${name}.tsx`]}</pre></Panel>
       <Heading level={3}>Accessibility</Heading>
       <Text>{page.accessibility}</Text>

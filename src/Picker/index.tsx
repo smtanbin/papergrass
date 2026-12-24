@@ -134,7 +134,7 @@ export function OptionList({ id, options, active, selected, choose, setActive, m
             <div id={`${id}-${i}`} role="option" aria-selected={on} aria-disabled={o.disabled || undefined}
               className={cx('pg-option', { 'pg-focus': i === active, 'pg-disabled': o.disabled })}
               onMouseEnter={() => setActive(i)} onMouseDown={e => e.preventDefault()} onClick={e => !o.disabled && choose(o, e)}>
-              {multiple && <span className={cx('pg-box', { 'pg-checked': on })}>{on && <CheckIcon />}</span>}
+              {multiple && <span className={cx('pg-tick', { 'pg-checked': on })}>{on && <CheckIcon />}</span>}
               <span className="pg-menu-label">{renderMenuItem ? renderMenuItem(label, o.item) : label}</span>
               {!multiple && on && <CheckIcon />}
             </div>

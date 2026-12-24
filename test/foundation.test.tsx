@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { Button, ButtonGroup, Divider, Highlight, CustomProvider, Container, Sidebar } from 'papergrass';
 
@@ -42,4 +43,9 @@ test('theme is applied to the body and container detects sidebar', () => {
   expect(container.querySelector('.pg-container')).toHaveClass('pg-container-has-sidebar');
   unmount();
   expect(document.body).not.toHaveAttribute('data-pg-theme');
+});
+
+test('no component borrows the class of Box', () => {
+  const css = readdirSync('src/styles').map(f => readFileSync(`src/styles/${f}`, 'utf8')).join('');
+  expect(css).not.toMatch(/\.pg-box\b/);
 });

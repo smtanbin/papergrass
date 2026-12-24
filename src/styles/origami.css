@@ -15,10 +15,6 @@
 .pg-radio .pg-check-control input { transform: rotate(45deg) scale(.8); }
 .pg-radio .pg-check-control i { transform: rotate(45deg); }
 
-/* Sheets that invite a click lift off the desk. */
-.pg-card.pg-shaded-hover { transition: box-shadow var(--pg-fast), transform var(--pg-fast); }
-.pg-card.pg-shaded-hover:hover { transform: translateY(-3px); }
-
 /* Sheets carry the same fibre as the desk. */
 :where(.pg-card, .pg-panel, .pg-modal, .pg-drawer, .pg-popover, .pg-notification, .pg-tile, .pg-menu, .pg-navbar) { background-image: var(--pg-grain); }
 
@@ -36,7 +32,7 @@
 /* Click: the paper is pressed to the desk, then springs back. */
 .pg-btn { transition: transform .22s cubic-bezier(.3, 1.8, .5, 1), box-shadow var(--pg-fast), background-color var(--pg-fast); }
 .pg-btn:not(:disabled):not(.pg-disabled):active { transform: translateY(2px) scale(.96); box-shadow: none; transition-duration: .05s; }
-.pg-card.pg-shaded-hover:active, .pg-tile:active { transform: translateY(1px) scale(.99); --pg-lift: var(--pg-shadow-1); }
+.pg-card.pg-shaded-hover:active, .pg-tile:active { transform: scale(.99); }
 .pg-menu-item:active, .pg-option:active, .pg-tag:active, .pg-page:active, .pg-nav-item:active { transform: scale(.97); }
 .pg-check-control input:not(:disabled):active + i { transform: scale(.6); }
 .pg-check-control input:checked { animation: pg-press .24s ease-out; }
@@ -47,16 +43,15 @@
 @keyframes pg-press-diamond { from { transform: rotate(45deg) scale(.8); } 40% { transform: rotate(45deg) scale(.6); } to { transform: rotate(45deg) scale(.8); } }
 
 /* `paper`: cut card stock. Raised pieces throw a shadow; tracks and boxes are windows cut into the sheet. */
-.pg-btn.pg-paper { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
+.pg-btn.pg-paper { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-flat); }
 .pg-btn-default.pg-paper { border-color: transparent; }
 .pg-btn-primary.pg-paper { --pg-stock-edge: inset 1px 1px 0 rgba(255, 255, 255, .28); }
-.pg-btn.pg-paper:not(:disabled):hover { box-shadow: var(--pg-stock-edge), var(--pg-stock-lift); transform: translate(-1px, -1px); }
+/* Flat on the desk until it is pointed at, focused or pressed; then only the bottom right corner lifts. */
 .pg-btn-primary.pg-paper { background-color: color-mix(in srgb, var(--pg-c) var(--pg-dye), #00301c); background-image: var(--pg-fibre); color: var(--pg-on-paper); font-weight: 600; text-shadow: var(--pg-letter); }
 .pg-btn-primary.pg-paper:hover { filter: none; }
-/* The shadow is a border image because it has to fall outside a button that clips its ripple. */
-.pg-btn.pg-paper:not(:disabled):not(.pg-disabled):not(.pg-active):not(:active) { border-style: solid; border-image: var(--pg-corner-shadow) 0 18 16 12 / 0 18px 16px 12px / 0 18px 16px 12px stretch; }
+/* That shadow is a border image because it has to fall outside a button that clips its ripple. */
+.pg-btn.pg-paper:not(:disabled):not(.pg-disabled):not(.pg-active):is(:hover, :focus-visible, :active) { border-style: solid; border-image: var(--pg-corner-shadow) 0 18 16 12 / 0 18px 16px 12px / 0 18px 16px 12px stretch; box-shadow: var(--pg-stock-edge), var(--pg-stock-flat); }
 .pg-btn-group > .pg-btn.pg-btn.pg-paper.pg-paper.pg-paper.pg-paper { border-image: none; }
-.pg-btn-group > .pg-btn.pg-paper:not(:disabled):hover { transform: none; }
 .pg-btn.pg-paper.pg-active { box-shadow: var(--pg-stock-cut); transform: none; }
 .pg-btn.pg-paper:disabled, .pg-btn.pg-paper.pg-disabled { border-color: var(--pg-line-strong); box-shadow: none; background-image: none; }
 .pg-toggle.pg-paper .pg-toggle-track { background-image: var(--pg-stock); box-shadow: var(--pg-stock-cut); }
@@ -68,7 +63,7 @@
 .pg-tabs.pg-paper.pg-nav-tabs > .pg-nav { background: var(--pg-sheet-alt) var(--pg-stock); box-shadow: var(--pg-stock-cut); border-bottom: 0; padding: 3px; }
 .pg-tabs.pg-paper.pg-nav-tabs .pg-nav-item { margin-bottom: 0; }
 .pg-tabs.pg-paper.pg-nav-tabs .pg-nav-item.pg-active, .pg-tabs.pg-paper.pg-nav-pills .pg-nav-item.pg-active { background-image: var(--pg-stock); border-color: transparent; box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
-.pg-card.pg-paper, .pg-panel.pg-paper { background-image: var(--pg-stock); --pg-lift: var(--pg-stock-edge), var(--pg-stock-lift); }
+.pg-card.pg-paper, .pg-panel.pg-paper { background-image: var(--pg-stock); --pg-lift: var(--pg-stock-edge), var(--pg-stock-flat); }
 .pg-tag.pg-paper { background-image: var(--pg-stock); box-shadow: var(--pg-stock-edge), var(--pg-stock-shadow); }
 .pg-input.pg-paper:not(:focus) { box-shadow: var(--pg-stock-cut); }
 
@@ -103,21 +98,22 @@
 [data-pg-theme='high-contrast'] .pg-card > .pg-card-header, [data-pg-theme='high-contrast'] .pg-card > .pg-card-footer { border-color: var(--pg-line); }
 [data-pg-theme='high-contrast'] .pg-card > .pg-card-header::after, [data-pg-theme='high-contrast'] .pg-card > .pg-card-footer::before { content: none; }
 
-/* Boxes: like the buttons, a shadow gathers under the bottom corners.
-   The shadow takes the border's place, so the outline is drawn as an inset shadow. */
+/* Boxes lie flat. The outline is an inset shadow, because the lifted corner's shadow takes the border's place. */
 :where(.pg-card, .pg-panel, .pg-stat, .pg-tile) { --pg-rule: 0 0 #0000; --pg-lift: 0 0 #0000; }
 :where(.pg-card, .pg-panel, .pg-stat).pg-bordered { --pg-rule: inset 0 0 0 1px var(--pg-line); }
 .pg-tile { --pg-rule: inset 0 0 0 1.5px var(--pg-line); } .pg-tile.pg-checked { --pg-rule: inset 0 0 0 1.5px var(--pg-primary); }
-.pg-card.pg-shaded, .pg-panel.pg-shaded, .pg-card.pg-shaded-hover:hover, .pg-tile.pg-checked { --pg-lift: var(--pg-shadow-2); }
-:is(.pg-card, .pg-panel.pg-bordered, .pg-panel.pg-shaded, .pg-stat.pg-bordered, .pg-tile):not(.pg-panel-group > *, .pg-stat-group > *) { border: 0 solid transparent; border-image: var(--pg-corner-shadow) 0 18 16 12 / 0 20px 18px 14px / 0 20px 18px 14px stretch; box-shadow: var(--pg-rule), var(--pg-lift); }
-/* Boxes you can click curl at the corner. A collapsible panel answers to its header, the part that opens it. */
+.pg-card.pg-shaded, .pg-panel.pg-shaded { --pg-lift: var(--pg-shadow-2); }
+:is(.pg-card, .pg-panel.pg-bordered, .pg-panel.pg-shaded, .pg-stat.pg-bordered, .pg-tile):not(.pg-panel-group > *, .pg-stat-group > *) { border: 0 solid transparent; box-shadow: var(--pg-rule), var(--pg-lift); }
+/* Boxes you can click lift and curl at the corner. A collapsible panel answers to its header, the part that opens it. */
 :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *)::after {
   content: ''; position: absolute; right: 0; bottom: 0; width: 0; height: 0; pointer-events: none;
   background: var(--pg-curl) 0 0 / 100% 100%; transition: width .22s ease, height .22s ease;
 }
 [data-pg-theme='dark'] :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *)::after { background: linear-gradient(to bottom right, var(--pg-sheet) 50%, var(--pg-line) 50%); }
 :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):is(:focus-visible, :has(> .pg-panel-header:focus-visible, > input:focus-visible))::after { width: var(--pg-fold); height: var(--pg-fold); box-shadow: -1px -1px 5px rgba(16, 32, 22, .36); }
+:is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):is(:focus-visible, :active:not(.pg-collapsible), :has(> .pg-panel-header:is(:focus-visible, :active), > input:focus-visible)) { border-style: solid; border-image: var(--pg-corner-shadow) 0 18 16 12 / 0 20px 18px 14px / 0 20px 18px 14px stretch; }
 @media (hover: hover) {
+  :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):not(.pg-collapsible):hover, :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):has(> .pg-panel-header:hover) { border-style: solid; border-image: var(--pg-corner-shadow) 0 18 16 12 / 0 20px 18px 14px / 0 20px 18px 14px stretch; }
   :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):not(.pg-collapsible):hover::after, :is(.pg-card.pg-shaded-hover, a.pg-card, button.pg-card, .pg-card[role='button'], .pg-tile, .pg-panel.pg-collapsible):not(.pg-disabled, .pg-panel-group > *):has(> .pg-panel-header:hover)::after { width: var(--pg-fold); height: var(--pg-fold); box-shadow: -1px -1px 5px rgba(16, 32, 22, .36); }
 }
 /* Small enough to clear the arrow of a closed panel. */

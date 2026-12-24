@@ -53,6 +53,9 @@ A folded corner is a signal: this can be clicked, or it wants your attention.
 - Notifications and dialogs are always folded.
 - Plain cards, panels, stats and popovers stay flat.
 
+Whatever folds on hover also lifts: a shadow appears under its bottom right corner on
+hover, focus or press. At rest it lies flat.
+
 ## Changing the look
 
 Colours, sizes and shadows are CSS variables. Override them after importing the

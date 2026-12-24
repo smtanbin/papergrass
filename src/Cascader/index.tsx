@@ -77,7 +77,7 @@ function Columns({ data = [], columnWidth = 160, columnHeight = 220, searchable,
   const box = (n: TreeNode) => {
     if (!multiple || uncheckableItemValues.includes(n.value)) return null;
     const state = checkState(n, set, cascades);
-    return <span role="checkbox" tabIndex={-1} aria-checked={state === 'mixed' ? 'mixed' : state === 'checked'} aria-label={textOf(n.label)} className={cx('pg-box', { 'pg-checked': state === 'checked', 'pg-mixed': state === 'mixed' })}
+    return <span role="checkbox" tabIndex={-1} aria-checked={state === 'mixed' ? 'mixed' : state === 'checked'} aria-label={textOf(n.label)} className={cx('pg-tick', { 'pg-checked': state === 'checked', 'pg-mixed': state === 'mixed' })}
       onClick={e => { e.stopPropagation(); if (!n.disabled) pick(n, e); }}>{state === 'checked' && <CheckIcon />}</span>;
   };
   const activate = (n: TreeNode, e: React.SyntheticEvent) => {

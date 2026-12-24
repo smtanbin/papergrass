@@ -19,9 +19,9 @@
 .pg-picker-search { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--pg-line); color: var(--pg-ink-muted); }
 .pg-picker-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--pg-ink); font: inherit; }
 .pg-picker-footer { padding: 8px 12px; border-top: 1px solid var(--pg-line); }
-.pg-box { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border: 1.5px solid var(--pg-line-strong); border-radius: var(--pg-radius); background: var(--pg-sheet); font-size: 12px; }
-.pg-box.pg-checked, .pg-box.pg-mixed { background: var(--pg-primary); border-color: var(--pg-primary); color: var(--pg-on-primary); }
-.pg-box.pg-mixed::after { content: ''; width: 8px; height: 2px; background: currentColor; }
+.pg-tick { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border: 1.5px solid var(--pg-line-strong); border-radius: var(--pg-radius); background: var(--pg-sheet); font-size: 12px; }
+.pg-tick.pg-checked, .pg-tick.pg-mixed { background: var(--pg-primary); border-color: var(--pg-primary); color: var(--pg-on-primary); }
+.pg-tick.pg-mixed::after { content: ''; width: 8px; height: 2px; background: currentColor; }
 .pg-autocomplete { position: relative; display: block; }
 
 .pg-tree { overflow: auto; padding: 4px; min-width: 200px; }

@@ -171,7 +171,7 @@ export function TreeView({ data = [], expandItemValues, defaultExpandItemValues,
               ? <span className="pg-tree-toggle" onClick={() => toggle(n)}>{loading.includes(n.value) ? <span className="pg-spinner" /> : renderTreeIcon ? renderTreeIcon(n.item, open) : open ? <ChevronDown /> : <ChevronRight />}</span>
               : <span className="pg-tree-toggle" />}
             <span className="pg-tree-label" onClick={e => { setFocus(n.value); pick(n, e); }}>
-              {checkable && <span className={cx('pg-box', { 'pg-checked': state === 'checked', 'pg-mixed': state === 'mixed' })}>{state === 'checked' && <CheckIcon />}</span>}
+              {checkable && <span className={cx('pg-tick', { 'pg-checked': state === 'checked', 'pg-mixed': state === 'mixed' })}>{state === 'checked' && <CheckIcon />}</span>}
               {content}
             </span>
           </div>
