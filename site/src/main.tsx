@@ -77,6 +77,22 @@ import 'papergrass/styles.css';`}</pre>
   );
 }
 
+const repo = 'https://github.com/smtanbin/papergrass';
+
+function Footer() {
+  return (
+    <footer className="site-foot">
+      <Text muted>© 2026 smtanbin. Released under the <Link href={`${repo}/blob/main/LICENSE`} external>MIT licence</Link>.</Text>
+      <nav aria-label="Project links">
+        <Link href={repo} external>GitHub</Link>
+        <Link href={`${repo}/blob/main/docs/GUIDE.md`} external>Guide</Link>
+        <Link href={`${repo}/releases`} external>Releases</Link>
+        <Link href={`${repo}/issues`} external>Report a problem</Link>
+      </nav>
+    </footer>
+  );
+}
+
 function App() {
   const [path, setPath] = React.useState(route);
   const [theme, setTheme] = React.useState<Theme>(() => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
@@ -108,6 +124,7 @@ function App() {
         <Sidebar pages={pages} current={path} open={menu && !wide} onClose={close} footer={<div className="site-only-phone">{switches}</div>} />
         <main className="site-main">{path ? <Page name={path} /> : <Home />}</main>
       </div>
+      <Footer />
     </CustomProvider>
   );
 }
