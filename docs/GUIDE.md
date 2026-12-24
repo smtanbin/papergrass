@@ -44,6 +44,15 @@ export default function Paper() {
 }
 ```
 
+## What a fold means
+
+A folded corner is a signal: this can be clicked, or it wants your attention.
+
+- Buttons, `RadioTile`, collapsible `Panel`, and a `Card` that is a link, a button
+  or has `shaded="hover"` fold under the pointer or keyboard focus.
+- Notifications and dialogs are always folded.
+- Plain cards, panels, stats and popovers stay flat.
+
 ## Changing the look
 
 Colours, sizes and shadows are CSS variables. Override them after importing the
@@ -52,7 +61,7 @@ stylesheet:
 ```css
 :root {
   --pg-primary: #0b6e4f;
-  --pg-fold: 0px;     /* no folded corner on cards */
+  --pg-fold: 0px;     /* no folded corner on boxes and dialogs */
   --pg-btn-fold: 0px; /* no folded corner when a button is hovered */
   --pg-grain: none;   /* no paper fibre */
 }
